@@ -40,4 +40,12 @@ export const clients: Client[] = [
     tags: ['โอมากาเสะ', 'พัทยา'],
     locations: [{ x: 688, y: 548, label: 'พัทยา', area: 'ชลบุรี' }],
   },
+  {
+    name: 'Ralph House',
+    slug: 'ralph-house',
+    category: 'food',
+    avatar: '/images/clients/ralph-house-avatar.jpg',
+    tags: ['ลาดพร้าว', 'กรุงเทพฯ'],
+    locations: [{ x: 366, y: 160, label: 'ลาดพร้าว', area: 'กรุงเทพฯ', side: 'left' }],
+  },
 ];
