@@ -738,7 +738,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
     let showcaseHeight=showcase.offsetHeight;
     const showcaseObserver=new ResizeObserver(()=>{
       const height=showcase.offsetHeight;
-      if(Math.abs(height-showcaseHeight)<2)return;
+      if(Math.abs(height-showcaseHeight)<120)return;
       showcaseHeight=height;
       refresh();
     });

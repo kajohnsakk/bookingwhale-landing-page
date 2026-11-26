@@ -192,7 +192,11 @@ function boot(){
   var T=[].slice.call(tiles.children),S=[].slice.call(screen.children),G=[].slice.call(floats.children),cur=0;
   var preloadT;
   function hydrate(i){[S[i],G[i]].forEach(function(el){if(el)el.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')})})}
-  function center(i){if(tiles.scrollWidth<=tiles.clientWidth+1)return;var t=T[i];tiles.scrollTo({left:t.offsetLeft-(tiles.clientWidth-t.offsetWidth)/2,behavior:RM?'auto':'smooth'})}
+  var touching=false,touchT;
+  addEventListener('touchstart',function(){touching=true;clearTimeout(touchT)},{passive:true});
+  addEventListener('touchend',function(){clearTimeout(touchT);touchT=setTimeout(function(){touching=false},1200)},{passive:true});
+  addEventListener('touchcancel',function(){clearTimeout(touchT);touchT=setTimeout(function(){touching=false},1200)},{passive:true});
+  function center(i){if(touching||tiles.scrollWidth<=tiles.clientWidth+1)return;var t=T[i];tiles.scrollTo({left:t.offsetLeft-(tiles.clientWidth-t.offsetWidth)/2,behavior:RM?'auto':'smooth'})}
   function show(i){
     cur=i;center(i);hydrate(i);clearTimeout(preloadT);preloadT=setTimeout(function(){hydrate((i+1)%S.length)},2500);
     T.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});
@@ -202,7 +206,7 @@ function boot(){
     play(i);
   }
   T.forEach(function(t,k){
-    t.addEventListener('click',function(){userStop=true;clearTimeout(autoT);show(k)});
+    t.addEventListener('click',function(){userStop=true;clearTimeout(autoT);touching=false;show(k)});
     t.addEventListener('keydown',function(e){
       var n={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3}[e.key];
       if(!n)return;e.preventDefault();var j=(k+n+T.length)%T.length;userStop=true;clearTimeout(autoT);T[j].focus();show(j);
@@ -343,12 +347,12 @@ function boot(){
   function play(i){cancelAll();if(!inView&&!RM){return}ST[i](S[i],G[i]);schedule()}
   function schedule(){clearTimeout(autoT);if(userStop)return;autoT=setTimeout(function tick(){
       if(userStop)return;
-      if(inView&&!hover&&!focusIn&&!document.hidden)show((cur+1)%T.length);else autoT=setTimeout(tick,800);
+      if(inView&&!hover&&!focusIn&&!touching&&!document.hidden)show((cur+1)%T.length);else autoT=setTimeout(tick,800);
     },6000)}
   prep();
   if(RM){ST.forEach(function(fn,i){hydrate(i);fn(S[i],G[i])})}
   var stage=document.querySelector('.bfs-stage');
-  stage.addEventListener('mouseenter',function(){hover=true});stage.addEventListener('mouseleave',function(){hover=false});
+  stage.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});stage.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hover=false});
   root.addEventListener('focusin',function(){focusIn=true});root.addEventListener('focusout',function(){focusIn=false});
   var started=false;
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var was=inView;inView=e.isIntersecting;if(inView&&!was){if(started)schedule();else{started=true;play(cur)}}if(!inView)clearTimeout(autoT)})},{rootMargin:'0px 0px 200px 0px'}).observe(root)}else{inView=true;started=true;play(cur)}
