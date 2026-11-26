@@ -25,7 +25,7 @@ export const setupSmoothScrolling = (gsap, ScrollTrigger) => {
     dispose();
     if (reduced.matches) return;
     scroller = new Lenis({
-      lerp: .1,
+      lerp: .2,
       smoothWheel: true,
       syncTouch: false,
       anchors: false,
