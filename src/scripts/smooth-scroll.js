@@ -13,9 +13,16 @@ export const scrollToPosition = ({top, behavior = 'instant'}) => {
 
 export const setupSmoothScrolling = (gsap, ScrollTrigger) => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const touchOnly = matchMedia('(hover: none) and (pointer: coarse)');
+  let width = window.innerWidth;
   const tick = time => scroller?.raf(time * 1000);
   const resize = () => scroller?.resize();
   const reset = () => scroller?.scrollTo(window.scrollY, {immediate: true, force: true});
+  const onResize = () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    reset();
+  };
   const dispose = () => {
     gsap.ticker.remove(tick);
     scroller?.destroy();
@@ -23,7 +30,7 @@ export const setupSmoothScrolling = (gsap, ScrollTrigger) => {
   };
   const configure = () => {
     dispose();
-    if (reduced.matches) return;
+    if (reduced.matches || touchOnly.matches) return;
     scroller = new Lenis({
       lerp: .2,
       smoothWheel: true,
@@ -43,16 +50,18 @@ export const setupSmoothScrolling = (gsap, ScrollTrigger) => {
     reset();
   };
   reduced.addEventListener('change', configure);
+  touchOnly.addEventListener('change', configure);
   window.addEventListener('keydown', onKey);
-  window.addEventListener('resize', reset, {passive: true});
+  window.addEventListener('resize', onResize, {passive: true});
   window.addEventListener('pageshow', onPageShow);
   ScrollTrigger.addEventListener('refresh', resize);
   configure();
   return () => {
     dispose();
     reduced.removeEventListener('change', configure);
+    touchOnly.removeEventListener('change', configure);
     window.removeEventListener('keydown', onKey);
-    window.removeEventListener('resize', reset);
+    window.removeEventListener('resize', onResize);
     window.removeEventListener('pageshow', onPageShow);
     ScrollTrigger.removeEventListener('refresh', resize);
   };
