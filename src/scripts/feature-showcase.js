@@ -180,7 +180,7 @@ function boot(){
   var TH=!Object.keys(FXD).length,BR=['จองผ่าน<br>LINE OA','มัดจำ +<br>ตรวจสลิป','แจ้งเตือน<br>ทาง LINE','ปฏิทิน<br>การจอง','รอบและ<br>จำนวนที่รับ','แพ็กเกจ<br>และสมาชิก','เช็กอิน<br>ด้วย QR','รีวิว<br>บน Google','รายงาน<br>และใบเสร็จ'];
   var th='',sh='',fh='';
   D.forEach(function(d,i){
-    th+='<button class="bfs-item" role="tab" id="bfs-tab-'+i+'" aria-selected="'+(i===0)+'" aria-controls="bfs-scene-'+i+'" tabindex="'+(i===0?0:-1)+'"><span class="hd">'+ic(I[d.icon],'ti')+'</span><b>'+(TH?BR[i]:d.label)+'</b></button>';
+    th+='<button class="bfs-item" role="tab" id="bfs-tab-'+i+'" aria-selected="'+(i===0)+'" aria-controls="bfs-scene-'+i+'" tabindex="'+(i===0?0:-1)+'"><span class="hd">'+ic(I[d.icon],'ti')+'</span><b class="bfs-l2">'+(TH?BR[i]:d.label)+'</b><b class="bfs-l1">'+d.label+'</b></button>';
     var defer=function(h){return i===0?h:h.replace(/<img ([^>]*?)src="/g,'<img $1data-src="')};
     sh+='<div class="bfs-scene'+(i===0?' is-on':'')+'" id="bfs-scene-'+i+'" role="tabpanel" aria-labelledby="bfs-tab-'+i+'"><div class="cx" aria-hidden="true">'+defer(d.scene)+'</div></div>';
     fh+='<div class="bfs-fg'+(i===0?' is-on':'')+'">'+
@@ -192,8 +192,9 @@ function boot(){
   var T=[].slice.call(tiles.children),S=[].slice.call(screen.children),G=[].slice.call(floats.children),cur=0;
   var preloadT;
   function hydrate(i){[S[i],G[i]].forEach(function(el){if(el)el.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')})})}
+  function center(i){if(tiles.scrollWidth<=tiles.clientWidth+1)return;var t=T[i];tiles.scrollTo({left:t.offsetLeft-(tiles.clientWidth-t.offsetWidth)/2,behavior:RM?'auto':'smooth'})}
   function show(i){
-    cur=i;hydrate(i);clearTimeout(preloadT);preloadT=setTimeout(function(){hydrate((i+1)%S.length)},2500);
+    cur=i;center(i);hydrate(i);clearTimeout(preloadT);preloadT=setTimeout(function(){hydrate((i+1)%S.length)},2500);
     T.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});
     S.forEach(function(s,k){s.classList.toggle('is-on',k===i)});
     G.forEach(function(g,k){g.classList.toggle('is-on',k===i)});
@@ -220,7 +221,8 @@ function boot(){
       c.style.top=Math.round((screen.clientHeight-458*s)/2)+'px';
     });
   }
-  fit();addEventListener('resize',fit);addEventListener('load',fit);
+  var fitW=root.clientWidth;
+  fit();addEventListener('resize',function(){if(root.clientWidth===fitW)return;fitW=root.clientWidth;fit()});addEventListener('load',fit);
 
   var E='cubic-bezier(.2,.8,.2,1)',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,run=0,timers=[],userStop=RM,autoT,inView=false,hover=false,focusIn=false;
   function $(r,q){return r.querySelector(q)}
@@ -348,7 +350,8 @@ function boot(){
   var stage=document.querySelector('.bfs-stage');
   stage.addEventListener('mouseenter',function(){hover=true});stage.addEventListener('mouseleave',function(){hover=false});
   root.addEventListener('focusin',function(){focusIn=true});root.addEventListener('focusout',function(){focusIn=false});
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var was=inView;inView=e.isIntersecting;if(inView&&!was)play(cur);if(!inView)clearTimeout(autoT)})},{threshold:.35}).observe(root)}else{inView=true;play(cur)}
+  var started=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var was=inView;inView=e.isIntersecting;if(inView&&!was){if(started)schedule();else{started=true;play(cur)}}if(!inView)clearTimeout(autoT)})},{rootMargin:'0px 0px 200px 0px'}).observe(root)}else{inView=true;started=true;play(cur)}
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&inView)schedule()});
   window.bfsShow=show;
 }

@@ -227,7 +227,7 @@
 #bookingwhale #main-content #bfs-showcase .bfs-item .hd{display:flex;justify-content:center}
 #bookingwhale #main-content #bfs-showcase .bfs-item .ti{width:22px;height:22px;color:#6e6e73;transition:color .25s var(--ease)}
 #bookingwhale #main-content #bfs-showcase .bfs-item b{font-size:13px;line-height:1.3;font-weight:500;word-break:keep-all}
-#bookingwhale #main-content #bfs-showcase .bfs-item:hover{background:#ececf0}
+@media (hover:hover){#bookingwhale #main-content #bfs-showcase .bfs-item:hover{background:#ececf0}}
 #bookingwhale #main-content #bfs-showcase .bfs-item[aria-selected=true]{background:var(--blue);color:#fff}
 #bookingwhale #main-content #bfs-showcase .bfs-item[aria-selected=true] .ti{color:#fff}
 #bookingwhale #main-content #bfs-showcase .bfs-item:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -247,3 +247,13 @@
 #bookingwhale #main-content #bfs-showcase .bfs-item{height:84px}
 #bookingwhale #main-content #bfs-showcase .bfs-head h2{font-size:40px}}
 @media (max-width:360px){#bookingwhale #main-content #bfs-showcase .bfs-head h2{font-size:26px}}
+#bookingwhale #main-content #bfs-showcase .bfs-item .bfs-l1{display:none}
+@media (max-width:599px){
+#bookingwhale #main-content #bfs-showcase .bfs-tiles{display:flex;gap:8px;margin:0 -16px;padding:2px 16px 6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#bookingwhale #main-content #bfs-showcase .bfs-tiles::-webkit-scrollbar{display:none}
+#bookingwhale #main-content #bfs-showcase .bfs-item{flex:none;flex-direction:row;gap:6px;height:40px;padding:0 14px 0 12px;border-radius:999px;scroll-snap-align:center}
+#bookingwhale #main-content #bfs-showcase .bfs-item .ti{width:17px;height:17px}
+#bookingwhale #main-content #bfs-showcase .bfs-item .bfs-l2{display:none}
+#bookingwhale #main-content #bfs-showcase .bfs-item .bfs-l1{display:block;font-size:14px;line-height:1;white-space:nowrap}
+#bookingwhale #main-content #bfs-showcase .bfs-desc{margin-top:10px}
+}
