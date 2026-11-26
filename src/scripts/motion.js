@@ -18,6 +18,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
   };
   gsap.addEventListener('matchMediaInit',rememberGalleryPosition);
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
   const settleFastScroll=self=>{
     const position=self.scroll();
     const margin=Math.min(240,window.innerHeight*.3);
@@ -132,6 +133,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
   media.add({all:'all',mobile:'(max-width: 900px)',desktop:'(min-width: 901px) and (min-height: 720px)',wide:'(min-width: 1024px) and (min-height: 800px)',gallery:'(min-width: 744px) and (min-height: 640px)',touch:'(any-pointer: coarse)',reduce:'(prefers-reduced-motion: reduce)',pointer:'(hover: hover) and (pointer: fine)'},context=>{
     const cinematic=context.conditions.wide&&!context.conditions.reduce;
     const reduced=context.conditions.reduce;
+    const rise=context.conditions.mobile?0:1;
     const cleanups=[];
     const listen=(target,type,handler)=>{
       target?.addEventListener(type,handler);
@@ -494,7 +496,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
     }
     if(window.innerWidth<=900&&!reduced){
       const stage=q('.bw-hero-live-stage[data-static]');
-      if(stage)gsap.fromTo(stage,{y:24},{y:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:stage,start:'top 95%',once:true}});
+      if(stage&&!context.conditions.mobile)gsap.fromTo(stage,{y:24},{y:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:stage,start:'top 95%',once:true}});
     }
     const accent=q('.bw-hero-accent');
     if(accent&&!reduced){
@@ -510,7 +512,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
       qa('.bwx-step').forEach((step,index)=>onApproach(step,()=>{
         const tl=gsap.timeline({paused:true,delay:stepGrid?index*.25:0,defaults:{duration:.45,ease:'power2.out'}});
         const visual=step.querySelector('.bwx-sv');
-        tl.fromTo(visual,{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'power3.out'},0);
+        tl.fromTo(visual,{y:16*rise,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'power3.out'},0);
         if(index===0){
           tl.fromTo(step.querySelector('.bwx-switch'),{backgroundColor:'#d2d2d7'},{backgroundColor:'#34c759',duration:.3},.7)
             .fromTo(step.querySelector('.bwx-switch i'),{left:3},{left:21,duration:.3},.7);
@@ -527,7 +529,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
         const ink='#1d1d1f',muted='#6e6e73';
         const tl=gsap.timeline({paused:true,defaults:{duration:.45,ease:'power2.out'}});
         const on=(selector,from,to,at)=>{const nodes=art.querySelectorAll(selector);if(nodes.length)tl.fromTo(nodes,from,to,at);};
-        tl.fromTo(art.querySelector('.bwx-hl').children,{y:12,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,stagger:.08,ease:'power3.out'},0);
+        tl.fromTo(art.querySelector('.bwx-hl').children,{y:12*rise,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,stagger:.08,ease:'power3.out'},0);
         if(index===0||index===1)on('.bwx-chips .is-on',{backgroundColor:'#fff',color:muted},{backgroundColor:ink,color:'#fff'},.6);
         if(index===2)on('.bwx-seats .is-on',{backgroundColor:'#fff',borderColor:'#e5e5ea'},{backgroundColor:ink,borderColor:ink,stagger:.08},.5);
         if(index===3)on('.bwx-date-tile',{scale:.9},{scale:1,ease:'back.out(2)'},.45);
@@ -555,35 +557,35 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
         build(timeline);
       };
       enter(q('.bw-journey-head'),timeline=>{
-        timeline.fromTo(q('.bw-journey-head'),{y:24,autoAlpha:0},{y:0,autoAlpha:1});
+        timeline.fromTo(q('.bw-journey-head'),{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1});
       });
       const howGrid=window.matchMedia('(min-width:1024px)').matches&&!window.matchMedia('(orientation:portrait) and (any-pointer:coarse)').matches;
       qa('.bwx-step').forEach((row,index)=>{
-        gsap.fromTo(row,{y:24},{y:0,duration:.8,delay:howGrid?index*.1:0,ease:'power2.out',scrollTrigger:{trigger:row,start:'top 92%',once:true}});
+        if(rise)gsap.fromTo(row,{y:24},{y:0,duration:.8,delay:howGrid?index*.1:0,ease:'power2.out',scrollTrigger:{trigger:row,start:'top 92%',once:true}});
       });
       const faq=q('.bw-faq');
       if(faq){
         enter(faq,timeline=>{
-          timeline.fromTo(faq.querySelector('.bw-heading'),{y:24,autoAlpha:0},{y:0,autoAlpha:1});
+          timeline.fromTo(faq.querySelector('.bw-heading'),{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1});
         });
         qa('.bw-faq details').forEach(row=>{
-          onApproach(row,()=>gsap.fromTo(row,{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out'}));
+          onApproach(row,()=>gsap.fromTo(row,{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out'}));
         });
       }
       const contact=q('.bw-contact');
       enter(contact,timeline=>{
-        timeline.fromTo(q('.bw-contact-copy'),{y:24,autoAlpha:0},{y:0,autoAlpha:1},0);
-        timeline.fromTo(q('.bw-contact-products'),{y:24,autoAlpha:0},{y:0,autoAlpha:1},.1);
+        timeline.fromTo(q('.bw-contact-copy'),{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1},0);
+        timeline.fromTo(q('.bw-contact-products'),{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1},.1);
       });
       const footer=q('.bw-footer-top');
-      if(footer)onApproach(footer,()=>gsap.fromTo(Array.from(footer.children),{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.08,ease:'power2.out'}));
+      if(footer)onApproach(footer,()=>gsap.fromTo(Array.from(footer.children),{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.08,ease:'power2.out'}));
     }
     const business=q('.bw-business');
     const rail=q('.bw-business-directory');
     const viewport=q('.bw-industry-viewport');
     if(business&&!reduced){
       const revealTargets=Array.from(business.children);
-      gsap.fromTo(revealTargets,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.8,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:business,start:'top 85%',once:true,fastScrollEnd:1800}});
+      gsap.fromTo(revealTargets,{autoAlpha:0,y:24*rise},{autoAlpha:1,y:0,duration:.8,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:business,start:'top 85%',once:true,fastScrollEnd:1800}});
     }
     if(rail&&viewport){
       let gallery=null;
@@ -731,6 +733,18 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
     refreshTimer=setTimeout(()=>{if(root.isConnected)ScrollTrigger.refresh(true);},150);
   };
   qa('details').forEach(item=>on(item,'toggle',refresh));
+  const showcase=q('#bfs-showcase');
+  if(showcase){
+    let showcaseHeight=showcase.offsetHeight;
+    const showcaseObserver=new ResizeObserver(()=>{
+      const height=showcase.offsetHeight;
+      if(Math.abs(height-showcaseHeight)<2)return;
+      showcaseHeight=height;
+      refresh();
+    });
+    showcaseObserver.observe(showcase);
+    permanentCleanups.push(()=>showcaseObserver.disconnect());
+  }
   qa('img').filter(image=>!image.complete&&!(Number(image.getAttribute('width'))>0&&Number(image.getAttribute('height'))>0)).forEach(image=>on(image,'load',refresh,{once:true}));
   let initialPositioned=false;
   const positionInitialHash=()=>{

@@ -465,3 +465,4 @@ html #bookingwhale #features .bw-ui-window{border:1px solid #e3e3e8!important;bo
 @media(min-width:901px){#bookingwhale #main-content .bw-hero-live.is-spread-ready{padding-top:40px}#bookingwhale #main-content .bw-hero-live.is-spread-ready>.bw-container{margin-top:0;margin-bottom:auto}}
 html #bookingwhale #features .bw-ui-window{border:.5px solid #d9d9de!important;box-shadow:0 1px 3px rgba(0,0,0,.03),0 20px 40px -28px rgba(0,0,0,.16)!important}
 @media(max-resolution:1dppx){html #bookingwhale #features .bw-ui-window{border:1px solid #ebebef!important}}
+@media(max-width:900px){.bw-js #bookingwhale .bwx-reveal{transform:none}.bw-js #bookingwhale #main-content #clients .bwx-tile.bwx-reveal{transform:none}}
