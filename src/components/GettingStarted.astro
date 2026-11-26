@@ -9,7 +9,7 @@ const steps = [
 <section class="bw-container bw-section bw-how" id="how">
   <div class="bw-journey-head"><div class="bw-heading"><span class="bw-eyebrow">คุณกำหนดรอบ ลูกค้าเลือกจอง</span><h2>เริ่มรับจอง <em>ใน 3 ขั้นตอน</em></h2></div><a class="bw-inline-link" href="#contact">คุยกับทีมงาน <Icon name="arrow-up-right" class="bw-action-icon" /></a></div>
   <div class="bwx-steps" role="list">
-    {steps.map((step, index) => <article class="bwx-step" role="listitem">
+    {steps.map((step, index) => <div class="bwx-step" role="listitem">
       <div class={`bwx-step-visual bwx-step-scene bwx-scene-${index + 1}`} aria-hidden="true">
         {index === 0 && <div class="bwx-phone"><div class="bwx-ph-bar"><b>9:41</b><i></i></div><div class="bwx-ph-head"><img src="/assets/showcase/logo.webp" width="40" height="40" alt="" /><b>Whale Guide</b></div><div class="bwx-ph-chat"><span class="bwx-bub"><i></i><i class="s"></i></span><span class="bwx-bub bwx-bub-me"><i class="s"></i></span></div><div class="bwx-ph-menu"><span class="is-on"><Icon name="calendar-check" />จองคิว</span><span><Icon name="utensils" />เมนู</span><span><Icon name="map-pin" />แผนที่</span><span><Icon name="phone" />ติดต่อร้าน</span></div></div>}
         {index === 1 && <div class="bwx-win"><div class="bwx-win-bar"><i></i><i></i><i></i><span>Booking Whale</span></div><div class="bwx-win-body"><div class="bwx-win-side"><img src="/assets/showcase/logo.webp" width="40" height="40" alt="" /><i></i><i class="is-on"></i><i></i><i></i></div><div class="bwx-win-main"><div class="bwx-win-title"><b>ตั้งค่ารอบจอง</b><span>ต.ค. 2569</span></div><div class="bwx-win-rows"><span><b>17:00–18:00</b><i></i><small>4 คน</small><em class="bwx-ph-sw is-on"></em></span><span><b>18:00–19:00</b><i></i><small>4 คน</small><em class="bwx-ph-sw is-on"></em></span><span><b>19:00–20:00</b><i></i><small>8 คน</small><em class="bwx-ph-sw is-on"></em></span><span><b>20:30–21:30</b><i></i><small>4 คน</small><em class="bwx-ph-sw"></em></span></div></div></div></div>}
@@ -21,6 +21,6 @@ const steps = [
       <p class="bwx-step-label"><span>0{index + 1}</span>{step.label}</p>
       <h3>{step.title}</h3>
       <p class="bwx-step-desc">{step.description}</p>
-    </article>)}
+    </div>)}
   </div>
 </section>

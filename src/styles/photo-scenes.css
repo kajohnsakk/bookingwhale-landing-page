@@ -36,7 +36,7 @@ html #bookingwhale #main-content #how .bwx-ph-lines i.s{width:60%}
 html #bookingwhale #main-content #how .bwx-win{position:absolute;top:22px;left:22px;width:440px;height:300px;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 24px 48px -24px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05);font-family:var(--bwx-font);color:var(--bwx-ink,#1d1d1f);text-align:left;line-height:1.25}
 html #bookingwhale #main-content #how .bwx-win-bar{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-bottom:1px solid #f0f0f3;background:#fafafa}
 html #bookingwhale #main-content #how .bwx-win-bar i{width:7px;height:7px;border-radius:50%;background:#e1e1e6}
-html #bookingwhale #main-content #how .bwx-win-bar span{margin-left:10px;font-size:9px;color:#8e8e93}
+html #bookingwhale #main-content #how .bwx-win-bar span{margin-left:10px;font-size:10px;color:#5f5f64}
 html #bookingwhale #main-content #how .bwx-win-body{display:flex;height:100%}
 html #bookingwhale #main-content #how .bwx-win-side{display:flex;flex-direction:column;gap:9px;width:46px;padding:10px 0;align-items:center;border-right:1px solid #f0f0f3}
 html #bookingwhale #main-content #how .bwx-win-side img{width:20px;height:20px;border-radius:50%;margin-bottom:4px}
