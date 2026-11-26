@@ -1,0 +1,27 @@
+---
+import '../styles/feature-showcase.css';
+import keys from '../data/feature-showcase-keys.json';
+import { localeFromPath, translate } from '../i18n';
+const locale = localeFromPath(Astro.url.pathname);
+const dict = locale === 'th' ? {} : Object.fromEntries((keys as string[]).map(key => [key, translate(key, locale)]).filter(([key, value]) => value !== key));
+---
+<span id="features" class="bfs-anchor" aria-hidden="true"></span>
+<section class="bfs" id="bfs-showcase" aria-labelledby="bfs-heading">
+  <div class="bfs-gridbg" aria-hidden="true"></div>
+  <div class="bfs-head">
+    <h2 id="bfs-heading"><span>ระบบจองที่ร้านใช้ได้ครบ</span>ตั้งแต่ลูกค้าจองถึงหลังบ้าน</h2>
+    <p><span class="ph">เลือกดูแต่ละส่วนของ Booking Whale</span></p>
+  </div>
+  <div class="bfs-wrap">
+    <div class="bfs-stage">
+      <div class="bfs-frame"><div class="bfs-screen" id="bfs-screen"></div></div>
+      <div class="bfs-floats" id="bfs-floats"></div>
+      <div class="bfs-panel">
+        <div class="bfs-tiles" role="tablist" aria-label="ฟีเจอร์ของ Booking Whale" id="bfs-tiles"></div>
+        <p class="bfs-desc" id="bfs-desc" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="bfs-i18n" set:html={JSON.stringify(dict)}></script>
+<script>import '../scripts/feature-showcase.js';</script>

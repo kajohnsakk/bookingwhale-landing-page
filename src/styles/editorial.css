@@ -33,7 +33,7 @@
 .bw-editorial-page .bw-language-options a:is(:hover,[aria-current]){background:#edf2ff;color:#0747ff}
 .editorial-breadcrumb{font-size:13px;color:#617087;padding-block:24px}
 .editorial-breadcrumb ol{display:flex;flex-wrap:wrap;gap:8px 12px;list-style:none;padding:0;margin:0}
-.editorial-breadcrumb a{color:#617087;text-decoration:none}
+.editorial-breadcrumb a{display:inline-block;padding:12px 0;margin:-12px 0;color:#617087;text-decoration:none}
 .editorial-breadcrumb a:hover{color:#0747ff}
 .editorial-breadcrumb li:not(:last-child)::after{content:'/';margin-left:12px;color:#617087}
 .editorial-intro{max-width:none;margin:32px 0 48px}

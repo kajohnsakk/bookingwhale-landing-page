@@ -1,0 +1,52 @@
+Homepage feature showcase, contact card and photo scenes, added 2026-11-26.
+Illustrative stock photographs, not Booking Whale customer endorsements.
+Resized WebP derivatives of photos already documented elsewhere in this project.
+
+restaurant.webp (600x900)
+Sydney Sang — Stylish Modern Cafe Interior with Sunlight
+https://www.pexels.com/photo/stylish-modern-cafe-interior-with-sunlight-29394565/
+See ../business/SOURCES.txt
+
+cafe-1200.webp (600x801)
+Jason Leung — cozy restaurant interior
+https://unsplash.com/photos/cozy-restaurant-interior-with-wooden-tables-and-chairs-qm6Ddb2qu7A
+See ../business/food-beverage/SOURCES.txt
+
+wellness.webp
+Selective Focus Photo of Woman Getting a Massage
+https://www.pexels.com/photo/selective-focus-photo-of-woman-getting-a-massage-3764568/
+See ../business/SOURCES.txt
+
+fitness.webp
+People Meditating in a Yoga Class
+https://www.pexels.com/photo/people-meditating-in-a-yoga-class-5890296/
+See ../business/SOURCES.txt
+
+class.webp
+Kampus Production — People Doing Pottery
+https://www.pexels.com/photo/people-doing-pottery-6023597/
+See ../business/SOURCES.txt
+
+pilates.webp (600x900)
+Ahmet Kurt — Woman does pilates exercises in a studio
+https://unsplash.com/photos/woman-does-pilates-exercises-in-a-studio-8pGoTGWeAJc
+See ../business/fitness-sports/SOURCES.txt
+
+skincare.webp
+Gustavo Fring — Woman Getting a Facial Treatment
+https://www.pexels.com/photo/woman-getting-a-facial-treatment-3985332/
+See ../business/scenarios/SOURCES.txt
+
+boxing.webp
+Mikhail Nilov — Man Training A Woman In Boxing
+https://www.pexels.com/photo/man-training-a-woman-in-boxing-6740346/
+See ../business/scenarios/SOURCES.txt
+
+emma-wilson-128.webp, daniel-carter-128.webp
+Random User Generator portraits with fictional display names. See ../avatars/SOURCES.txt
+
+hero-asia-1.webp, hero-asia-2.webp, hero-asia-3.webp
+Copies of ../avatars/hero-asia-*.webp. No source note exists for these yet.
+
+logo.webp
+Booking Whale logo.

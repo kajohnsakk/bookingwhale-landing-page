@@ -2314,5 +2314,673 @@
   "โทร 097-016-6045": {
     "en": "Call 097-016-6045",
     "zh": "拨打 097-016-6045"
+  },
+  "+ จองใหม่": {
+    "en": "+ New booking",
+    "zh": "+ 新预订"
+  },
+  "/12 คน": {
+    "en": "/12 guests",
+    "zh": "/12 人"
+  },
+  "10 ครั้ง": {
+    "en": "10 visits",
+    "zh": "10 次"
+  },
+  "9 ครั้ง": {
+    "en": "9 visits",
+    "zh": "9 次"
+  },
+  "8 ครั้ง": {
+    "en": "8 visits",
+    "zh": "8 次"
+  },
+  "7 ครั้ง": {
+    "en": "7 visits",
+    "zh": "7 次"
+  },
+  "20 ครั้ง": {
+    "en": "20 visits",
+    "zh": "20 次"
+  },
+  "12 การจอง": {
+    "en": "12 bookings",
+    "zh": "12 个预订"
+  },
+  "26 ต.ค.": {
+    "en": "26 Oct",
+    "zh": "10月26日"
+  },
+  "30 พ.ย.": {
+    "en": "30 Nov",
+    "zh": "11月30日"
+  },
+  "QR สมาชิก": {
+    "en": "Member QR",
+    "zh": "会员二维码"
+  },
+  "· มัดจำ ฿500": {
+    "en": "· ฿500 deposit",
+    "zh": "· 订金 ฿500"
+  },
+  "การจองของคุณจะถึงในอีก 2 ชั่วโมง": {
+    "en": "Your booking starts in 2 hours",
+    "zh": "您的预订将在 2 小时后开始"
+  },
+  "การจองทั้งหมด": {
+    "en": "All bookings",
+    "zh": "全部预订"
+  },
+  "กำหนดรอบ จำนวนที่รับ และช่วงเวลาเปิดจอง": {
+    "en": "Set rounds, capacity and booking windows",
+    "zh": "设置场次、名额和开放预订时间"
+  },
+  "กำหนดรอบ และจำนวนที่รับ": {
+    "en": "Set rounds and capacity",
+    "zh": "设置场次和名额"
+  },
+  "ของลูกค้าโดยตรง": {
+    "en": "straight to customers",
+    "zh": "直接发给顾客"
+  },
+  "ขอบคุณ!": {
+    "en": "Thank you!",
+    "zh": "谢谢！"
+  },
+  "ขายแพ็กเกจแบบเหมาครั้ง": {
+    "en": "Sell multi-visit packages",
+    "zh": "销售多次套餐"
+  },
+  "ขายแพ็กเกจแบบเหมาครั้ง ดูสิทธิ์คงเหลือของลูกค้าได้ทันที": {
+    "en": "Sell multi-visit packages and see each customer's remaining visits",
+    "zh": "销售多次套餐，随时查看顾客剩余次数"
+  },
+  "ข้อความส่งเข้า LINE": {
+    "en": "Messages sent to LINE",
+    "zh": "消息发送到 LINE"
+  },
+  "คงเหลือ": {
+    "en": "Remaining",
+    "zh": "剩余"
+  },
+  "คน": {
+    "en": "guests",
+    "zh": "人"
+  },
+  "ครั้ง": {
+    "en": "visits",
+    "zh": "次"
+  },
+  "คุณมายด์": {
+    "en": "Mind",
+    "zh": "Mind"
+  },
+  "จองผ่าน": {
+    "en": "Book via",
+    "zh": "通过"
+  },
+  "จองรอบ 15:30": {
+    "en": "Book the 15:30 round",
+    "zh": "预订 15:30 场"
+  },
+  "จองสำเร็จ": {
+    "en": "Booked",
+    "zh": "预订成功"
+  },
+  "จองเรียบร้อยแล้ว": {
+    "en": "Booking confirmed",
+    "zh": "预订已完成"
+  },
+  "จาก 10": {
+    "en": "of 10",
+    "zh": "共 10"
+  },
+  "จำนวนที่รับ": {
+    "en": "capacity",
+    "zh": "名额"
+  },
+  "ชำระมัดจำ": {
+    "en": "Pay deposit",
+    "zh": "支付订金"
+  },
+  "ซื้อแพ็กเกจ": {
+    "en": "Buy package",
+    "zh": "购买套餐"
+  },
+  "ดาวน์โหลด Excel": {
+    "en": "Download Excel",
+    "zh": "下载 Excel"
+  },
+  "ดูรายงานการจอง": {
+    "en": "See booking reports",
+    "zh": "查看预订报表"
+  },
+  "ดูสิทธิ์คงเหลือของลูกค้า": {
+    "en": "See customers' remaining visits",
+    "zh": "查看顾客剩余次数"
+  },
+  "ด้วย QR": {
+    "en": "with QR",
+    "zh": "二维码"
+  },
+  "ตรวจสลิป": {
+    "en": "slip check",
+    "zh": "核对转账单"
+  },
+  "ตรวจสลิปแล้ว": {
+    "en": "Slip verified",
+    "zh": "转账单已核对"
+  },
+  "ตอนนี้": {
+    "en": "now",
+    "zh": "现在"
+  },
+  "ตัดสิทธิ์แพ็กเกจ": {
+    "en": "Package visit used",
+    "zh": "扣除套餐次数"
+  },
+  "ตั้งค่ารอบ": {
+    "en": "Round settings",
+    "zh": "场次设置"
+  },
+  "ตั้งช่วงเวลาเปิดจองได้": {
+    "en": "Set when bookings open",
+    "zh": "可设置开放预订时间"
+  },
+  "ตุลาคม": {
+    "en": "October",
+    "zh": "十月"
+  },
+  "ต่อรอบหรือต่อคน": {
+    "en": "per round or per guest",
+    "zh": "按场次或按人数"
+  },
+  "ทาง LINE": {
+    "en": "via LINE",
+    "zh": "LINE 通知"
+  },
+  "บน Google": {
+    "en": "on Google",
+    "zh": "Google 评价"
+  },
+  "บัตร 10 ครั้ง · คงเหลือ 8 ครั้ง": {
+    "en": "10-visit pass · 8 left",
+    "zh": "10 次卡 · 剩余 8 次"
+  },
+  "บัตร 10 ครั้ง · คงเหลือ 9 ครั้ง": {
+    "en": "10-visit pass · 9 left",
+    "zh": "10 次卡 · 剩余 9 次"
+  },
+  "บันทึก": {
+    "en": "Save",
+    "zh": "保存"
+  },
+  "บันทึก QR": {
+    "en": "Save QR",
+    "zh": "保存二维码"
+  },
+  "ปฏิทินการจอง": {
+    "en": "Booking calendar",
+    "zh": "预订日历"
+  },
+  "ประวัติการใช้": {
+    "en": "Usage history",
+    "zh": "使用记录"
+  },
+  "ผิวดีขึ้นมาก พนักงานใส่ใจทุกขั้นตอน": {
+    "en": "My skin looks great, and the staff were careful at every step",
+    "zh": "皮肤状态好多了，员工每一步都很用心"
+  },
+  "พร้อมเพย์": {
+    "en": "PromptPay",
+    "zh": "PromptPay"
+  },
+  "มัดจำ": {
+    "en": "Deposit",
+    "zh": "订金"
+  },
+  "มัดจำ +": {
+    "en": "Deposit +",
+    "zh": "订金 +"
+  },
+  "มัดจำ + ตรวจสลิปอัตโนมัติ": {
+    "en": "Deposits + automatic slip checks",
+    "zh": "订金 + 自动核对转账单"
+  },
+  "ยืนยัน เช็กอิน หรือบันทึกไม่มา": {
+    "en": "Confirm, check in or mark no-show",
+    "zh": "确认、签到或标记未到"
+  },
+  "ยืนยัน เช็กอิน หรือบันทึกไม่มาได้ในคลิกเดียว": {
+    "en": "Confirm, check in or mark a no-show in one click",
+    "zh": "一键确认、签到或标记未到"
+  },
+  "รวม": {
+    "en": "Total",
+    "zh": "合计"
+  },
+  "รอบ": {
+    "en": "Round",
+    "zh": "场次"
+  },
+  "รอบ 15:30": {
+    "en": "15:30 round",
+    "zh": "15:30 场"
+  },
+  "รอบและ": {
+    "en": "Rounds &",
+    "zh": "场次与"
+  },
+  "รอบและจำนวนที่รับ": {
+    "en": "Rounds & capacity",
+    "zh": "场次与名额"
+  },
+  "รับสูงสุด": {
+    "en": "Max",
+    "zh": "最多"
+  },
+  "รายงาน + Excel + ใบเสร็จ": {
+    "en": "Reports + Excel + receipts",
+    "zh": "报表 + Excel + 收据"
+  },
+  "รายงานการจอง": {
+    "en": "Booking report",
+    "zh": "预订报表"
+  },
+  "รายงานการจอง-ต.ค.xlsx": {
+    "en": "bookings-oct.xlsx",
+    "zh": "预订报表-10月.xlsx"
+  },
+  "รีวิว → Google": {
+    "en": "Reviews → Google",
+    "zh": "评价 → Google"
+  },
+  "รีวิวต่อบน Google": {
+    "en": "Review on Google",
+    "zh": "在 Google 上评价"
+  },
+  "รีวิวบน Google": {
+    "en": "Google reviews",
+    "zh": "Google 评价"
+  },
+  "ร้านสแกนเพื่อเช็กอิน": {
+    "en": "the shop scans to check them in",
+    "zh": "商家扫码签到"
+  },
+  "ร้านไม่ต้องเปิดดูสลิป": {
+    "en": "No need to open every slip",
+    "zh": "商家无需逐张查看转账单"
+  },
+  "ลูกค้าจองจาก LINE OA": {
+    "en": "Customers book from LINE OA",
+    "zh": "顾客通过 LINE OA 预订"
+  },
+  "ลูกค้าที่พอใจจะถูกพาไป": {
+    "en": "Happy customers are taken",
+    "zh": "满意的顾客会被引导"
+  },
+  "ลูกค้าที่พอใจถูกพาไปรีวิวต่อบน Google": {
+    "en": "Happy customers are sent on to review you on Google",
+    "zh": "满意的顾客会被引导到 Google 留下评价"
+  },
+  "ลูกค้าเปิดหน้าจองจาก LINE OA": {
+    "en": "Customers open your booking page from LINE OA",
+    "zh": "顾客从 LINE OA 打开预订页面"
+  },
+  "ลูกค้าเลือกวันและเวลาที่ว่างได้เอง": {
+    "en": "Customers pick an open date and time themselves",
+    "zh": "顾客自行选择空闲日期和时间"
+  },
+  "ลูกค้าเห็นเฉพาะรอบที่ยังว่าง": {
+    "en": "Customers only see rounds with space left",
+    "zh": "顾客只会看到仍有名额的场次"
+  },
+  "ลูกค้าแสดง QR สมาชิก": {
+    "en": "Customers show their member QR",
+    "zh": "顾客出示会员二维码"
+  },
+  "ลูกค้าแสดง QR สมาชิก ร้านสแกนเพื่อเช็กอิน": {
+    "en": "Customers show their member QR and the shop scans to check them in",
+    "zh": "顾客出示会员二维码，商家扫码签到"
+  },
+  "ลูกค้าโอนผ่าน QR พร้อมเพย์": {
+    "en": "Customers pay by PromptPay QR",
+    "zh": "顾客通过 PromptPay 二维码付款"
+  },
+  "ลูกค้าโอนผ่าน QR พร้อมเพย์ แนบสลิป ระบบตรวจให้อัตโนมัติ": {
+    "en": "Customers pay by PromptPay QR and attach the slip; the system checks it for you",
+    "zh": "顾客通过 PromptPay 二维码付款并上传转账单，系统自动核对"
+  },
+  "ลูกค้าให้คะแนน": {
+    "en": "Customers rate",
+    "zh": "顾客评分"
+  },
+  "วันนี้ · 26 ต.ค.": {
+    "en": "Today · 26 Oct",
+    "zh": "今天 · 10月26日"
+  },
+  "วันอังคาร 26 ต.ค.": {
+    "en": "Tuesday 26 Oct",
+    "zh": "10月26日 星期二"
+  },
+  "ว่าง 1": {
+    "en": "1 left",
+    "zh": "剩 1"
+  },
+  "ว่าง 4": {
+    "en": "4 left",
+    "zh": "剩 4"
+  },
+  "ว่าง 8": {
+    "en": "8 left",
+    "zh": "剩 8"
+  },
+  "สมาชิก": {
+    "en": "Member",
+    "zh": "会员"
+  },
+  "สวัสดีค่ะ จองโต๊ะผ่านเมนูได้เลย": {
+    "en": "Hi! Book a table from the menu",
+    "zh": "您好！可通过菜单预订餐桌"
+  },
+  "สวัสดีค่ะ จองโต๊ะได้เลย": {
+    "en": "Hi! Book a table anytime",
+    "zh": "您好！欢迎预订餐桌"
+  },
+  "ส่งคะแนน": {
+    "en": "Send rating",
+    "zh": "提交评分"
+  },
+  "ส่งยืนยันการจอง": {
+    "en": "Booking confirmations",
+    "zh": "发送预订确认"
+  },
+  "ส่งยืนยันการจองและเตือนก่อนถึงนัด ทาง LINE ให้อัตโนมัติ": {
+    "en": "Sends booking confirmations and reminders on LINE automatically",
+    "zh": "自动通过 LINE 发送预订确认和预约提醒"
+  },
+  "ส่งออก Excel · ออกใบเสร็จ/ใบกำกับภาษี": {
+    "en": "Export to Excel · issue receipts and tax invoices",
+    "zh": "导出 Excel · 开具收据和税务发票"
+  },
+  "ส่งออกเป็น Excel": {
+    "en": "Export to Excel",
+    "zh": "导出为 Excel"
+  },
+  "หลังใช้บริการ": {
+    "en": "after the visit",
+    "zh": "服务结束后"
+  },
+  "฿1,070": {
+    "en": "฿1,070",
+    "zh": "฿1,070"
+  },
+  "฿3,000": {
+    "en": "฿3,000",
+    "zh": "฿3,000"
+  },
+  "฿500": {
+    "en": "฿500",
+    "zh": "฿500"
+  },
+  "฿500.00": {
+    "en": "฿500.00",
+    "zh": "฿500.00"
+  },
+  "เช็กอิน": {
+    "en": "Check in",
+    "zh": "签到"
+  },
+  "เช็กอินด้วย QR": {
+    "en": "QR check-in",
+    "zh": "二维码签到"
+  },
+  "เช็กอินสำเร็จ": {
+    "en": "Checked in",
+    "zh": "签到成功"
+  },
+  "เช็กอินแล้ว": {
+    "en": "Checked in",
+    "zh": "已签到"
+  },
+  "เดือนนี้": {
+    "en": "This month",
+    "zh": "本月"
+  },
+  "เตือนความจำ": {
+    "en": "Reminder",
+    "zh": "提醒"
+  },
+  "เต็ม": {
+    "en": "Full",
+    "zh": "已满"
+  },
+  "เปิดให้จองถึง": {
+    "en": "Bookings open until",
+    "zh": "开放预订至"
+  },
+  "เลือกรอบ": {
+    "en": "Choose a round",
+    "zh": "选择场次"
+  },
+  "เสร็จสิ้น": {
+    "en": "Done",
+    "zh": "已完成"
+  },
+  "เห็นการจองทั้งวัน": {
+    "en": "See the whole day's bookings",
+    "zh": "查看全天预订"
+  },
+  "แจ้งเตือน": {
+    "en": "Reminders",
+    "zh": "提醒"
+  },
+  "แจ้งเตือน LINE อัตโนมัติ": {
+    "en": "Automatic LINE reminders",
+    "zh": "LINE 自动提醒"
+  },
+  "แนบสลิป": {
+    "en": "Attach slip",
+    "zh": "上传转账单"
+  },
+  "แนบสลิป ระบบตรวจอัตโนมัติ": {
+    "en": "Attach the slip, checked automatically",
+    "zh": "上传转账单，系统自动核对"
+  },
+  "แพ็กเกจและสมาชิก": {
+    "en": "Packages & memberships",
+    "zh": "套餐与会员"
+  },
+  "และกดยืนยันทีละรายการ": {
+    "en": "and confirm each one by hand",
+    "zh": "逐一手动确认"
+  },
+  "และยอดของร้านในที่เดียว": {
+    "en": "and your totals in one place",
+    "zh": "以及店铺数据都在一处"
+  },
+  "และสมาชิก": {
+    "en": "& memberships",
+    "zh": "与会员"
+  },
+  "และออกใบเสร็จ/ใบกำกับภาษี": {
+    "en": "and issue receipts/tax invoices",
+    "zh": "并开具收据/税务发票"
+  },
+  "และเตือนก่อนถึงนัดให้เอง": {
+    "en": "and reminds them before the visit",
+    "zh": "并在预约前自动提醒"
+  },
+  "และแจ้งยอดคงเหลือทาง LINE": {
+    "en": "and sends the remaining balance on LINE",
+    "zh": "并通过 LINE 通知剩余次数"
+  },
+  "และใบเสร็จ": {
+    "en": "& receipts",
+    "zh": "与收据"
+  },
+  "แสดง QR นี้ที่ร้าน": {
+    "en": "Show this QR at the shop",
+    "zh": "在店内出示此二维码"
+  },
+  "ในปฏิทินเดียว": {
+    "en": "in one calendar",
+    "zh": "尽在一个日历"
+  },
+  "ใบเสร็จรับเงิน": {
+    "en": "Receipt",
+    "zh": "收据"
+  },
+  "ให้คะแนนการใช้บริการ": {
+    "en": "Rate your visit",
+    "zh": "为本次服务评分"
+  },
+  "ให้ลูกค้าซื้อไว้ล่วงหน้า": {
+    "en": "Let customers buy in advance",
+    "zh": "让顾客提前购买"
+  },
+  "ได้ทุกครั้งที่มาใช้บริการ": {
+    "en": "every time they visit",
+    "zh": "每次到店都可使用"
+  },
+  "ได้ในคลิกเดียว": {
+    "en": "in one click",
+    "zh": "一键完成"
+  },
+  "ไม่ต้องติดตั้งแอป": {
+    "en": "No app to install",
+    "zh": "无需安装应用"
+  },
+  "ไม่ต้องแชทถามคิว": {
+    "en": "No more chatting to ask for a slot",
+    "zh": "无需再聊天询问空位"
+  },
+  "ไม่มา": {
+    "en": "No-show",
+    "zh": "未到"
+  },
+  "−1 ครั้ง": {
+    "en": "−1 visit",
+    "zh": "−1 次"
+  },
+  "ระบบจองที่ร้านใช้ได้ครบ": {
+    "en": "One booking system for your shop",
+    "zh": "一套完整的店铺预订系统"
+  },
+  "ตั้งแต่ลูกค้าจองถึงหลังบ้าน": {
+    "en": "from customer booking to back office",
+    "zh": "从顾客预订到后台管理"
+  },
+  "เลือกดูแต่ละส่วนของ Booking Whale": {
+    "en": "Explore each part of Booking Whale",
+    "zh": "逐一查看 Booking Whale 的功能"
+  },
+  "Booking Whale สำหรับร้านของคุณ": {
+    "en": "Booking Whale for your shop",
+    "zh": "为您的店铺打造的 Booking Whale"
+  },
+  "ฟีเจอร์ของ Booking Whale": {
+    "en": "Booking Whale features",
+    "zh": "Booking Whale 功能"
+  },
+  "มัดจำ + ตรวจสลิป": {
+    "en": "Deposit + slip check",
+    "zh": "订金 + 核对转账单"
+  },
+  "แจ้งเตือนทาง LINE": {
+    "en": "LINE reminders",
+    "zh": "LINE 提醒"
+  },
+  "รายงานและใบเสร็จ": {
+    "en": "Reports & receipts",
+    "zh": "报表与收据"
+  },
+  "ลูกค้ากดจองจากเมนู LINE": {
+    "en": "Customers book from the LINE menu",
+    "zh": "顾客从 LINE 菜单预订"
+  },
+  "รอบต่อวัน": {
+    "en": "slots a day",
+    "zh": "个时段/天"
+  },
+  "จองแล้ว 12 คน": {
+    "en": "12 booked",
+    "zh": "已有 12 人预订"
+  },
+  "ตัวอย่างการจองใหม่ที่ร้านได้รับผ่าน LINE": {
+    "en": "Example of a new booking the shop receives through LINE",
+    "zh": "商家通过 LINE 收到新预订的示例"
+  },
+  "การจองใหม่": {
+    "en": "New booking",
+    "zh": "新预订"
+  },
+  "Emma · 1 ที่": {
+    "en": "Emma · 1 spot",
+    "zh": "Emma · 1 个名额"
+  },
+  "ยืนยันผ่าน LINE แล้ว": {
+    "en": "Confirmed on LINE",
+    "zh": "已通过 LINE 确认"
+  },
+  "ส่งเตือนก่อนถึงเวลา 1 ชม.": {
+    "en": "Reminder sent 1 hour before",
+    "zh": "提前 1 小时发送提醒"
+  },
+  "วันนี้": {
+    "en": "Today",
+    "zh": "今天"
+  },
+  "ตัวอย่างหน้าจองและหน้ารีวิวบนมือถือของลูกค้า": {
+    "en": "Example booking and review screens on a customer's phone",
+    "zh": "顾客手机上的预订与评价页面示例"
+  },
+  "เขียนรีวิวบน Google": {
+    "en": "Review on Google",
+    "zh": "在 Google 上评价"
+  },
+  "สแกนเพื่อจอง": {
+    "en": "Scan to book",
+    "zh": "扫码预订"
+  },
+  "8 คน": {
+    "en": "8 guests",
+    "zh": "8 位"
+  },
+  "พ.ย. 2569": {
+    "en": "Nov 2026",
+    "zh": "2026年11月"
+  },
+  "พิลาทิส · ว่าง 3": {
+    "en": "Pilates · 3 left",
+    "zh": "普拉提 · 余3位"
+  },
+  "พิลาทิส · ว่าง 5": {
+    "en": "Pilates · 5 left",
+    "zh": "普拉提 · 余5位"
+  },
+  "12 พ.ย. · 1 คน": {
+    "en": "12 Nov · 1 guest",
+    "zh": "11月12日 · 1位"
+  },
+  "ร้านนวดอยากเปิดรับจองผ่าน LINE": {
+    "en": "My massage shop wants to take bookings on LINE",
+    "zh": "我的按摩店想通过 LINE 接受预订"
+  },
+  "ร้านอาหารที่เปิดรับจองผ่าน LINE OA ด้วย Booking Whale": {
+    "en": "Restaurants taking bookings through LINE OA with Booking Whale",
+    "zh": "通过 Booking Whale 在 LINE OA 接受预订的餐厅"
+  },
+  "สาขาที่เปิดรับจอง": {
+    "en": "branches taking bookings",
+    "zh": "家门店接受预订"
+  },
+  "เปิดรับจองผ่าน LINE OA": {
+    "en": "Takes bookings on LINE OA",
+    "zh": "通过 LINE OA 接受预订"
+  },
+  "จังหวัด": {
+    "en": "provinces",
+    "zh": "个府"
   }
 }

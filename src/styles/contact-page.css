@@ -1,100 +1,101 @@
-#bookingwhale .cp{--cp-ink:#222;--cp-muted:#6a6a6a;--cp-line:#ddd;--cp-soft:#f7f7f7;--cp-blue:#0747ff;padding-bottom:96px;color:var(--cp-ink);font-family:'IBM Plex Sans Thai',system-ui,sans-serif}
+#bookingwhale .cp{--cp-ink:#1d1d1f;--cp-muted:#6e6e73;--cp-grey:#f5f5f7;--cp-line:#e5e5ea;--cp-blue:#0747ff;padding-bottom:96px;color:var(--cp-ink);font-family:'IBM Plex Sans Thai',system-ui,sans-serif}
 #bookingwhale .cp :is(h1,h2,p,a,button,span,strong){font-family:inherit}
-#bookingwhale .cp-head{margin:24px 0 40px}
-#bookingwhale .cp-head h1{margin:0;font-size:32px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
-#bookingwhale .cp-head p{margin:8px 0 0;color:var(--cp-muted);font-size:18px;line-height:1.6;text-wrap:balance}
-#bookingwhale .cp-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
-#bookingwhale .cp-list{border:1px solid var(--cp-line);border-radius:12px}
-#bookingwhale .cp-row{display:flex;align-items:center;gap:20px;padding:22px 24px}
-#bookingwhale .cp-row+.cp-row{border-top:1px solid #ebebeb}
-#bookingwhale .cp-row-icon{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;color:var(--cp-ink)}
-#bookingwhale .cp-row-icon svg{width:24px;height:24px;stroke-width:1.6}
-#bookingwhale .cp-row-text{display:flex;flex-direction:column;flex:1;min-width:0}
-#bookingwhale .cp-row-text strong{font-size:17px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
-#bookingwhale .cp-row-text>span{color:var(--cp-muted);font-size:14px;line-height:1.55}
-#bookingwhale .cp-row-text a{color:inherit;text-decoration:none}
-#bookingwhale .cp-row-text>span a{color:var(--cp-ink);font-weight:500;text-decoration:underline;text-decoration-color:#c4c4c4;text-underline-offset:3px}
-#bookingwhale .cp-row-text a:hover{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
-#bookingwhale .cp-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;box-sizing:border-box;min-width:96px;min-height:40px;padding:8px 16px;border:1px solid var(--cp-ink);border-radius:999px;background:#fff;color:var(--cp-ink);font:inherit;font-size:14px;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
-#bookingwhale .cp-act:hover{background:var(--cp-soft)}
+#bookingwhale .cp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:64px;margin-top:24px}
+#bookingwhale .cp-main{display:flex;flex-direction:column;min-width:0}
+#bookingwhale .cp-eyebrow{display:block;margin-bottom:12px;color:var(--cp-muted);font-size:15px;line-height:1.4}
+#bookingwhale .cp-head h1{margin:0;font-size:clamp(34px,3.6vw,48px);line-height:1.2;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+#bookingwhale .cp-head p{max-width:460px;margin:14px 0 0;color:var(--cp-muted);font-size:18px;line-height:1.65;text-wrap:pretty}
+#bookingwhale .cp-list{display:flex;flex-direction:column;gap:10px;margin-top:36px}
+#bookingwhale .cp-tile{display:flex;align-items:center;gap:16px;padding:16px 16px 16px 18px;border-radius:20px;background:var(--cp-grey)}
+#bookingwhale .cp-tile-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#fff;color:var(--cp-ink)}
+#bookingwhale .cp-tile-icon svg{width:22px;height:22px;stroke-width:1.6}
+#bookingwhale .cp-tile-icon img{width:28px;height:28px;border-radius:8px}
+#bookingwhale .cp-tile-text{display:flex;flex-direction:column;flex:1;min-width:0}
+#bookingwhale .cp-tile-text strong{font-size:17px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+#bookingwhale .cp-tile-text>span{color:var(--cp-muted);font-size:14px;line-height:1.55}
+#bookingwhale .cp-tile-text a{color:inherit;text-decoration:none}
+#bookingwhale .cp-tile-text>span a{display:inline-block;padding:10px 0;margin:-10px 0;color:var(--cp-ink);font-weight:500;text-decoration:underline;text-decoration-color:#c4c4c4;text-underline-offset:3px}
+#bookingwhale .cp-tile-text a:hover{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+#bookingwhale .cp-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-sizing:border-box;min-width:96px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:#fff;color:var(--cp-ink);font:inherit;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+#bookingwhale .cp-act:hover{background:#ebebef}
 #bookingwhale .cp-act:active{transform:scale(.97)}
-#bookingwhale .cp-act-line{border-color:#007f3a;background:#007f3a;color:#fff}
-#bookingwhale .cp-act-line:hover{border-color:#006b31;background:#006b31}
+#bookingwhale .cp-act-line{background:#007f3a;color:#fff}
+#bookingwhale .cp-act-line:hover{background:#006b31}
 #bookingwhale .cp-copy svg{display:none;width:16px;height:16px}
-#bookingwhale .cp-copy.is-copied{border-color:#1b8a4b;background:#eaf7ef;color:#1b6b3d}
+#bookingwhale .cp-copy.is-copied{background:#eaf7ef;color:#1b6b3d}
 #bookingwhale .cp-copy.is-copied svg{display:block;animation:cp-pop .3s cubic-bezier(.3,1.6,.5,1)}
 @keyframes cp-pop{from{transform:scale(.3)}to{transform:scale(1)}}
-#bookingwhale .cp-card{padding:28px;border:1px solid var(--cp-line);border-radius:12px}
-#bookingwhale .cp-card h2{margin:0;font-size:22px;line-height:1.4;font-weight:600;letter-spacing:-.01em}
-#bookingwhale .cp-steps{margin:20px 0 0;padding:0;list-style:none}
-#bookingwhale .cp-steps li{position:relative;display:flex;gap:16px;padding-bottom:22px}
-#bookingwhale .cp-steps li:not(:last-child)::before{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:1px;background:var(--cp-line)}
-#bookingwhale .cp-step-dot{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border:1px solid var(--cp-ink);border-radius:50%;font-size:13px;font-weight:600;line-height:1}
-#bookingwhale .cp-steps li>span:last-child{display:flex;flex-direction:column}
-#bookingwhale .cp-steps strong{font-size:16px;line-height:1.5;font-weight:600}
-#bookingwhale .cp-steps li>span:last-child>span{margin-top:2px;color:var(--cp-muted);font-size:14px;line-height:1.6}
-#bookingwhale .cp-card-foot{display:flex;flex-direction:column;gap:4px;margin-top:2px;padding-top:20px;border-top:1px solid #ebebeb;font-size:15px;line-height:1.5}
-#bookingwhale .cp-card-foot span{color:var(--cp-muted)}
-#bookingwhale .cp-card-foot a{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0;align-self:flex-start;color:var(--cp-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-#bookingwhale .cp-card-foot a:hover{color:var(--cp-blue)}
+
+#bookingwhale .cp-next{margin-top:auto;padding-top:40px}
+#bookingwhale .cp-next h2{margin:0 0 12px;color:var(--cp-muted);font-size:15px;line-height:1.4;font-weight:500}
+#bookingwhale .cp-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:0;padding:0;list-style:none;font-size:16px;font-weight:600;line-height:1.4}
+#bookingwhale .cp-steps li{display:flex;align-items:center;gap:8px}
+#bookingwhale .cp-steps li+li::before{content:"";width:28px;height:1px;margin:0 12px;background:#d2d2d7}
+#bookingwhale .cp-steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cp-ink);color:#fff;font-size:13px}
+#bookingwhale .cp-next-foot{margin:16px 0 0;font-size:15px;line-height:1.6}
+#bookingwhale .cp-next-foot span{color:var(--cp-muted)}
+#bookingwhale .cp-next-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--cp-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#bookingwhale .cp-next-foot a:hover{color:var(--cp-blue)}
 #bookingwhale .cp :is(a,button):focus-visible{outline:2px solid var(--cp-ink);outline-offset:2px}
 #bookingwhale .cp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-@media(max-width:900px){
-#bookingwhale .cp-layout{grid-template-columns:minmax(0,1fr);gap:32px}
-}
-@media(max-width:600px){
-#bookingwhale .cp{padding-bottom:64px}
-#bookingwhale .cp-head{margin:8px 0 28px}
-#bookingwhale .cp-head h1{font-size:26px}
-#bookingwhale .cp-head p{font-size:16px}
-#bookingwhale .cp-row{gap:12px;padding:16px}
-#bookingwhale .cp-row-text strong{font-size:16px}
-#bookingwhale .cp-act{min-width:72px;padding:8px 12px}
-#bookingwhale .cp-card{padding:22px}
-}
-@media(prefers-reduced-motion:reduce){#bookingwhale .cp *{transition:none!important;animation:none!important}}
-@media(max-width:360px){#bookingwhale .cp-row-text strong{font-size:15px}#bookingwhale .cp-row{padding-inline:14px}#bookingwhale .cp-act{min-width:64px}}
-#bookingwhale .cp-main{display:flex;flex-direction:column;gap:24px;min-width:0}
-#bookingwhale .cp-photo{position:relative;align-self:stretch;min-height:520px;margin:0;border-radius:16px;overflow:hidden;background:#f2f2f2}
+#bookingwhale .cp-photo{position:relative;align-self:stretch;min-height:600px;margin:0;border-radius:28px;overflow:hidden;background:#ececf0}
 #bookingwhale .cp-photo picture{position:absolute;inset:0;display:block}
 #bookingwhale .cp-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;transform-origin:45% 35%}
-#bookingwhale .cp-chip{position:absolute;display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:10px 14px;border:1px solid #ebebeb;border-radius:14px;background:#fff;color:var(--cp-ink)}
-#bookingwhale .cp-chip>span:last-of-type,#bookingwhale .cp-chip>span:nth-child(2){display:flex;flex-direction:column;min-width:0}
-#bookingwhale .cp-chip strong{font-size:13px;line-height:1.35;font-weight:600}
-#bookingwhale .cp-chip span span{color:var(--cp-muted);font-size:12px;line-height:1.4}
-#bookingwhale .cp-chip-msg{left:16px;bottom:72px;max-width:min(78%,300px)}
-#bookingwhale .cp-chip-msg>img{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid #ebebeb}
-#bookingwhale .cp-chip-msg>i{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#06c755}
-#bookingwhale .cp-chip-date{right:16px;bottom:16px}
-#bookingwhale .cp-chip-icon{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;color:var(--cp-ink)}
-#bookingwhale .cp-chip-icon svg{width:22px;height:22px;stroke-width:1.6}
-@media(prefers-reduced-motion:no-preference){
+#bookingwhale .cp-phone{position:absolute;left:24px;bottom:-130px;z-index:1;display:flex;flex-direction:column;width:230px;height:400px;border:6px solid #fff;border-radius:32px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.45);color:var(--cp-ink);line-height:1.35;text-align:left}
+#bookingwhale .cp-ph-bar{display:flex;align-items:center;justify-content:space-between;flex:none;height:22px;padding:0 14px;font-size:10px;font-weight:600}
+#bookingwhale .cp-ph-bar i{width:26px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 9px)}
+#bookingwhale .cp-ph-head{display:flex;align-items:center;gap:8px;padding:6px 12px 10px;border-bottom:1px solid #f0f0f0}
+#bookingwhale .cp-ph-head img{width:28px;height:28px;border-radius:50%;border:1px solid #ebebeb}
+#bookingwhale .cp-ph-head span{display:flex;flex-direction:column}
+#bookingwhale .cp-ph-head strong{font-size:12px;font-weight:600}
+#bookingwhale .cp-ph-head small{font-size:9px;color:var(--cp-muted)}
+#bookingwhale .cp-ph-chat{display:flex;flex-direction:column;gap:8px;flex:1;padding:12px 10px;background:#f7f8fa}
+#bookingwhale .cp-bub{max-width:82%;padding:8px 10px;border-radius:14px 14px 14px 4px;background:#fff;font-size:11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#bookingwhale .cp-bub-me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:#b7efb2;color:#0b3d12}
+#bookingwhale .cp-ph-appt{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#bookingwhale .cp-ph-appt span:last-child{display:flex;flex-direction:column}
+#bookingwhale .cp-ph-appt strong{font-size:11px;font-weight:600}
+#bookingwhale .cp-ph-appt small{font-size:10px;color:var(--cp-muted)}
+#bookingwhale .cp-ph-icon{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--cp-blue);color:#fff}
+#bookingwhale .cp-ph-icon svg{width:15px;height:15px}
+
+
+@media (prefers-reduced-motion:no-preference){
 #bookingwhale .cp-photo img{animation:cp-drift 22s ease-in-out infinite alternate}
-#bookingwhale .cp-chip-msg{animation:cp-cycle-a 9s cubic-bezier(.2,1,.4,1) .4s infinite both}
-#bookingwhale .cp-chip-date{animation:cp-cycle-b 9s cubic-bezier(.2,1,.4,1) .4s infinite both}
-#bookingwhale .cp-chip-msg>i{animation:cp-cycle-badge 9s ease .4s infinite both}
-#bookingwhale .cp-chip-icon svg{animation:cp-cycle-tick 9s ease .4s infinite both}
-#bookingwhale .cp-row{animation:cp-rise .6s cubic-bezier(.2,1,.4,1) both}
-#bookingwhale .cp-row:nth-child(2){animation-delay:.08s}
-#bookingwhale .cp-row:nth-child(3){animation-delay:.16s}
-#bookingwhale .cp-photo{animation:cp-fade .8s ease both}
+#bookingwhale .cp-phone .cp-bub,#bookingwhale .cp-phone .cp-ph-appt{animation:cp-ph-in 9s cubic-bezier(.2,1,.4,1) infinite both}
+#bookingwhale .cp-phone .cp-bub:nth-child(2){animation-delay:.8s}
+#bookingwhale .cp-phone .cp-ph-appt{animation-delay:1.6s}
+#bookingwhale .cp-layout{animation:cp-fade .8s ease both}
+#bookingwhale .cp.cp-js .cp-photo:not(.is-in) :is(img,.cp-phone *){animation-play-state:paused}
 }
-@keyframes cp-drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
-@keyframes cp-cycle-a{0%{opacity:0;transform:translateY(14px) scale(.96)}7%,86%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes cp-cycle-b{0%,15%{opacity:0;transform:translateY(14px) scale(.96)}23%,86%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(-6px)}}
-@keyframes cp-cycle-badge{0%,9%{transform:scale(0)}13%,86%{transform:scale(1)}93%,100%{transform:scale(0)}}
-@keyframes cp-cycle-tick{0%,23%{transform:scale(.4) rotate(-20deg)}29%,100%{transform:none}}
-@keyframes cp-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes cp-fade{from{opacity:0}to{opacity:1}}
-#bookingwhale .cp.cp-js .cp-card[data-reveal] .cp-step-dot{transition:background-color .4s ease,color .4s ease,border-color .4s ease}
-#bookingwhale .cp.cp-js .cp-card[data-reveal] .cp-steps li::before{transform-origin:top;transform:scaleY(0);transition:transform .5s ease}
-#bookingwhale .cp.cp-js .cp-card.is-in .cp-steps li::before{transform:none}
-#bookingwhale .cp.cp-js .cp-card.is-in .cp-step-dot{border-color:var(--cp-ink);background:var(--cp-ink);color:#fff}
-#bookingwhale .cp.cp-js .cp-card.is-in .cp-steps li:nth-child(1) .cp-step-dot{transition-delay:.2s}
-#bookingwhale .cp.cp-js .cp-card.is-in .cp-steps li:nth-child(1)::before{transition-delay:.45s}
-#bookingwhale .cp.cp-js .cp-card.is-in .cp-steps li:nth-child(2) .cp-step-dot{transition-delay:.9s}
-#bookingwhale .cp.cp-js .cp-card.is-in .cp-steps li:nth-child(2)::before{transition-delay:1.15s}
-#bookingwhale .cp.cp-js .cp-card.is-in .cp-steps li:nth-child(3) .cp-step-dot{transition-delay:1.6s}
-@media(max-width:900px){#bookingwhale .cp-photo{order:1;min-height:0;aspect-ratio:3/2;width:100%}#bookingwhale .cp-layout{display:flex;flex-direction:column;gap:24px}#bookingwhale .cp-main{display:contents}#bookingwhale .cp-list{order:0;width:100%;box-sizing:border-box}#bookingwhale .cp-card{order:2;width:100%;box-sizing:border-box}}
-@media(max-width:600px){#bookingwhale .cp-photo{aspect-ratio:4/3;border-radius:14px}#bookingwhale .cp-chip{padding:8px 12px}#bookingwhale .cp-chip-msg{left:12px;bottom:76px;max-width:calc(100% - 24px)}#bookingwhale .cp-chip-date{right:12px;bottom:12px}}
-#bookingwhale .cp.cp-js .cp-photo:not(.is-in) :is(img,.cp-chip,.cp-chip i,.cp-chip-icon svg){animation-play-state:paused}
+@keyframes cp-drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes cp-fade{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes cp-ph-in{0%{opacity:0;translate:0 8px}8%,88%{opacity:1;translate:0 0}96%,100%{opacity:0;translate:0 0}}
+@media (prefers-reduced-motion:reduce){#bookingwhale .cp *{transition:none!important;animation:none!important}}
+@media (max-width:1199px){#bookingwhale .cp-steps{flex-direction:column;align-items:flex-start;gap:10px}#bookingwhale .cp-steps li+li::before{display:none}}
+@media (max-width:900px){
+#bookingwhale .cp-layout{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:8px}
+#bookingwhale .cp-photo{min-height:0;aspect-ratio:4/3}
+#bookingwhale .cp-phone{left:auto;right:20px;bottom:-140px;width:200px;height:380px}
+#bookingwhale .cp-list{margin-top:28px}
+#bookingwhale .cp-next{padding-top:32px}
+}
+@media (max-width:600px){
+#bookingwhale .cp{padding-bottom:64px}
+#bookingwhale .cp-layout{gap:28px}
+#bookingwhale .cp-photo{aspect-ratio:1/1;border-radius:22px}
+#bookingwhale .cp-phone{right:14px;bottom:-110px;width:178px;height:340px;border-width:5px;border-radius:28px}
+#bookingwhale .cp-bub{font-size:10px}
+#bookingwhale .cp-ph-appt strong{font-size:10px}
+#bookingwhale .cp-eyebrow{margin-bottom:8px;font-size:14px}
+#bookingwhale .cp-head h1{font-size:30px}
+#bookingwhale .cp-head p{font-size:16px}
+#bookingwhale .cp-tile{gap:12px;padding:12px 12px 12px 14px;border-radius:18px}
+#bookingwhale .cp-tile-icon{width:42px;height:42px;border-radius:12px}
+#bookingwhale .cp-tile-text strong{font-size:16px}
+#bookingwhale .cp-tile-text>span{font-size:13px}
+#bookingwhale .cp-act{min-width:72px;padding:8px 14px;font-size:14px}
+#bookingwhale .cp-steps{font-size:14px}
+#bookingwhale .cp-steps{flex-direction:column;align-items:flex-start;gap:10px}#bookingwhale .cp-steps li+li::before{display:none}
+}
+@media (max-width:360px){#bookingwhale .cp-tile-text strong{font-size:15px}#bookingwhale .cp-act{min-width:64px}}

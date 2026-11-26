@@ -80,7 +80,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
   qa('[data-language]').forEach(link=>on(link,'click',()=>{link.href=new URL(link.getAttribute('href'),location.origin).pathname+location.hash;}));
   const flowButtons=qa('.bw-flow-steps button');
   let selectScene=()=>{};
-  const navSections=qa('main section[id].bw-section, main #contact');
+  const navSections=qa('main section[id].bw-section, main #contact, main #bfs-showcase');
   const navLinks=qa('[data-nav-section]');
   let navCurrent=null;
   let navFrame=0;
@@ -176,7 +176,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
       cleanups.push(()=>{window.removeEventListener('scroll',onScroll);clearTimeout(timer);});
     };
     selectScene=()=>{};
-    if(!context.conditions.mobile){
+    if(!context.conditions.mobile&&q('.bw-flow')){
       const flow=q('.bw-flow');
       const pin=flow.querySelector('.bw-flow-pin');
       const canvas=flow.querySelector('.bw-flow-canvas');
@@ -449,7 +449,9 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
       track.classList.add('is-spread-track');
       cleanups.push(()=>{heroSection.classList.remove('is-spread-ready');track.classList.remove('is-spread-track');});
       const cards=qa('.bw-spread-card');
-      const positions=[[0,-.07,-3],[0,.47,2],[1,.17,2],[1,.71,-2],[1,.09,3],[1,.63,-2],[0,-.03,-2],[0,.51,3]];
+      const positions=[[0,.11,-3],[0,.55,2],[1,.31,3],[1,.77,-2],[1,.27,3],[1,.71,-3],[0,.15,-2],[0,.6,3]];
+      const jitter=[.06,.22,-.04,.1,.12,-.02,.2,.04];
+      const cardScale=.86;
       const cue=spread.querySelector('.bw-spread-cue');
       const split=gsap.timeline({scrollTrigger:{id:'hero-spread',trigger:track,start:'top top',end:'bottom bottom',scrub:.55,invalidateOnRefresh:true,onUpdate:self=>{settleFastScroll(self);revealHeroAnnotation();}}});
       gsap.set(spread.querySelector('.bw-spread-heading'),{autoAlpha:0,x:0,xPercent:-50,yPercent:-50,y:24});
@@ -472,14 +474,19 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
       cards.forEach((card,i)=>{
         const [column,top,rotation]=positions[i];
         const right=i>=cards.length/2;
+        const narrow=()=>window.innerWidth<1200;
+        const scale=()=>narrow()?.72:cardScale;
+        const side=positions.slice(right?4:0,right?8:4).map(position=>position[1]).sort((a,b)=>a-b);
         const x=()=>{
           const width=card.offsetWidth;
-          const bleed=window.innerWidth<1200?.35:.25;
-          const edge=column===0?-width*bleed:width*(1-bleed)+16;
-          const left=right?window.innerWidth-edge-width:edge;
+          const shown=width*scale();
+          const gutter=narrow()?16:28;
+          const edge=narrow()?gutter+[0,.42,.12,.5][side.indexOf(top)]*shown:(column===0?gutter:gutter+shown+28)+jitter[i]*shown;
+          const left=(right?window.innerWidth-edge-shown:edge)-(width-shown)/2;
           return left-spread.getBoundingClientRect().left-spread.clientWidth/2;
         };
-        split.to(card,{x,y:()=>spread.clientHeight*(top-.5),xPercent:0,yPercent:0,scale:1,rotation,autoAlpha:1,duration:.65,ease:'power2.inOut'},.95+i*.025);
+        const y=()=>spread.clientHeight*((narrow()?[.09,.3,.53,.74][side.indexOf(top)]+(right?.04:0):top)-.5);
+        split.to(card,{x,y,xPercent:0,yPercent:0,scale,rotation,autoAlpha:1,duration:.65,ease:'power2.inOut'},.95+i*.025);
       });
       split.to(spread.querySelector('.bw-spread-heading'),{autoAlpha:1,y:0,duration:.35},1.35);
       if(cue)split.to(cue,{autoAlpha:1,duration:.3},1.5);
@@ -574,89 +581,91 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
     const business=q('.bw-business');
     const rail=q('.bw-business-directory');
     const viewport=q('.bw-industry-viewport');
-    let gallery=null;
-    const touchGallery=context.conditions.touch;
-    const galleryHold=touchGallery?.06:.1;
-    let galleryWidth=0;
-    let galleryTravel=0;
-    let galleryStride=0;
-    const measureGallery=()=>{
-      galleryWidth=viewport.clientWidth;
-      galleryTravel=Math.max(0,rail.scrollWidth-galleryWidth);
-      galleryStride=rail.firstElementChild.offsetWidth+parseFloat(getComputedStyle(rail).columnGap||0);
-    };
-    measureGallery();
-    ScrollTrigger.addEventListener('refreshInit',measureGallery);
-    cleanups.push(()=>ScrollTrigger.removeEventListener('refreshInit',measureGallery));
-    const galleryDistance=()=>galleryTravel;
-    const galleryOffset=()=>gallery?Math.max(0,-Number(gsap.getProperty(rail,'x'))):viewport.scrollLeft;
-    const galleryStep=()=>galleryStride;
-    const moveGallery=direction=>{
-      const offset=galleryOffset();
-      const next=direction==='start'?0:direction==='end'?galleryDistance():gsap.utils.clamp(0,galleryDistance(),offset+direction*galleryStep());
-      const behavior=reduced?'instant':'smooth';
-      if(gallery){
-        const trigger=gallery.scrollTrigger;
-        const fraction=galleryDistance()?next/galleryDistance():0;
-        const progress=touchGallery?fraction:Math.acos(1-2*fraction)/Math.PI;
-        scrollToPosition({top:trigger.start+(trigger.end-trigger.start)*(galleryHold+progress)/gallery.duration(),behavior});
-      }else viewport.scrollTo({left:next,behavior});
-    };
-    listen(viewport,'keydown',event=>{
-      const direction={ArrowLeft:-1,ArrowRight:1,Home:'start',End:'end'}[event.key];
-      if(direction===undefined)return;
-      event.preventDefault();moveGallery(direction);
-    });
     if(business&&!reduced){
       const revealTargets=Array.from(business.children);
       gsap.fromTo(revealTargets,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.8,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:business,start:'top 85%',once:true,fastScrollEnd:1800}});
     }
-    if(!reduced&&context.conditions.gallery&&business&&rail&&viewport){
-      const distance=galleryDistance;
-      const track=business.closest('.bw-business-scroll-track');
-      if(track){
-        track.classList.add('is-business-track');
-        track.classList.toggle('is-touch-business-track',touchGallery);
-        viewport.scrollTo({left:0,behavior:'instant'});
-        const pinTop=()=>Math.min((header?.offsetHeight||64)+16,window.innerHeight-business.offsetHeight-24);
-        const sizeTrack=()=>{
-          measureGallery();
-          track.style.setProperty('--business-pin-top',`${pinTop()}px`);
-          const travel=touchGallery?Math.max(window.innerHeight*.8,distance()*1.1):Math.max(800,distance()*1.1);
-          track.style.height=`${business.offsetHeight+travel}px`;
-        };
-        sizeTrack();
-        ScrollTrigger.addEventListener('refreshInit',sizeTrack);
-        gallery=gsap.timeline({scrollTrigger:{id:'business-gallery',trigger:track,start:()=>`top ${pinTop()}px`,end:()=>`bottom ${pinTop()+business.offsetHeight}px`,scrub:touchGallery?.3:.4,invalidateOnRefresh:true,onUpdate:self=>{
-          if(touchGallery&&!galleryRestore&&!self.isReverted&&window.innerWidth===galleryViewportWidth&&window.innerHeight===galleryViewportHeight){
-            gallerySnapshot=self.scroll()>=self.start&&self.scroll()<=self.end?{progress:self.progress,fraction:gsap.utils.clamp(0,1,self.progress*(1+galleryHold*2)-galleryHold)}:null;
-          }
-          settleFastScroll(self);
-        }}});
-        gallery.to({},{duration:galleryHold});
-        gallery.fromTo(rail,{x:0},{x:()=>-distance(),duration:1,ease:touchGallery?'none':'sine.inOut',force3D:true});
-        gallery.to({},{duration:galleryHold});
-        if(!touchGallery)settleScene('business-gallery',()=>{
-          const cards=Array.from(rail.children);
-          const step=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:0;
-          const total=distance();
-          const whole=1+galleryHold*2;
-          if(!step||total<=0)return[0,1];
-          const points=[0];
-          for(let offset=0;offset<total;offset+=step)points.push((galleryHold+Math.acos(1-2*Math.min(1,offset/total))/Math.PI)/whole);
-          points.push((galleryHold+1)/whole,1);
-          return points;
-        });
-        cleanups.push(()=>{gallerySnapshot=null;ScrollTrigger.removeEventListener('refreshInit',sizeTrack);track.classList.remove('is-business-track','is-touch-business-track');track.style.removeProperty('height');track.style.removeProperty('--business-pin-top');});
+    if(rail&&viewport){
+      let gallery=null;
+      const touchGallery=context.conditions.touch;
+      const galleryHold=touchGallery?.06:.1;
+      let galleryWidth=0;
+      let galleryTravel=0;
+      let galleryStride=0;
+      const measureGallery=()=>{
+        galleryWidth=viewport.clientWidth;
+        galleryTravel=Math.max(0,rail.scrollWidth-galleryWidth);
+        galleryStride=rail.firstElementChild.offsetWidth+parseFloat(getComputedStyle(rail).columnGap||0);
+      };
+      measureGallery();
+      ScrollTrigger.addEventListener('refreshInit',measureGallery);
+      cleanups.push(()=>ScrollTrigger.removeEventListener('refreshInit',measureGallery));
+      const galleryDistance=()=>galleryTravel;
+      const galleryOffset=()=>gallery?Math.max(0,-Number(gsap.getProperty(rail,'x'))):viewport.scrollLeft;
+      const galleryStep=()=>galleryStride;
+      const moveGallery=direction=>{
+        const offset=galleryOffset();
+        const next=direction==='start'?0:direction==='end'?galleryDistance():gsap.utils.clamp(0,galleryDistance(),offset+direction*galleryStep());
+        const behavior=reduced?'instant':'smooth';
+        if(gallery){
+          const trigger=gallery.scrollTrigger;
+          const fraction=galleryDistance()?next/galleryDistance():0;
+          const progress=touchGallery?fraction:Math.acos(1-2*fraction)/Math.PI;
+          scrollToPosition({top:trigger.start+(trigger.end-trigger.start)*(galleryHold+progress)/gallery.duration(),behavior});
+        }else viewport.scrollTo({left:next,behavior});
+      };
+      listen(viewport,'keydown',event=>{
+        const direction={ArrowLeft:-1,ArrowRight:1,Home:'start',End:'end'}[event.key];
+        if(direction===undefined)return;
+        event.preventDefault();moveGallery(direction);
+      });
+      if(!reduced&&context.conditions.gallery&&business&&rail&&viewport){
+        const distance=galleryDistance;
+        const track=business.closest('.bw-business-scroll-track');
+        if(track){
+          track.classList.add('is-business-track');
+          track.classList.toggle('is-touch-business-track',touchGallery);
+          viewport.scrollTo({left:0,behavior:'instant'});
+          const pinTop=()=>Math.min((header?.offsetHeight||64)+16,window.innerHeight-business.offsetHeight-24);
+          const sizeTrack=()=>{
+            measureGallery();
+            track.style.setProperty('--business-pin-top',`${pinTop()}px`);
+            const travel=touchGallery?Math.max(window.innerHeight*.8,distance()*1.1):Math.max(800,distance()*1.1);
+            track.style.height=`${business.offsetHeight+travel}px`;
+          };
+          sizeTrack();
+          ScrollTrigger.addEventListener('refreshInit',sizeTrack);
+          gallery=gsap.timeline({scrollTrigger:{id:'business-gallery',trigger:track,start:()=>`top ${pinTop()}px`,end:()=>`bottom ${pinTop()+business.offsetHeight}px`,scrub:touchGallery?.3:.4,invalidateOnRefresh:true,onUpdate:self=>{
+            if(touchGallery&&!galleryRestore&&!self.isReverted&&window.innerWidth===galleryViewportWidth&&window.innerHeight===galleryViewportHeight){
+              gallerySnapshot=self.scroll()>=self.start&&self.scroll()<=self.end?{progress:self.progress,fraction:gsap.utils.clamp(0,1,self.progress*(1+galleryHold*2)-galleryHold)}:null;
+            }
+            settleFastScroll(self);
+          }}});
+          gallery.to({},{duration:galleryHold});
+          gallery.fromTo(rail,{x:0},{x:()=>-distance(),duration:1,ease:touchGallery?'none':'sine.inOut',force3D:true});
+          gallery.to({},{duration:galleryHold});
+          if(!touchGallery)settleScene('business-gallery',()=>{
+            const cards=Array.from(rail.children);
+            const step=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:0;
+            const total=distance();
+            const whole=1+galleryHold*2;
+            if(!step||total<=0)return[0,1];
+            const points=[0];
+            for(let offset=0;offset<total;offset+=step)points.push((galleryHold+Math.acos(1-2*Math.min(1,offset/total))/Math.PI)/whole);
+            points.push((galleryHold+1)/whole,1);
+            return points;
+          });
+          cleanups.push(()=>{gallerySnapshot=null;ScrollTrigger.removeEventListener('refreshInit',sizeTrack);track.classList.remove('is-business-track','is-touch-business-track');track.style.removeProperty('height');track.style.removeProperty('--business-pin-top');});
+        }
       }
+      let galleryResizeFrame;
+      const galleryObserver=new ResizeObserver(()=>{
+        cancelAnimationFrame(galleryResizeFrame);
+        galleryResizeFrame=requestAnimationFrame(measureGallery);
+      });
+      galleryObserver.observe(viewport);
+      cleanups.push(()=>{galleryObserver.disconnect();cancelAnimationFrame(galleryResizeFrame);});
     }
-    let galleryResizeFrame;
-    const galleryObserver=new ResizeObserver(()=>{
-      cancelAnimationFrame(galleryResizeFrame);
-      galleryResizeFrame=requestAnimationFrame(measureGallery);
-    });
-    galleryObserver.observe(viewport);
-    cleanups.push(()=>{galleryObserver.disconnect();cancelAnimationFrame(galleryResizeFrame);});
     syncNavigation();
     return()=>{cleanups.forEach(cleanup=>cleanup());};
   });
@@ -671,6 +680,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
     }else{
       const viewport=q('.bw-industry-viewport');
       const track=q('.bw-business-scroll-track');
+      if(!viewport||!track)return;
       viewport.scrollTo({left:(viewport.scrollWidth-viewport.clientWidth)*fraction,behavior:'instant'});
       scrollToPosition({top:window.scrollY+track.getBoundingClientRect().top-(header?.offsetHeight||64)-16,behavior:'instant'});
     }

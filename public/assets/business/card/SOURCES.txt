@@ -1,0 +1,2 @@
+Card-size crops (720x640, WebP q72) of ../*.webp for the homepage business carousel.
+Sources and licenses are listed in ../SOURCES.txt.

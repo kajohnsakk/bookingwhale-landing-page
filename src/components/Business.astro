@@ -3,6 +3,8 @@ import Icon from "./Icon.astro";
 import { localeFromPath } from '../i18n';
 const businessPrefix = localeFromPath(Astro.url.pathname) === 'en' ? '/en' : '';
 const businessLinks: Record<number,string> = {0:'food-beverage',1:'services',2:'fitness-sports',7:'services'};
+const photos = ['restaurant','wellness','fitness','education','events','travel','rentals','services'];
+const shops = ['Whale Bistro','Whale Spa','Whale Pilates','Whale Academy','Whale Workshop','Whale Tours','Whale Studio','Whale Consult'];
 const industries = [
   { kind:0, title:'ร้านอาหาร & เครื่องดื่ม', description:'ให้ลูกค้าเลือกมื้อ เวลา และจำนวนคนก่อนมาถึง', label:'ลูกค้าเลือกเวลาเอง', cap:'จองโต๊ะมื้อเย็น · 2 คน' },
   { kind:1, title:'ความงาม & เวลเนส', description:'เปิดเวลาจองนวด ดูแลผิว และทรีตเมนต์', label:'ลูกค้าเลือกระยะเวลาบริการ', cap:'นวดอโรม่า' },
@@ -19,7 +21,9 @@ const industries = [
   <div class="bw-business-intro"><div class="bw-heading"><span class="bw-eyebrow">ประเภทธุรกิจ</span><h2>ธุรกิจแบบไหน<br><em>ก็รับจองได้</em></h2><p class="bw-business-context">ทั้งจองโต๊ะ จองคลาส และนัดหมายบริการ คุณกำหนดเวลาและจำนวนที่รับ ลูกค้าเลือกรอบที่สะดวก</p></div></div>
   <div id="business-gallery" class="bw-industry-viewport" tabindex="0" role="region" aria-label="รูปแบบการจองสำหรับธุรกิจ"><div class="bw-business-directory">
     {industries.map((item) => <article class="bw-industry-graphic">
-      <div class="bwx-snap" data-industry-index={item.kind} aria-hidden="true">
+      <div class="bwx-snap bwx-scene-snap" data-industry-index={item.kind} aria-hidden="true">
+        <picture><source type="image/avif" srcset={`/assets/business/card/${photos[item.kind]}.avif`} /><img class="bwx-photo" src={`/assets/business/card/${photos[item.kind]}.webp`} width="720" height="640" loading="lazy" decoding="async" alt="" /></picture>
+        <div class="bwx-mphone"><div class="bwx-mp-bar"><b>9:41</b><i></i></div><div class="bwx-mp-shop"><img src="/assets/showcase/logo.webp" width="40" height="40" alt="" /><b>{shops[item.kind]}</b></div>
         <div class="bwx-hl">
           <span class="bwx-hl-label">{item.label}</span>
           {item.kind===0&&<div class="bwx-chips"><span>18:00</span><span class="is-on">19:00</span><span>20:30</span></div>}
@@ -31,7 +35,7 @@ const industries = [
           {item.kind===6&&<div class="bwx-hours"><div class="bwx-hours-axis"><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span></div><div class="bwx-hours-track"><span class="bwx-hours-block">10:00–12:00</span></div></div>}
           {item.kind===7&&<div class="bwx-days"><span><small>พฤ.</small><b>22</b></span><span><small>ศ.</small><b>23</b></span><span class="is-on"><small>ส.</small><b>24</b></span><span><small>อา.</small><b>25</b></span></div>}
           <span class="bwx-hl-cap">{item.cap}</span>
-        </div>
+        </div></div>
       </div>
       <h3>{businessLinks[item.kind] ? <a class="bw-business-detail-link" href={`${businessPrefix}/businesses/${businessLinks[item.kind]}/`}>{item.title}</a> : item.title}</h3><p>{item.description}</p>
     </article>)}
@@ -52,6 +56,9 @@ const industries = [
 @media(max-width:767px){
 :global(#bookingwhale) #business .bw-business-directory{gap:20px}
 :global(#bookingwhale) #business .bw-industry-graphic{width:calc((100cqw - 20px)/1.15);flex-basis:calc((100cqw - 20px)/1.15)}
+}
+@media(min-width:520px) and (max-width:767px){
+:global(#bookingwhale) #business .bw-industry-graphic{width:calc((100cqw - 20px)/1.7);flex-basis:calc((100cqw - 20px)/1.7)}
 }
 :global(#bookingwhale) #business .bw-industry-viewport::-webkit-scrollbar{display:none;width:0;height:0}
 :global(#bookingwhale .is-business-track) #business .bw-industry-viewport{overflow:hidden;scroll-snap-type:none;padding-bottom:0}
