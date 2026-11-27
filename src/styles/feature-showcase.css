@@ -259,3 +259,7 @@
 }
 #bookingwhale #main-content #bfs-showcase .bfs-desc{min-height:3.1em}
 @media (max-width:400px){html[lang=en] #bookingwhale #main-content #bfs-showcase .bfs-desc{min-height:4.65em}}
+@media (max-width:1199px){#bookingwhale #main-content #bfs-showcase .bfs-frame{touch-action:pan-y}}
+@media (max-width:599px){
+#bookingwhale #main-content #bfs-showcase .bfs-tiles{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,36px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,36px)),transparent 100%)}
+}

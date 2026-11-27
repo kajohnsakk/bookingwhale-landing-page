@@ -189,6 +189,8 @@ function boot(){
   tiles.innerHTML=th;screen.innerHTML=sh;floats.innerHTML=fh;
 
   var desc=document.getElementById('bfs-desc');if(desc)desc.innerHTML=D[0].note[1];
+  function edges(){var max=tiles.scrollWidth-tiles.clientWidth;tiles.style.setProperty('--fl',tiles.scrollLeft>4?'28px':'0px');tiles.style.setProperty('--fr',tiles.scrollLeft<max-4?'36px':'0px')}
+  tiles.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);
   var T=[].slice.call(tiles.children),S=[].slice.call(screen.children),G=[].slice.call(floats.children),cur=0;
   var preloadT;
   function hydrate(i){[S[i],G[i]].forEach(function(el){if(el)el.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')})})}
@@ -353,6 +355,12 @@ function boot(){
   if(RM){ST.forEach(function(fn,i){hydrate(i);fn(S[i],G[i])})}
   var stage=document.querySelector('.bfs-stage');
   stage.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});stage.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hover=false});
+  var frameEl=root.querySelector('.bfs-frame'),sx=0,sy=0,swiping=false;
+  if(frameEl){
+    frameEl.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;swiping=e.touches.length===1},{passive:true});
+    frameEl.addEventListener('touchend',function(e){if(!swiping)return;swiping=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.5)return;userStop=true;clearTimeout(autoT);touching=false;show((cur+(dx<0?1:-1)+T.length)%T.length)},{passive:true});
+  }
+  edges();
   root.addEventListener('focusin',function(){focusIn=true});root.addEventListener('focusout',function(){focusIn=false});
   var started=false;
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var was=inView;inView=e.isIntersecting;if(inView&&!was){if(started)schedule();else{started=true;play(cur)}}if(!inView)clearTimeout(autoT)})},{rootMargin:'0px 0px 200px 0px'}).observe(root)}else{inView=true;started=true;play(cur)}
