@@ -53,10 +53,11 @@ test('hero screens have eager images and embedded fallbacks without waiting for 
   for (const locale of ['en','th','zh']) {
     const page=readFileSync(new URL(`../dist/${locale==='th'?'':locale+'/'}index.html`,import.meta.url),'utf8');
     const images=[...page.matchAll(/<img\b[^>]*src="(\/assets\/hero-screens-v2\/[^\"]+)"[^>]*>/g)];
-    assert.equal(images.length,3);
+    const eager=images.filter(([tag])=>/loading="eager"/.test(tag));
+    assert.equal(eager.length,3);
+    for(const [tag] of images.filter(([tag])=>!/loading="eager"/.test(tag)))assert.match(tag,/loading="lazy"/);
     for(const [tag,src] of images){
       assert.ok(src.startsWith(`/assets/hero-screens-v2/${locale}/`));
-      assert.match(tag,/loading="eager"/);
       assert.match(tag,/width="\d+" height="\d+"/);
       assert.ok(existsSync(new URL('../dist'+src,import.meta.url)));
     }

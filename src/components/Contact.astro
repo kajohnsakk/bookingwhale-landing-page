@@ -1,27 +1,18 @@
 ---
 import Icon from "./Icon.astro";
 import { localeFromPath, contactPath } from "../i18n";
+import "../styles/cta-apple.css";
+import { heroImageSources } from "../data/hero-images";
+const locale = localeFromPath(Astro.url.pathname);
+const booking = heroImageSources(locale, "booking");
+const success = heroImageSources(locale, "success");
+const phoneSizes = "(max-width: 600px) 42vw, 300px";
 ---
 <section id="contact" class="bw-container bw-contact bw-contact-showcase bw-contact-banner">
   <div class="bw-contact-copy"><span class="bw-eyebrow">BOOKING WHALE</span><h2>ให้ลูกค้าจองง่าย<br><em>ให้ร้านจัดการคล่อง</em></h2><p><span class="bw-copy-sentence">เล่ารูปแบบการจองของร้านคุณ</span> <span class="bw-copy-sentence">เราจะพาดูตัวอย่างและเช็กความเหมาะสมก่อนเริ่ม</span></p><div class="bw-contact-actions"><a class="bw-button bw-primary bw-start-button" href={contactPath(localeFromPath(Astro.url.pathname))}><span>เริ่มใช้งาน</span><span class="bw-start-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></a></div></div>
-  <div class="bw-contact-products bw-contact-scene bw-contact-app" role="img" aria-label="ตัวอย่างหน้าจองและหน้ารีวิวบนมือถือของลูกค้า">
-    <div class="bw-app-phone bw-app-a">
-      <div class="bw-app-bar"><b>9:41</b><i></i></div>
-      <img class="bw-app-cover" src="/assets/showcase/pilates.webp" width="640" height="960" loading="lazy" decoding="async" alt="" />
-      <img class="bw-app-logo" src="/assets/showcase/logo.webp" width="160" height="160" loading="lazy" decoding="async" alt="" />
-      <strong class="bw-app-shop">Whale Pilates</strong>
-      <div class="bw-app-body bw-app-booking">
-        <div class="bw-app-month"><b>เลือกวันที่</b><span>พ.ย. 2569</span></div>
-        <div class="bw-app-cal"><div class="bw-app-week"><i>จ</i><i>อ</i><i>พ</i><i>พฤ</i><i>ศ</i><i>ส</i><i>อา</i></div><div class="bw-app-week"><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><div class="bw-app-week"><span>9</span><span>10</span><span>11</span><span class="is-on">12</span><span class="is-open">13</span><span class="is-open">14</span><span class="is-open">15</span></div></div>
-        <div class="bw-app-slot is-on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>18:00 - 19:00</b><small>พิลาทิส · ว่าง 3</small></span><em><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></em></div>
-        <div class="bw-app-slot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>19:30 - 20:30</b><small>พิลาทิส · ว่าง 5</small></span></div>
-        <div class="bw-app-foot"><span><b>18:00 – 19:00</b><small>12 พ.ย. · 1 คน</small></span><span class="bw-app-btn">ยืนยันการจอง</span></div>
-      </div>
-    </div>
-    <div class="bw-app-phone bw-app-b">
-      <div class="bw-app-bar"><b>9:41</b><i></i></div>
-      <div class="bw-app-body bw-app-center"><img class="bw-app-avatar" src="/assets/showcase/pilates.webp" width="640" height="960" loading="lazy" decoding="async" alt="" /><span class="bw-app-stars"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg></span><strong class="bw-app-thanks">ขอบคุณ!</strong><span class="bw-app-line"></span><span class="bw-app-line bw-app-short"></span><div class="bw-app-review"><img src="/assets/showcase/emma-wilson-128.webp" width="24" height="24" alt="" /><span class="bw-app-line"></span><span class="bw-app-stars"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6L2.6 9.4l6.6-.7z"/></svg></span></div><span class="bw-app-btn">เขียนรีวิวบน Google</span></div>
-    </div>
-    <div class="bw-scene-card bw-scene-line"><img src="/assets/line-mark-72.png" width="28" height="28" alt="" /><span><strong>ยืนยันผ่าน LINE แล้ว</strong><small>ส่งเตือนก่อนถึงเวลา 1 ชม.</small></span></div>
+  <div class="bw-contact-products bw-ctax-devices" role="img" aria-label="หน้าจองและบัตรยืนยันการจอง">
+    <div class="bw-ctax-phone bw-ctax-phone-a"><span class="bw-ctax-status" aria-hidden="true"><b>9:41</b><i class="bw-ctax-island"></i><span class="bw-ctax-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="18" height="7" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></span><img src={booking.src} srcset={booking.srcset} sizes={phoneSizes} width="780" height="1688" loading="lazy" decoding="async" alt="" /></div>
+    <div class="bw-ctax-phone bw-ctax-phone-b"><span class="bw-ctax-status" aria-hidden="true"><b>9:41</b><i class="bw-ctax-island"></i><span class="bw-ctax-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="18" height="7" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></span><img src={success.src} srcset={success.srcset} sizes={phoneSizes} width="780" height="1688" loading="lazy" decoding="async" alt="" /></div>
+    <div class="bw-ctax-note"><img src="/assets/line-mark-72.png" width="36" height="36" alt="" /><span><strong>ยืนยันผ่าน LINE แล้ว</strong><small>ส่งเตือนก่อนถึงเวลา 1 ชม.</small></span></div>
   </div>
 </section>

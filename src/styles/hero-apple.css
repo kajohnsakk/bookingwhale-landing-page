@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion:no-preference){
+html #bookingwhale #main-content #top h1.bw-hero-restored-title>:is(span,em){animation:bw-hero-blur 1.2s cubic-bezier(.2,.8,.2,1) backwards}
+html #bookingwhale #main-content #top h1.bw-hero-restored-title>span{animation-delay:.1s}
+html #bookingwhale #main-content #top h1.bw-hero-restored-title>em{animation-delay:.3s}
+html #bookingwhale #main-content #top .bw-hero-copy>:not(h1){animation:bw-hero-blur-soft .9s cubic-bezier(.2,.8,.2,1) backwards}
+html #bookingwhale #main-content #top .bw-hero-copy>.bw-hero-line-label{animation-delay:0s}
+html #bookingwhale #main-content #top .bw-hero-copy>.bw-lead{animation-delay:.75s}
+html #bookingwhale #main-content #top .bw-hero-copy>.bw-hero-description{animation-delay:.85s}
+html #bookingwhale #main-content #top .bw-hero-copy>.bw-actions{animation-delay:.95s}
+html #bookingwhale #main-content #top .bw-hero-copy>.bw-hero-customers{animation-delay:1.05s}
+@media (min-width:901px){
+html #bookingwhale #main-content #top h1.bw-hero-restored-title>:is(span,em){transform-origin:0 60%}
+html #bookingwhale #main-content #top .bw-hero-live-stage[data-static]{animation:bw-hero-lift 1.4s cubic-bezier(.2,.85,.25,1) .45s backwards}
+}
+}
+@keyframes bw-hero-blur{0%{opacity:.01;filter:blur(14px);scale:1.06}100%{opacity:1;filter:blur(0);scale:1}}
+@keyframes bw-hero-blur-soft{0%{opacity:.01;filter:blur(8px);translate:0 10px}100%{opacity:1;filter:blur(0);translate:0 0}}
+@keyframes bw-hero-lift{0%{opacity:.01;translate:0 120px;scale:1.04}45%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}

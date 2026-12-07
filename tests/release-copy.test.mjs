@@ -14,9 +14,9 @@ test('primary CTA wording and contact scene photos are published', () => {
     const buttons = nodes.filter(node => node.tagName === 'a' && attr(node, 'class')?.split(' ').includes('bw-start-button'));
     assert.ok(buttons.length >= 3);
     for (const button of buttons) assert.equal(text(button).trim(), cta);
-    const scene = nodes.find(node => attr(node, 'class')?.split(' ').includes('bw-contact-scene'));
+    const scene = nodes.find(node => attr(node, 'class')?.split(' ').includes('bw-ctax-devices'));
     assert.ok(scene);
-    for (const source of ['/assets/showcase/pilates.webp', '/assets/showcase/logo.webp', '/assets/showcase/emma-wilson-128.webp', '/assets/line-mark-72.png']) {
+    for (const source of [`/assets/hero-screens-v2/${locale}/booking.webp`, `/assets/hero-screens-v2/${locale}/success.webp`, '/assets/line-mark-72.png']) {
       assert.ok(html.includes(source));
       assert.ok(existsSync(new URL(`../dist${source}`, import.meta.url)));
     }

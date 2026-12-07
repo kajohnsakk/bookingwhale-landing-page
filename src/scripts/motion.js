@@ -574,9 +574,12 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
       }
       const contact=q('.bw-contact');
       enter(contact,timeline=>{
-        timeline.fromTo(q('.bw-contact-copy'),{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1},0);
-        timeline.fromTo(q('.bw-contact-products'),{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1},.1);
+        const copy=q('.bw-contact-copy');
+        if(copy)timeline.fromTo(Array.from(copy.children),{y:14*rise,autoAlpha:0,filter:'blur(10px)'},{y:0,autoAlpha:1,filter:'blur(0px)',duration:.9,stagger:.1,clearProps:'filter'},0);
+        timeline.fromTo(q('.bw-contact-products'),{y:40*rise,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:'power2.out'},.2);
+        timeline.call(()=>contact.classList.add('is-in'),null,.2);
       });
+      if(contact)cleanups.push(()=>contact.classList.remove('is-in'));
       const footer=q('.bw-footer-top');
       if(footer)onApproach(footer,()=>gsap.fromTo(Array.from(footer.children),{y:24*rise,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.08,ease:'power2.out'}));
     }
