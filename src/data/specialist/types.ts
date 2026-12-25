@@ -16,7 +16,7 @@ export type SpecialistCopy = {
     srText: string;
     steps: [string, string, string];
     customer: { shop: string; time: string; date: string; guestsLabel: string; guests: number; extraLabel: string; extraValue: string; confirm: string; payTitle: string; payLine: string; amount: string; payButton: string; paid: string; confirmed: string };
-    shop: { title: string; day: string; round: string; capacity: number; before: number; after: number; unit: string; free: { before: string; after: string }; guests: { initial: string; name: string; phone: string; count: string }[] };
+    shop: { title: string; day: string; round: string; capacity: number; before: number; after: number; unit: string; free: { before: string; after: string; available?: string; full?: string }; guests: { initial: string; name: string; phone: string; count: string }[] };
     slip: { title: string; detail: string };
     line: { app: string; now: string; sender: string; message: string };
   };

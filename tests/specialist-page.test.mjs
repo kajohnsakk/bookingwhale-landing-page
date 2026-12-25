@@ -97,7 +97,7 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       assert.deepEqual(findAll(figure, node => /(?:^|\s)is-/.test(attribute(node, 'class') || '')), []);
       assert.deepEqual(roll('hx-count'), [shop.before, shop.after].map(String));
       assert.ok(text(byClass(figure, 'hx-count')[0]).endsWith(`/${shop.capacity}`));
-      assert.deepEqual(roll('hx-free'), [shop.capacity - shop.before, shop.capacity - shop.after].map(String));
+      assert.deepEqual(roll('hx-free'), shop.capacity === 1 ? [shop.free.available, shop.free.full] : [shop.capacity - shop.before, shop.capacity - shop.after].map(String));
       assert.equal(guests.length, shop.guests.length);
       assert.ok(hasClass(guests.at(-1), 'hx-new') && text(guests.at(-1)).includes(shop.guests.at(-1).name));
       assert.deepEqual(byClass(figure, 'hx-caption').flatMap(node => byTag(node, 'li')).map(text), steps);
