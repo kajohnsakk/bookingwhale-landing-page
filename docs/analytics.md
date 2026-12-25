@@ -19,7 +19,7 @@ Withdrawal immediately sets the GA disable flag, discards queued events, removes
 
 `placement` is `mobile_menu`, `navigation`, or `footer` for links in those areas. Elsewhere it is the ID of the enclosing section, or `page` when there is none. `contact_target` is `primary` or `secondary`. `page_language` is the HTML language (`en`, `th`, or `zh-Hans`).
 
-Every `contact_*` event also carries `business_segment` when the visitor's business type is known. It comes from the path of a business page (`/businesses/<slug>/`, with or without `/en` or `/zh`) or from `?business=<slug>` on the contact page, which the contact buttons on business pages add. Only slugs listed in `src/data/business-slugs.mjs` are accepted. Any other value is never sent, and the parameter is omitted. It contains no customer data. Adding a slug to that file extends the allowlist automatically.
+Every `contact_*` event also carries `business_segment` when the visitor's business type is known. It comes from the path of a business page (`/businesses/<slug>/`, with or without `/en` or `/zh`) or from `?business=<slug>` on the contact page, which the contact buttons on business pages add. Only slugs listed in `src/data/business-slugs.mjs` are accepted. Any other value is never sent as `business_segment`; the parameter is omitted. Google's standard page URL field can still contain the original query string. It contains no customer data. Adding a slug to that file extends the allowlist automatically.
 
 Contact links use a single delegated click listener, including the phone and email links in the footer. Analytics does not cancel navigation or delay links. After acceptance, events can queue while the Google tag is downloading. A blocked tag does not prevent the site from working.
 
