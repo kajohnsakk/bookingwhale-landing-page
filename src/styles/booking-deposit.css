@@ -86,7 +86,7 @@
 .dep-split:has(#dep-full:checked) .dep-meter i{transform:none}
 .dep-split:has(#dep-fixed:checked) .dep-view-fixed,.dep-split:has(#dep-guest:checked) .dep-view-guest,.dep-split:has(#dep-percent:checked) .dep-view-percent,.dep-split:has(#dep-full:checked) .dep-view-full{opacity:1}
 .dep-week{position:absolute;left:6%;right:6%;top:32px;height:310px}
-.dep-days{display:grid;grid-template-columns:repeat(7,1fr);flex:1;padding:0 6px}
+.dep-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:1;padding:0 6px}
 .dep-day{padding:12px 4px;text-align:center;border-left:1px solid #f0f1f4;color:var(--dep-muted)}
 .dep-day:first-child{border-left:0}
 .dep-day>b{display:block;font-weight:600;margin-bottom:12px}
@@ -98,7 +98,7 @@
 .dep-day-on .dep-slot{background:var(--dep-blue)}
 .dep-rule-stage[data-phase="0"] .dep-day-on>b{color:var(--dep-muted)}
 .dep-rule-stage[data-phase="0"] .dep-day-on .dep-slot{background:#e4e6eb}
-.dep-group{position:absolute;right:10%;bottom:28px;width:264px;transition:opacity .5s ease,transform .5s var(--dep-ease)}
+.dep-group{position:absolute;right:10%;bottom:28px;width:min(264px,80%);transition:opacity .5s ease,transform .5s var(--dep-ease)}
 .dep-rule-stage:is([data-phase="0"],[data-phase="1"]) .dep-group{opacity:0;transform:translateY(12px)}
 .dep-people{display:flex;justify-content:space-between;color:var(--dep-ink);margin-bottom:14px}
 .dep-people svg{width:26px;height:26px}
@@ -226,3 +226,8 @@
 }
 @media(max-width:350px){.restaurant-page .dep-hero h1:lang(en){font-size:27px}}
 @media(prefers-reduced-motion:reduce){.dep-page *{transition:none!important}}
+@media(max-width:350px){
+:lang(en) .dep-amount-stage{height:620px}
+.dep-day{padding-inline:2px}
+.dep-day>b{font-size:12px}
+}
