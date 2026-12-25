@@ -13,7 +13,7 @@ const th: SpecialistCopy = {
   },
   heroStage: {
     srText: 'ตัวอย่าง ข้อมูลสมมติ: ลูกค้าเลือกมื้อเย็น 18:30 วันเสาร์ที่ 23 ม.ค. 2570 จำนวน 3 คน ใน LINE ของห้องอาหาร The Lantern Room ใส่เลขห้อง 1208 และชำระมัดจำ ฿900 ผ่านพร้อมเพย์ ระบบตรวจสลิป แล้วการจองของ Daniel Carter 3 คน ขึ้นในรอบของห้องอาหาร จำนวนที่จองเพิ่มจาก 5 เป็น 8 จาก 40 คน',
-    steps: ['เลือกมื้อเย็น 18:30', 'จ่ายมัดจำ ฿900', 'ทีมหน้าห้องเห็นทันที'],
+    steps: ['เลือกมื้อเย็น 18:30', 'จ่ายมัดจำ ฿900', 'ทีมหน้าห้องเห็นการจอง'],
     customer: {
       shop: 'The Lantern Room',
       time: '18:30',
@@ -226,7 +226,7 @@ const th: SpecialistCopy = {
     items: [
       ['LINE OA ของห้องอาหาร', 'ใช้บัญชีของห้องอาหารหรือของโรงแรมที่ทีมดูแลอยู่ วางลิงก์จองไว้ในเมนูแชทได้'],
       ['ตารางมื้อและจำนวนที่รับ', 'วันและเวลาของแต่ละมื้อ จำนวนคนต่อรอบ และวันที่ห้องอาหารปิดรับเพราะมีงาน'],
-      ['คำถามและกติกา', ['เลขห้อง อาหารที่แพ้ เก้าอี้เด็ก ', { nowrap: 'และมื้อที่ต้องการเก็บมัดจำ' }]],
+      ['คำถามและกติกา', ['เลขห้อง อาหารที่แพ้ เก้าอี้เด็ก ', { nowrap: 'และวันหรือแพ็กเกจที่เก็บมัดจำ' }]],
     ],
   },
   faq: {
@@ -235,7 +235,7 @@ const th: SpecialistCopy = {
       ['เชื่อมกับระบบห้องพักของโรงแรมไหม?', 'ไม่เชื่อม Booking Whale ดูแลเฉพาะการจองห้องอาหาร เลขห้องเป็นข้อมูลที่ลูกค้ากรอก ระบบไม่ตรวจกับรายชื่อผู้เข้าพักและไม่ลงบิลเข้าห้อง ค่าอาหารยังเก็บตามขั้นตอนเดิมของโรงแรม'],
       ['ลูกค้าที่โทรมาจองทำอย่างไร?', 'พนักงานเปิดหน้าสร้างการจอง เลือกวัน รอบ จำนวนคน และใส่ชื่อกับเบอร์ลูกค้า การจองนี้ใช้ที่นั่งรอบเดียวกับที่ลูกค้าจองผ่าน LINE จึงเห็นจำนวนที่เหลือตรงกัน'],
       ['ลูกค้าภายนอกจองได้ไหม?', 'จองได้ผ่าน LINE OA เหมือนแขกที่พัก ช่องเลขห้องตั้งเป็นไม่บังคับ ลูกค้าภายนอกจึงข้ามได้ ช่องข้อมูลเพิ่มเติมใช้ได้ตามแพลน'],
-      ['เก็บมัดจำเฉพาะบางมื้อได้หรือไม่?', 'ได้ ตั้งกติกาให้เก็บตามรอบ วันในสัปดาห์ ช่วงวันที่ หรือจำนวนคน เช่น เก็บเฉพาะบรันช์วันอาทิตย์ และไม่เก็บมื้อเช้า ลูกค้าแนบสลิปในหน้าจอง ส่วนการตรวจสลิปอัตโนมัติขึ้นกับแพลน'],
+      ['เก็บมัดจำเฉพาะบรันช์วันอาทิตย์ได้หรือไม่?', 'ได้ ถ้าตั้งบรันช์เป็นแพ็กเกจแยก แล้วเลือกเก็บเฉพาะแพ็กเกจนั้น กติกามัดจำตั้งตามแพ็กเกจ วันในสัปดาห์ ช่วงวันที่ หรือจำนวนคนขั้นต่ำ แต่แยกตามรอบไม่ได้ ลูกค้าแนบสลิปในหน้าจอง ส่วนการตรวจสลิปอัตโนมัติขึ้นกับแพลน'],
       ['ปิดรับจองวันที่มีงานเลี้ยงได้ไหม?', 'ปิดทั้งวันหรือปรับเฉพาะรอบในวันนั้นได้ ตารางปกติไม่เปลี่ยน การจองที่มีอยู่แล้วไม่ถูกยกเลิก ทีมงานจึงควรติดต่อลูกค้ากลุ่มนั้นเอง'],
       ['คิดราคาอย่างไรถ้ามีหลายห้องอาหาร?', 'บอกจำนวนห้องอาหาร มื้อที่เปิด และฟีเจอร์ที่ต้องการกับทีมงาน เราจะแนะนำแพลนที่เหมาะและเสนอราคาก่อนเริ่มตั้งค่า'],
     ],
@@ -478,7 +478,7 @@ const en: SpecialistCopy = {
     items: [
       ['A LINE OA for the restaurant', 'Use the restaurant’s own account or the hotel account your team looks after, and place the booking link in the chat menu.'],
       ['Meal schedule and capacity', 'Days and times for each meal, guests per round and dates when the room is closed for a function.'],
-      ['Questions and rules', 'Room number, allergies, high chairs and which meals need a deposit.'],
+      ['Questions and rules', 'Room number, allergies, high chairs and which days or packages need a deposit.'],
     ],
   },
   faq: {
@@ -487,7 +487,7 @@ const en: SpecialistCopy = {
       ['Does it connect to our hotel’s room system?', 'No. Booking Whale handles restaurant bookings only. The room number is typed in by the guest. It isn’t checked against your guest list, and meals aren’t charged to the room. You collect payment for food the way your hotel does today.'],
       ['What about guests who call to book?', 'Your team opens the new booking screen, chooses the date, round and party size, and enters the guest’s name and phone number. It uses seats from the same round as LINE bookings, so everyone sees the same number left.'],
       ['Can people who aren’t staying with us book?', 'Yes, through the LINE OA in the same way as hotel guests. Make the room number optional so visitors can skip it. Additional information fields depend on your plan.'],
-      ['Can we take a deposit for some meals only?', 'Yes. Set rules by round, day of the week, date range or party size. For example, take one for Sunday brunch and none for breakfast. Guests attach a slip on the booking page, and automatic slip checks depend on your plan.'],
+      ['Can we take a deposit for Sunday brunch only?', 'Yes, if brunch is its own package and the rule covers only that package. Deposit rules can follow the package, day of the week, date range or a minimum party size, but not an individual round. Guests attach a slip on the booking page, and automatic slip checks depend on your plan.'],
       ['Can we close bookings when there is a function?', 'Close the whole day or adjust the rounds for that date, and your regular schedule stays the same. Existing bookings are not cancelled, so your team should contact those guests.'],
       ['How does pricing work for several restaurants?', 'Tell us how many restaurants you run, which meals they serve and the features you need. We’ll suggest a plan and give you a quote before setup begins.'],
     ],
@@ -588,7 +588,7 @@ const zh: SpecialistCopy = {
         title: 'LINE 和电话预订在同一列表',
         line: '客人通过 LINE OA 自行预订，员工录入电话预订。',
         more: {
-          intro: '外来客人和住客使用同一个预订页面，前台下班后也能预订。',
+          intro: '外来客人和住客使用同一个预订页面，餐厅打烊后也能预订。',
           heading: '早上不必再核对预订本和聊天记录',
           body: '有人来电时，员工可在后台创建预订并添加新客人，人数与 LINE 预订计入同一场次。下一班员工打开当天列表即可，无需再问是谁接的电话。',
         },
@@ -730,7 +730,7 @@ const zh: SpecialistCopy = {
     items: [
       ['餐厅的 LINE OA', '可使用餐厅自己的账号，或团队管理的酒店账号，并把预订链接放在聊天菜单中。'],
       ['餐段时间与接待人数', '每个餐段的日期和时间、每场人数，以及因活动不接受预订的日子。'],
-      ['询问内容与规则', '房号、食物过敏、儿童椅，以及哪些餐段需要收订金。'],
+      ['询问内容与规则', '房号、食物过敏、儿童椅，以及哪些日期或预订项目需要收订金。'],
     ],
   },
   faq: {
@@ -739,7 +739,7 @@ const zh: SpecialistCopy = {
       ['会与酒店的客房系统对接吗？', '不会。Booking Whale 只处理餐厅预订。房号由客人自行填写，系统不会与住客名单核对，也不会把餐费记入房账。餐费仍按酒店现有流程收取。'],
       ['客人打电话预订怎么办？', '员工打开新建预订页面，选择日期、场次和人数，并填写客人的姓名和电话。该预订与 LINE 预订使用同一场次的座位，因此看到的剩余人数一致。'],
       ['非住店客人可以预订吗？', '可以，与住客一样通过 LINE OA 预订。把房号设为选填，外来客人就可以跳过。附加信息功能视方案而定。'],
-      ['可以只对部分餐段收订金吗？', '可以。按场次、星期、日期范围或人数设置规则，例如只对周日早午餐收取，早餐不收。客人在预订页面上传转账凭证，自动核对视方案而定。'],
+      ['可以只对周日早午餐收订金吗？', '可以。把早午餐设为单独的预订项目，再让订金规则只适用于该项目。规则可按预订项目、星期、日期范围或最低人数设置，但不能按单个场次设置。客人在预订页面上传转账凭证，自动核对视方案而定。'],
       ['有宴会时可以关闭预订吗？', '可以关闭全天，或只调整当天的场次，平日时间表不变。已有的预订不会被取消，因此请团队主动联系这些客人。'],
       ['有多家餐厅时如何收费？', '请告诉我们餐厅数量、供应的餐段和需要的功能，我们会推荐合适的方案，并在设置前提供报价。'],
     ],
