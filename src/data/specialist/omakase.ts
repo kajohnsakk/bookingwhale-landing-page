@@ -82,6 +82,11 @@ const th: SpecialistCopy = {
     planNote: 'บางฟีเจอร์ขึ้นกับแพลน ทีมงานช่วยยืนยันก่อนเริ่มใช้',
     mockNote: 'ภาพหน้าจอจำลอง ตัวอย่าง ข้อมูลสมมติ · ภาพถ่ายเป็นภาพประกอบ',
   },
+  cost: {
+    title: ['งานจองที่ทำเอง ', { nowrap: 'ใช้ต้นทุนเท่าไร?' }],
+    body: ['ลองนับเวลาตอบแชทรับจอง ตามสลิปมัดจำ และที่นั่งที่ว่างเพราะลูกค้าไม่มา ซึ่งหาคนแทนไม่ทัน', { nowrap: 'ก่อนเริ่มรอบ' }],
+    unit: 'ที่นั่งที่จอง',
+  },
   prep: {
     title: 'เตรียม 3 อย่าง ก่อนเปิดรอบแรก',
     items: [
@@ -195,6 +200,11 @@ const en: SpecialistCopy = {
     planNote: 'Some features depend on your plan. Our team will confirm what’s included before you start.',
     mockNote: 'Mock screens with sample data · Photos are illustrative',
   },
+  cost: {
+    title: ['What does manual booking ', { nowrap: 'cost you?' }],
+    body: ['Consider time spent answering booking chats, chasing deposit slips, and seats left empty by no-shows that can’t be refilled ', { nowrap: 'before the seating.' }],
+    unit: 'booked seat',
+  },
   prep: {
     title: 'Three things to prepare before your first seating',
     items: [
@@ -240,5 +250,6 @@ export const omakase: SpecialistPageData = {
     ],
   },
   avatar: '/assets/showcase/emma-wilson-128.webp',
+  cost: { bookings: 240, minutes: 5, hourlyCost: 100, missed: 6, value: 4500 },
   copy: { th, en, zh: en },
 };

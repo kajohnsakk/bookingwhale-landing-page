@@ -90,3 +90,7 @@
 @media(max-width:340px){
   .sx-page .sx-button:lang(en){white-space:normal}
 }
+@media(min-width:601px) and (max-width:1023px){
+  .sx-page .sx-links-list{row-gap:8px}
+  .sx-page nav.sx-links-list{margin-top:8px}
+}

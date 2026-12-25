@@ -5,6 +5,7 @@ import '../../styles/specialist-proof.css';
 import SpecialistHeroCopy from './SpecialistHeroCopy.astro';
 import SpecialistProof from './SpecialistProof.astro';
 import SpecialistTimeline from './SpecialistTimeline.astro';
+import SpecialistCost from './SpecialistCost.astro';
 import SpecialistPrep from './SpecialistPrep.astro';
 import SpecialistFaq from './SpecialistFaq.astro';
 import SpecialistClosing from './SpecialistClosing.astro';
@@ -23,6 +24,7 @@ const contactHref = `${prefix}/contact/?business=${slug}`;
   <SpecialistHeroCopy copy={copy.hero} {contactHref} />
   <SpecialistProof copy={copy.proof} photo={data.photos.proof} avatar={data.avatar} photoLabel={ui.photoLabel} sampleLabel={ui.sampleLabel} />
   <SpecialistTimeline copy={copy.timeline} readMore={ui.readMore} />
+  <SpecialistCost copy={copy.cost} cost={data.cost} {locale} cta={copy.hero.cta} {contactHref} />
   <SpecialistPrep copy={copy.prep} />
   <SpecialistFaq copy={copy.faq} />
   <SpecialistClosing copy={copy.closing} photo={data.photos.closing} photoLabel={ui.photoLabel} cta={copy.hero.cta} {contactHref} />

@@ -12,6 +12,7 @@ export type SpecialistCopy = {
     phone: { date: string; time: string; app: string; now: string; sender: string; message: string; srText: string };
     planNote: string; mockNote: string;
   };
+  cost: { title: Line; body: Line; unit: string };
   prep: { title: string; items: [string, Line][] };
   faq: { title: Line; items: [string, string][] };
   closing: { title: string; body: Line; note: Line; photoAlt: string };
@@ -20,5 +21,6 @@ export type SpecialistCopy = {
 export type SpecialistPageData = {
   photos: Record<'hero' | 'proof' | 'closing', SpecialistPhoto> & { examples: [SpecialistPhoto, SpecialistPhoto, SpecialistPhoto] };
   avatar: string;
+  cost: { bookings: number; minutes: number; hourlyCost: number; missed: number; value: number };
   copy: { th: SpecialistCopy; en: SpecialistCopy; zh: SpecialistCopy };
 };

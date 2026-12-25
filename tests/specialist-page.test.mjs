@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 import { businessSlugs } from '../src/data/business-slugs.mjs';
 import { businessPages } from '../src/data/business-pages.ts';
+import { bookingCostSliderMax, calculateBookingCost } from '../src/lib/booking-cost.ts';
 import { specialistPages, specialistUi } from '../src/data/specialist/index.ts';
 
 const dist = path => new URL(`../dist/${path}`, import.meta.url);
@@ -21,8 +22,9 @@ const repeated = values => values.filter((value, index) => values.indexOf(value)
 const hasClass = (node, name) => (attribute(node, 'class') || '').split(/\s+/).includes(name);
 const byClass = (node, name) => findAll(node, item => hasClass(item, name));
 const sectionOrder = ['sx-hero-copy', 'business-value', 'sx-timeline', 'business-scenarios', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
-const requiredSections = ['sx-hero-copy', 'business-value', 'sx-timeline', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
+const requiredSections = ['sx-hero-copy', 'business-value', 'sx-timeline', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
 const sectionOf = node => sectionOrder.find(name => attribute(node, 'id') === name || hasClass(node, name));
+const numberLocales = { th: 'th-TH', en: 'en-US', zh: 'zh-CN' };
 const locales = [['th', ''], ['en', 'en/'], ['zh', 'zh/']];
 
 for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist')) {
@@ -74,6 +76,20 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       assert.ok(byTag(section, 'p').some(node => textOf(node) === timeline.planNote));
       assert.ok(textOf(section).includes(timeline.phone.message));
       for (const name of ['is-wait', 'is-run']) assert.deepEqual(byClass(main, name), []);
+    });
+    test(`${locale} ${slug} calculator starts from the page example`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const [section] = findAll(main, node => attribute(node, 'id') === 'booking-cost');
+      const { cost } = specialistPages[slug];
+      const estimate = calculateBookingCost(cost);
+      assert.equal(estimate.valid, true);
+      assert.ok(cost.value <= bookingCostSliderMax.value);
+      const shown = name => findAll(section, node => attribute(node, name) !== undefined).map(textOf);
+      const format = (value, digits) => new Intl.NumberFormat(numberLocales[locale], { maximumFractionDigits: digits }).format(value);
+      assert.deepEqual(shown('data-cost-hours'), [format(estimate.hours, 1)]);
+      assert.deepEqual(shown('data-cost-labor'), [format(estimate.laborValue, 0)]);
+      assert.deepEqual(shown('data-cost-missed'), [format(estimate.missedValue, 0)]);
+      assert.deepEqual(byTag(section, 'a').map(node => attribute(node, 'href')), [`/${prefix}contact/?business=${slug}`]);
     });
     test(`${locale} ${slug} links every other business, nearby first`, () => {
       const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
