@@ -11,6 +11,30 @@ const th: SpecialistCopy = {
     cta: 'ขอดูระบบสำหรับร้านคุณ',
     secondary: 'ดูตัวอย่างการใช้งาน',
   },
+  examples: {
+    title: 'เคาน์เตอร์ของคุณใกล้กับแบบไหน',
+    body: ['ร้านโอมากาเสะแต่ละร้านเปิดรอบต่างกัน เลือกตัวอย่างที่ใกล้กับร้านคุณ ตัวเลขทั้งหมดเป็นตัวอย่าง ', { nowrap: 'ปรับได้ตามร้าน' }],
+    items: [
+      {
+        tile: ['10 ที่', 'สองรอบเย็น'],
+        tileJoin: ' · ',
+        srText: 'ตัวอย่างหน้าจอ เชฟใช้แปรงทาซอสบนซูชิที่วางบนแผ่นหิน บนเคาน์เตอร์ไม้ มีลูกค้านั่งอยู่ด้านหลัง ลูกค้าเห็นรอบ 18:00 - 20:00 และ 20:30 - 22:30 ร้านเห็นรอบละ 6 จาก 10 คน รอบ 20:30 มีคุณแพร 2 คน และ Daniel C. 4 คน',
+        scene: { kind: 'rounds', screenTitle: 'ช่วงเวลาว่าง' },
+      },
+      {
+        tile: ['กลางวัน', '+ เย็น'],
+        tileJoin: ' ',
+        srText: 'ตัวอย่างหน้าจอ ซูชิเนื้อวากิวหนึ่งคำบนจานหินทรงกลม วางบนโต๊ะไม้ ลูกค้าเห็นมื้อกลางวัน 12:00 - 13:30 และมื้อเย็น 18:00 - 20:00 ร้านเห็นรอบ 12:00 - 13:30 จองแล้ว 4 จาก 10 คน และรอบ 18:00 - 20:00 จองแล้ว 6 จาก 10 คน คอร์สกลางวัน 90 นาที และคอร์สเย็น 120 นาที เป็นสองแพ็กเกจแบบรอบเวลา',
+        scene: { kind: 'groups', screenTitle: 'ช่วงเวลาว่าง' },
+      },
+      {
+        tile: ['สูงสุดครั้งละ', '4 ที่'],
+        tileJoin: ' ',
+        srText: 'ตัวอย่างหน้าจอ ลูกค้าที่เคาน์เตอร์ไม้ถ่ายรูปอาหารด้วยโทรศัพท์ ข้างแก้วน้ำ มีเชฟทำอาหารอยู่ด้านหลัง ลูกค้าเพิ่มจำนวนคนได้ถึง 4 แล้วขึ้นข้อความ จองได้สูงสุดครั้งละ 4 ที่ ร้านตั้งค่าเวลาให้บริการ สูงสุด 4 คน และข้อความแจ้งลูกค้า จองได้สูงสุดครั้งละ 4 ที่ วันอังคารที่ 27 ต.ค. รอบ 18:00 มีคุณมายด์ 4 คน และ Ken T. 2 คน',
+        scene: { kind: 'limit', screenTitle: 'จำนวนคน' },
+      },
+    ],
+  },
   prep: {
     title: 'เตรียม 3 อย่าง ก่อนเปิดรอบแรก',
     items: [
@@ -52,6 +76,30 @@ const en: SpecialistCopy = {
     setup: ['2 seatings × 10 seats', '1,500 THB deposit per guest', 'Reminder 1 day before'],
     cta: 'See it set up for your counter',
     secondary: 'See how it works',
+  },
+  examples: {
+    title: 'Which counter looks like yours?',
+    body: 'Every omakase counter runs its seatings differently. Pick the example closest to yours. All numbers are examples you can adjust.',
+    items: [
+      {
+        tile: ['10 seats', '2 dinners'],
+        tileJoin: ' · ',
+        srText: 'Sample screens. Photo: a chef brushing sauce onto sushi on a stone plate at a wooden counter, with guests seated behind. Guests see the 18:00 - 20:00 and 20:30 - 22:30 seatings. The restaurant sees 6 of 10 guests booked in each. The 20:30 seating has Prae, 2 guests, and Daniel C., 4 guests.',
+        scene: { kind: 'rounds', screenTitle: 'Available times' },
+      },
+      {
+        tile: ['Lunch', '+ dinner'],
+        tileJoin: ' ',
+        srText: 'Sample screens. Photo: a piece of wagyu sushi on a round stone plate on a wooden table. Guests see Lunch 12:00 - 13:30 and Dinner 18:00 - 20:00. The restaurant sees 4 of 10 guests booked at 12:00 - 13:30 and 6 of 10 at 18:00 - 20:00. The lunch course, 90 minutes, and the dinner course, 120 minutes, are two time-slot packages.',
+        scene: { kind: 'groups', screenTitle: 'Available times' },
+      },
+      {
+        tile: ['Max 4', 'per booking'],
+        tileJoin: ' ',
+        srText: 'Sample screens. Photo: a guest at a wooden counter photographing the food with a phone, next to a glass, with a chef cooking behind. The guest can raise the party size to 4, then sees the message Up to 4 seats per booking. In package hours the restaurant sets Max 4 guests and the message to customer Up to 4 seats per booking. On Tuesday 27 Oct, the 18:00 seating has Mai, 4 guests, and Ken T., 2 guests.',
+        scene: { kind: 'limit', screenTitle: 'Guests' },
+      },
+    ],
   },
   prep: {
     title: 'Three things to prepare before your first seating',

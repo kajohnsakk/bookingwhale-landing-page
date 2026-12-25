@@ -21,7 +21,7 @@ const repeated = values => values.filter((value, index) => values.indexOf(value)
 const hasClass = (node, name) => (attribute(node, 'class') || '').split(/\s+/).includes(name);
 const byClass = (node, name) => findAll(node, item => hasClass(item, name));
 const sectionOrder = ['sx-hero-copy', 'business-value', 'business-scenarios', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
-const requiredSections = ['sx-hero-copy', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
+const requiredSections = ['sx-hero-copy', 'business-scenarios', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
 const sectionOf = node => sectionOrder.find(name => attribute(node, 'id') === name || hasClass(node, name));
 const locales = [['th', ''], ['en', 'en/'], ['zh', 'zh/']];
 
@@ -56,6 +56,22 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       const hrefs = name => byClass(main, name).flatMap(node => byTag(node, 'a')).map(node => attribute(node, 'href'));
       assert.deepEqual(hrefs('sx-hero-copy'), [contact, '#business-scenarios']);
       assert.deepEqual(hrefs('sx-closing'), [contact]);
+    });
+    test(`${locale} ${slug} examples start on the first of three scenes`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const examples = findAll(main, node => attribute(node, 'id') === 'business-scenarios')[0];
+      const tiles = byClass(examples, 'sf-tile');
+      assert.deepEqual(tiles.map(node => attribute(node, 'aria-pressed')), ['true', 'false', 'false']);
+      assert.ok(tiles.every(node => node.tagName === 'button' && attribute(node, 'disabled') !== undefined && textOf(node).trim()));
+      const scenes = byClass(examples, 'sf-scene');
+      assert.deepEqual(scenes.map(node => attribute(node, 'aria-hidden')), ['false', 'true', 'true']);
+      assert.deepEqual(scenes.map(node => attribute(node, 'aria-label')), specialistPages[slug].copy[locale].examples.items.map(item => item.srText));
+      assert.ok(byClass(examples, 'sf-play').every(node => attribute(node, 'hidden') !== undefined));
+      const photosIn = node => byTag(node, 'img').map(image => attribute(image, 'src').replace(/-\d+\.\w+$/, ''));
+      const photos = byClass(examples, 'sf-photo').flatMap(photosIn);
+      assert.equal(photos.length, 3);
+      assert.deepEqual(repeated(photos), []);
+      assert.deepEqual(photos.filter(photo => photosIn(main).filter(item => item === photo).length > 1), []);
     });
     test(`${locale} ${slug} links every other business, nearby first`, () => {
       const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
