@@ -139,7 +139,7 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
     category: 'dining',
     article: 'deposit-policy-booking-business',
     nav: { icon: 'utensils', label: 'โอมากาเสะ' },
-    nearby: ['chefs-table', 'food-beverage'],
+    nearby: ['chefs-table', 'fine-dining', 'food-beverage'],
     th: {
       name: 'โอมากาเสะ',
       title: 'ระบบจองร้านโอมากาเสะผ่าน LINE OA พร้อมรับมัดจำ',
@@ -157,7 +157,7 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
     category: 'dining',
     article: 'deposit-policy-booking-business',
     nav: { icon: 'utensils', label: 'เชฟเทเบิล' },
-    nearby: ['omakase'],
+    nearby: ['omakase', 'fine-dining'],
     th: {
       name: 'เชฟเทเบิล',
       title: "ระบบจอง Chef's Table ผ่าน LINE OA รับชำระตอนจอง",
@@ -168,6 +168,24 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
       name: "Chef's Table",
       title: "Chef's Table Booking System with Prepayment",
       description: "A chef's table booking system on your LINE OA. Take one party per seating, collect payment or a deposit at booking, and note the group's dietary needs.",
+      related: 'Deposit policy guide (Thai)',
+    },
+  },
+  'fine-dining': {
+    category: 'dining',
+    article: 'deposit-policy-booking-business',
+    nav: { icon: 'utensils', label: 'ไฟน์ไดนิ่ง' },
+    nearby: ['omakase', 'chefs-table'],
+    th: {
+      name: 'ไฟน์ไดนิ่ง',
+      title: 'ระบบจองร้าน Fine Dining แบ่งรอบ พร้อมรับมัดจำ',
+      description: 'ระบบจองร้าน Fine Dining ผ่าน LINE OA กำหนดจำนวนแขกต่อรอบ รับมัดจำต่อคนตอนจอง และเก็บข้อมูลโอกาสพิเศษกับอาหารที่แพ้ไว้ในรายละเอียดการจอง',
+      related: 'แนวทางตั้งกติกามัดจำสำหรับธุรกิจรับจอง',
+    },
+    en: {
+      name: 'Fine Dining',
+      title: 'Fine Dining Reservation System on LINE OA',
+      description: 'A fine dining reservation system on your LINE OA. Stagger arrivals, cap guests per slot, take a deposit per guest and note occasions and allergies.',
       related: 'Deposit policy guide (Thai)',
     },
   },
