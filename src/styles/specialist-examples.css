@@ -1,4 +1,4 @@
-.sf-examples{--sf-blue:#0747ff;--sf-ink:#1d1d1f;--sf-muted:#6e6e73;--sf-line:#e6e7ec;--sf-soft:#eceef2;--sf-bleed:40px;position:relative;padding-bottom:24px}
+.sf-examples{--sf-blue:#0747ff;--sf-ink:#1d1d1f;--sf-muted:#6e6e73;--sf-line:#e6e7ec;--sf-soft:#eceef2;--sf-bleed:40px;position:relative}
 .sf-grid{position:absolute;inset:0 calc(var(--sf-bleed)*-1);overflow:hidden;pointer-events:none}
 .sf-grid::before{content:"";position:absolute;left:50%;top:330px;width:1524px;height:807px;margin-left:-762px;background-image:linear-gradient(#eceef4 1px,transparent 1px),linear-gradient(90deg,#eceef4 1px,transparent 1px);background-size:204px 79px;background-position:-26px 38px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%)}
 .sf-head{position:relative;max-width:760px;margin-inline:auto;text-align:center}
