@@ -1,7 +1,8 @@
-type Flake = { x: number; y: number; r: number; vy: number; drift: number; phase: number; alpha: number; near: boolean; crystal: boolean; spin: number; turn: number };
+type Flake = { x: number; y: number; r: number; vy: number; drift: number; phase: number; alpha: number; near: boolean; crystal: boolean; spin: number; turn: number; pitch: number; shown: number };
 
 type SnowOptions = {
   color: string;
+  foil?: boolean;
   density: number;
   className: string;
   height?: () => number;
@@ -31,7 +32,7 @@ export function snow(host: HTMLElement, options: SnowOptions) {
 
   const make = (anywhere: boolean): Flake => {
     const near = Math.random() < .3;
-    const crystal = near && Math.random() < .25;
+    const crystal = !options.foil && near && Math.random() < .25;
     return {
       x: Math.random() * width,
       y: anywhere ? Math.random() * height : -10,
@@ -44,13 +45,17 @@ export function snow(host: HTMLElement, options: SnowOptions) {
       crystal,
       spin: Math.random() * Math.PI,
       turn: (Math.random() - .5) * 1.2,
+      pitch: Math.random() * Math.PI * 2,
+      shown: 1,
     };
   };
 
   const measureQuiet = () => {
     const origin = canvas.getBoundingClientRect();
     quiet = (options.avoid?.() ?? []).map(element => {
-      const box = element.getBoundingClientRect();
+      const words = document.createRange();
+      words.selectNodeContents(element);
+      const box = (options.foil ? words : element).getBoundingClientRect();
       return new DOMRect(box.left - origin.left - 10, box.top - origin.top - 10, box.width + 20, box.height + 20);
     });
   };
@@ -87,6 +92,25 @@ export function snow(host: HTMLElement, options: SnowOptions) {
     context.restore();
   };
 
+  const leaf = (flake: Flake) => {
+    const size = flake.near ? 5.5 : 3.6;
+    const facing = Math.cos(flake.pitch);
+    const glint = Math.max(0, Math.cos(flake.pitch - .7)) ** 10;
+    const light = 38 + Math.abs(facing) * 20 + glint * 26;
+    context.save();
+    context.translate(flake.x, flake.y);
+    context.rotate(flake.spin);
+    context.scale(1, Math.max(.08, Math.abs(facing)));
+    context.fillStyle = `hsl(41 ${52 + glint * 20}% ${light}%)`;
+    context.beginPath();
+    context.moveTo(-size, -size * .5);
+    context.quadraticCurveTo(0, -size * .5 - size * .35 * Math.sin(flake.pitch), size, -size * .5);
+    context.lineTo(size, size * .5);
+    context.quadraticCurveTo(0, size * .5 - size * .35 * Math.sin(flake.pitch), -size, size * .5);
+    context.fill();
+    context.restore();
+  };
+
   const draw = (delta: number) => {
     context.clearRect(0, 0, width, height);
     context.fillStyle = options.color;
@@ -106,7 +130,12 @@ export function snow(host: HTMLElement, options: SnowOptions) {
       if (flake.x > width + 10) flake.x = -10;
       const hushed = quiet.some(box => flake.x > box.left && flake.x < box.right && flake.y > box.top && flake.y < box.bottom);
       context.globalAlpha = flake.alpha * (hushed ? .15 : 1) * (options.strength ?? 1);
-      if (flake.crystal) crystal(flake);
+      if (options.foil) {
+        flake.pitch += delta * (flake.near ? 2.4 : 1.7);
+        flake.shown = delta ? Math.max(0, Math.min(1, flake.shown + (hushed ? -3 : 3) * delta)) : Number(!hushed);
+        context.globalAlpha = (flake.near ? 1 : .7) * flake.shown;
+        leaf(flake);
+      } else if (flake.crystal) crystal(flake);
       else {
         context.beginPath();
         context.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);

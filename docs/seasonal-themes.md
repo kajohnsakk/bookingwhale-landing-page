@@ -12,11 +12,12 @@ Seasonal themes decorate the landing page for a date range without changing the 
 | Effects | `src/scripts/seasons/<id>.ts` | Loaded with a dynamic import only while the theme is active |
 | Shared effects | `src/scripts/seasons/snow.ts`, `src/styles/seasons/base.css` | Reusable pieces such as falling snow |
 
+| Lights and falling pieces | `src/scripts/seasons/lights.ts`, `snow.ts` | The nav lights and the snow or gold foil, shared by themes |
 | Countdown | `src/scripts/seasons/countdown.ts` | Shared countdown clock; the theme supplies the target time, summary and what happens at zero |
 
 Ranges may cross the new year: `start: '11-19', end: '01-06'` would be active from 19 November to 6 January. The first matching theme wins.
 
-A theme for one specific year uses `from` and `until` instead of `start` and `end`. Both are full times with an offset, such as `2027-01-07T00:00:00+07:00`, so every visitor sees the change at the same moment in any time zone. The countdown target works the same way with `at`. The `new-year` theme shows from 26 December 2026 to the end of 6 January 2027, Thai time, and never returns until its dates are updated. Its fireworks are drawn once on a canvas and then stay still, and again at midnight.
+A theme for one specific year uses `from` and `until` instead of `start` and `end`. Both are full times with an offset, such as `2027-01-07T00:00:00+07:00`, so every visitor sees the change at the same moment in any time zone. The countdown target works the same way with `at`. The `new-year` theme shows from 26 December 2026 to the end of 6 January 2027, Thai time, and never returns until its dates are updated.
 
 ## Preview
 

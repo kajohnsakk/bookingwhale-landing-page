@@ -1,4 +1,5 @@
 import { language, startCountdown } from './countdown';
+import { fairyLights } from './lights';
 import { snow } from './snow';
 
 type Copy = { summary: (days: number) => string; christmas: string; newYear: string };
@@ -296,46 +297,6 @@ const storySparkle = () => {
   watch(mobile, 'class', () => Boolean(mobile?.classList.contains('is-active')), () => document.querySelector('.bw-mobile-story-confirmed'));
 };
 
-const fairyLights = () => {
-  const nav = document.querySelector<HTMLElement>('#bookingwhale .bw-nav');
-  if (!nav || !matchMedia('(min-width: 901px)').matches) return;
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.classList.add('bwx-lights');
-  svg.setAttribute('aria-hidden', 'true');
-  nav.append(svg);
-  const colors = ['#d62839', '#e0b04a', '#2f8f5b', '#5aa9e6'];
-  const draw = () => {
-    const width = nav.offsetWidth - 56;
-    if (width <= 0) return;
-    const swags = Math.max(4, Math.round(width / 110));
-    const span = width / swags;
-    let wire = 'M0 2';
-    let bulbs = '';
-    for (let i = 0; i < swags; i++) {
-      const x = i * span;
-      wire += ` Q${(x + span / 2).toFixed(1)} 13 ${(x + span).toFixed(1)} 2`;
-      [.25, .5, .75].forEach((t, index) => {
-        const bx = x + span * t;
-        const by = 2 + 11 * 2 * t * (1 - t);
-        const n = i * 3 + index;
-        bulbs += `<rect x="${(bx - 1.2).toFixed(1)}" y="${(by - .5).toFixed(1)}" width="2.4" height="2.4" rx=".6" fill="#8a94a6"/><ellipse class="bwx-light bwx-light-${n % 4}" cx="${bx.toFixed(1)}" cy="${(by + 5).toFixed(1)}" rx="2.6" ry="3.6" fill="${colors[n % colors.length]}"/>`;
-      });
-    }
-    svg.setAttribute('viewBox', `0 0 ${width} 24`);
-    svg.style.width = `${width}px`;
-    svg.innerHTML = `<path d="${wire}" fill="none" stroke="#8a94a6" stroke-width="1"/>${bulbs}`;
-  };
-  draw();
-  new ResizeObserver(draw).observe(nav);
-  if (reduced.matches) return;
-  let phase = 0;
-  window.setInterval(() => {
-    if (document.visibilityState !== 'visible') return;
-    phase = (phase + 1) % 4;
-    svg.dataset.phase = String(phase);
-  }, 650);
-};
-
 const restOffscreen = () => {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => entry.target.classList.toggle('bwx-resting', !entry.isIntersecting));
@@ -374,7 +335,7 @@ const headingSweep = () => {
 };
 
 export function start() {
-  fairyLights();
+  fairyLights(['#d62839', '#e0b04a', '#2f8f5b', '#5aa9e6'], true);
   shakeButtons();
   snowCaps();
   if (!document.querySelector('.bw-hero-live')) return;
