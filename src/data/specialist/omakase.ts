@@ -146,7 +146,7 @@ const th: SpecialistCopy = {
             aside: 'จ. 26 ต.ค.',
             total: '6/10 คน',
             rows: [
-              { avatar: '/assets/showcase/hero-asia-1.webp', name: 'คุณแพร', detail: '2 คน', status: 'ยืนยันแล้ว' },
+              { avatar: '/assets/business/omakase/guest-prae-128.webp', name: 'คุณแพร', detail: '2 คน', status: 'ยืนยันแล้ว' },
               { avatar: '/assets/showcase/daniel-carter-128.webp', name: 'Daniel C.', detail: '4 คน', status: 'ยืนยันแล้ว' },
             ],
           },
@@ -211,8 +211,8 @@ const th: SpecialistCopy = {
             title: 'รอบ 18:00',
             aside: 'อ. 27 ต.ค.',
             rows: [
-              { avatar: '/assets/showcase/hero-asia-3.webp', name: 'คุณมายด์', detail: '4 คน', status: 'ยืนยันแล้ว' },
-              { avatar: '/assets/showcase/hero-asia-2.webp', name: 'Ken T.', detail: '2 คน', status: 'ยืนยันแล้ว' },
+              { avatar: '/assets/business/omakase/guest-mai-128.webp', name: 'คุณมายด์', detail: '4 คน', status: 'ยืนยันแล้ว' },
+              { avatar: '/assets/business/omakase/guest-ken-128.webp', name: 'Ken T.', detail: '2 คน', status: 'ยืนยันแล้ว' },
             ],
           },
         },
@@ -401,7 +401,7 @@ const en: SpecialistCopy = {
             aside: 'Mon 26 Oct',
             total: '6/10 guests',
             rows: [
-              { avatar: '/assets/showcase/hero-asia-1.webp', name: 'Prae', detail: '2 guests', status: 'Confirmed' },
+              { avatar: '/assets/business/omakase/guest-prae-128.webp', name: 'Prae', detail: '2 guests', status: 'Confirmed' },
               { avatar: '/assets/showcase/daniel-carter-128.webp', name: 'Daniel C.', detail: '4 guests', status: 'Confirmed' },
             ],
           },
@@ -466,8 +466,8 @@ const en: SpecialistCopy = {
             title: 'Round 18:00',
             aside: 'Tue 27 Oct',
             rows: [
-              { avatar: '/assets/showcase/hero-asia-3.webp', name: 'Mai', detail: '4 guests', status: 'Confirmed' },
-              { avatar: '/assets/showcase/hero-asia-2.webp', name: 'Ken T.', detail: '2 guests', status: 'Confirmed' },
+              { avatar: '/assets/business/omakase/guest-mai-128.webp', name: 'Mai', detail: '4 guests', status: 'Confirmed' },
+              { avatar: '/assets/business/omakase/guest-ken-128.webp', name: 'Ken T.', detail: '2 guests', status: 'Confirmed' },
             ],
           },
         },
@@ -656,7 +656,7 @@ const zh: SpecialistCopy = {
             aside: '10月26日 周一',
             total: '6/10 位',
             rows: [
-              { avatar: '/assets/showcase/hero-asia-1.webp', name: 'Prae', detail: '2 位', status: '已确认' },
+              { avatar: '/assets/business/omakase/guest-prae-128.webp', name: 'Prae', detail: '2 位', status: '已确认' },
               { avatar: '/assets/showcase/daniel-carter-128.webp', name: 'Daniel C.', detail: '4 位', status: '已确认' },
             ],
           },
@@ -721,8 +721,8 @@ const zh: SpecialistCopy = {
             title: '18:00 场次',
             aside: '10月27日 周二',
             rows: [
-              { avatar: '/assets/showcase/hero-asia-3.webp', name: 'Mai', detail: '4 位', status: '已确认' },
-              { avatar: '/assets/showcase/hero-asia-2.webp', name: 'Ken T.', detail: '2 位', status: '已确认' },
+              { avatar: '/assets/business/omakase/guest-mai-128.webp', name: 'Mai', detail: '4 位', status: '已确认' },
+              { avatar: '/assets/business/omakase/guest-ken-128.webp', name: 'Ken T.', detail: '2 位', status: '已确认' },
             ],
           },
         },
