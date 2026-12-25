@@ -1,0 +1,40 @@
+Nightclub and pub page images, added 2026-12-26.
+Placeholder, photo not chosen yet.
+Every file below is a plain grey image generated for this page. No third-party photograph is included.
+Replace each file with a licensed photo of the same name and size, then record its photographer, source and license here.
+
+venue-tables-640 / venue-tables-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Hero
+Size: 960x412
+Wanted photo: An evening venue with empty set tables facing a lit stage, no glasses, bottles or brand names visible, wide crop
+
+door-host-640 / door-host-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Booking details section
+Size: 960x1200
+Wanted photo: A host at the door checking a guest list on a phone or tablet, no drinks in frame, vertical crop
+
+stage-tables-640 / stage-tables-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Example 1
+Size: 960x502
+Wanted photo: Tables close to the stage beside standard tables further back, before opening
+
+live-band-640 / live-band-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Example 2
+Size: 960x502
+Wanted photo: A live band performing on a small stage, audience seen from behind, no drinks in focus
+
+group-table-640 / group-table-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Example 3
+Size: 960x502
+Wanted photo: A group of adult friends seated and talking at one table, no glasses or bottles in focus
+
+closing-640 / closing-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Closing card
+Size: 960x605
+Wanted photo: Staff leading an adult group to their table, stage lights in the background

@@ -207,6 +207,24 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
       related: 'Deposit policy guide (Thai)',
     },
   },
+  'nightclub-pub': {
+    category: 'nightlife',
+    article: 'deposit-policy-booking-business',
+    nav: { icon: 'utensils', label: 'ผับและร้านเหล้า' },
+    nearby: ['fine-dining', 'hotel-restaurant'],
+    th: {
+      name: 'ผับและร้านเหล้า',
+      title: 'ระบบจองโต๊ะร้านเหล้าและผับผ่าน LINE OA รับมัดจำ',
+      description: 'ระบบจองโต๊ะร้านเหล้าและผับผ่าน LINE OA ให้ลูกค้าเลือกคืนและแบบโต๊ะเอง รับมัดจำตอนจอง และดูรายชื่อทุกโต๊ะก่อนเปิดร้าน',
+      related: 'แนวทางตั้งกติกามัดจำสำหรับธุรกิจรับจอง',
+    },
+    en: {
+      name: 'Nightclubs & Pubs',
+      title: 'Nightclub Reservation System with Deposits',
+      description: 'A nightclub reservation system on your LINE OA. Guests choose a night and table type, pay a deposit at booking, and you see every table before opening.',
+      related: 'Deposit policy guide (Thai)',
+    },
+  },
 };
 
 export const businessPageList: BusinessPageData[] = businessSlugs.map(item => ({ ...item, ...pageContent[item.slug] }));
