@@ -18,7 +18,7 @@ export const seoCopy = {
     ogLocale: 'th_TH',
   },
   zh: {
-    title: 'Booking Whale | LINE OA 在线预订系统',
+    title: 'LINE OA 预约系统，在线接受预订 | Booking Whale',
     description: '通过 LINE OA 接受餐桌、课程及服务预订，让客户自主选择日期和时间。在同一平台管理可预约时段、预订记录及客户历史。开始使用 Booking Whale。',
     about: 'Booking Whale 是面向泰国商家的在线预订系统。客户通过商家的 LINE OA 自行选择日期和时间并完成预订，商家可在同一平台查看预订、客户资料和付款情况。',
     imageAlt: 'Booking Whale：通过 LINE OA 在线预订，在商家后台集中管理预订',
