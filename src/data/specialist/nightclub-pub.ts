@@ -63,13 +63,13 @@ const th: SpecialistCopy = {
   },
   timeline: {
     title: 'พร้อมรับคืนศุกร์ ตั้งแต่ก่อนเปิดร้าน',
-    body: 'ให้ลูกค้าเลือกโต๊ะเอง เก็บมัดจำก่อนถึงคืนนั้น และดูรายชื่อทั้งหมดก่อนประตูเปิด',
+    body: 'ให้ลูกค้าเลือกแบบโต๊ะเอง เก็บมัดจำก่อนถึงคืนนั้น และดูรายชื่อทั้งหมดก่อนประตูเปิด',
     listLabel: 'ขั้นตอนการใช้งาน',
     active: 2,
     stops: [
       {
         when: 'ต้นสัปดาห์',
-        step: 'เลือกโต๊ะ',
+        step: 'เลือกแบบโต๊ะ',
         title: 'ลูกค้าเลือกคืนและแบบโต๊ะ',
         line: ['เห็นราคาของแต่ละแบบ ', { nowrap: 'และรอบที่ยังว่าง' }],
         more: {
@@ -97,7 +97,7 @@ const th: SpecialistCopy = {
         more: {
           intro: 'ตั้งให้เตือนก่อนเวลา 4 ชั่วโมง หรือเลือกเวลาอื่นที่เหมาะกับร้าน การเตือนทาง LINE ใช้ได้ตามแพลน',
           heading: 'กลุ่มที่ไม่มา มีประวัติให้ดู',
-          body: 'เมื่อเลยเวลาแล้วลูกค้ายังไม่มา พนักงานเปลี่ยนสถานะเป็น "ไม่มาตามเวลา" ครั้งต่อไปที่ลูกค้าคนเดิมจอง ร้านดูประวัติประกอบการตัดสินใจได้ ระบบไม่ยกเลิกหรือเก็บมัดจำแทนร้าน',
+          body: 'เมื่อเลยเวลาแล้วลูกค้ายังไม่มา พนักงานเปลี่ยนสถานะเป็น "ไม่มาตามเวลา" ครั้งต่อไปที่ลูกค้าคนเดิมจอง ร้านดูประวัติประกอบการตัดสินใจได้ ถ้าไม่มีใครอัปเดต ระบบจะเปลี่ยนสถานะนี้ให้หลังจบเวลาจอง ส่วนมัดจำที่รับไว้ ร้านเป็นคนตัดสิน',
         },
       },
       {
@@ -186,7 +186,7 @@ const th: SpecialistCopy = {
         context: ['จองไว้ 6 คน แต่มาจริง 14 คน ', { nowrap: 'โต๊ะที่เตรียมไว้ก็ไม่พอ' }],
         summary: 'โต๊ะละ 1 ถึง 10 คน · แจ้งก่อนยืนยัน',
         setup: 'ให้ลูกค้าระบุจำนวนคนทุกครั้ง ตั้งจำนวนสูงสุดตามขนาดโต๊ะ และใส่ข้อความที่จะแสดงเมื่อครบจำนวน',
-        outcome: 'ลูกค้ารู้ขนาดโต๊ะก่อนชวนเพื่อนเพิ่ม กลุ่มที่ใหญ่กว่านั้นจองเพิ่มอีกโต๊ะหรือติดต่อร้าน',
+        outcome: 'ลูกค้ารู้ขนาดโต๊ะก่อนชวนเพื่อนเพิ่ม กลุ่มที่ใหญ่กว่านั้นติดต่อร้านได้โดยตรง',
         scene: {
           kind: 'limit',
           screenTitle: 'จำนวนคน',
@@ -234,7 +234,7 @@ const th: SpecialistCopy = {
     items: [
       ['ลูกค้าเลือกตำแหน่งโต๊ะเองได้ไหม?', 'ลูกค้าเลือกแบบโต๊ะที่ร้านเปิดขาย เช่น โต๊ะธรรมดาหรือโต๊ะหน้าเวที แต่ไม่ได้เลือกหมายเลขหรือตำแหน่งบนผัง พนักงานเป็นคนจัดว่ากลุ่มไหนนั่งตรงไหนในคืนนั้น'],
       ['เก็บมัดจำเฉพาะศุกร์เสาร์ได้ไหม?', 'ได้ ตั้งกติกามัดจำตามวันในสัปดาห์ แบบโต๊ะ หรือช่วงวันที่มีงาน คืนอื่นจะให้จองโดยไม่เก็บเงินก็ได้ ระบบตรวจสลิปอัตโนมัติและการชำระออนไลน์ขึ้นกับแพลน โดยการชำระออนไลน์มีค่าธรรมเนียม'],
-      ['ลูกค้ามาช้ามาก ร้านปล่อยโต๊ะได้หรือไม่?', 'ร้านตัดสินใจเองตามเงื่อนไขที่แจ้งไว้ เช่น เก็บโต๊ะให้กี่นาที ระบบไม่ปล่อยโต๊ะหรือเปลี่ยนสถานะแทน พนักงานเลือก "ไม่มาตามเวลา" เมื่อแน่ใจแล้ว'],
+      ['ลูกค้ามาช้ามาก ร้านปล่อยโต๊ะได้หรือไม่?', 'ร้านตัดสินใจเองตามเงื่อนไขที่แจ้งไว้ เช่น เก็บโต๊ะให้กี่นาที ระบบไม่ปล่อยโต๊ะระหว่างรอบเพราะลูกค้ามาช้า พนักงานเลือก "ไม่มาตามเวลา" เมื่อแน่ใจแล้ว ถ้าไม่มีใครอัปเดต ระบบจะเปลี่ยนเป็นสถานะนี้หลังจบเวลาจอง'],
       ['ระบบตรวจอายุลูกค้าหรือเปล่า?', 'ไม่ตรวจ ร้านควรเขียนเงื่อนไขอายุไว้ในเงื่อนไขการจองให้ลูกค้าอ่านก่อนยืนยัน และตรวจบัตรที่หน้าร้านตามกฎหมายเหมือนเดิม'],
       ['พนักงานจองให้ลูกค้าที่ทักมาได้ไหม?', 'ได้ พนักงานสร้างการจองจากหลังร้าน ใส่ชื่อ เบอร์ แบบโต๊ะ และจำนวนคน รายการนั้นรวมอยู่กับการจองที่ลูกค้าทำเอง'],
       ['ร้านที่เปิดเฉพาะบางคืนคิดราคาอย่างไร?', 'ราคาอยู่ที่แพลนและฟีเจอร์ที่เลือก บอกคืนที่เปิด แบบโต๊ะ และวิธีเก็บมัดจำ ทีมงานจะเสนอราคาพร้อมตัวอย่างการตั้งค่าของร้าน'],
@@ -289,7 +289,7 @@ const en: SpecialistCopy = {
       capacity: 10,
       before: 2,
       after: 3,
-      unit: 'tables',
+      unit: 'bookings',
       free: { before: '', after: ' left' },
       guests: [
         { initial: 'P', name: 'Parin', phone: '080-xxx-6148', count: '5 guests' },
@@ -315,13 +315,13 @@ const en: SpecialistCopy = {
   },
   timeline: {
     title: 'Be ready for Friday before the doors open',
-    body: 'Let guests choose their own table, take deposits ahead of the night and review the whole list before opening.',
+    body: 'Let guests choose their table type, take deposits ahead of the night and review the whole list before opening.',
     listLabel: 'How it works',
     active: 2,
     stops: [
       {
         when: 'Early in the week',
-        step: 'Choose a table',
+        step: 'Choose a table type',
         title: 'Guests choose a night and table type',
         line: 'They see the price of each type and the rounds still open.',
         more: {
@@ -337,7 +337,7 @@ const en: SpecialistCopy = {
         line: 'A front-of-stage table can ask for more than a standard one.',
         more: {
           intro: 'Set a fixed amount per table or charge by group size. Guests transfer and attach the slip without sending a photo in the chat.',
-          heading: 'An abandoned table is lost for the night',
+          heading: 'A table nobody turns up for is lost for the night',
           body: 'A deposit shows you which groups mean to come. You can ask for one only on Fridays, Saturdays or event nights, and set out your late arrival and refund terms for guests to read before confirming. Each refund is your decision.',
         },
       },
@@ -349,7 +349,7 @@ const en: SpecialistCopy = {
         more: {
           intro: 'Send it 4 hours ahead or choose another time that suits your venue. LINE reminders depend on your plan.',
           heading: 'Groups that don’t come leave a record',
-          body: 'If the time has passed and nobody has arrived, your team marks the booking as a no-show. When the same customer books again, you can take their history into account. The system doesn’t cancel the table or keep the deposit for you.',
+          body: 'If the time has passed and nobody has arrived, your team marks the booking as a no-show. When the same customer books again, you can take their history into account. If nobody updates it, the system does so after the booking ends. What happens to the deposit is your decision.',
         },
       },
       {
@@ -391,7 +391,7 @@ const en: SpecialistCopy = {
           count: '2 rounds',
           rounds: [{ time: '18:00 - 20:30', group: 'Early evening', from: 5, to: 6, capacity: 10 }, { time: '21:00 - 23:30', group: 'Late evening', from: 3, to: 3, capacity: 10 }],
           selected: 1,
-          unit: 'tables',
+          unit: 'bookings',
           free: { before: '', after: ' left', available: 'Available', full: 'Fully Booked' },
           button: 'Confirm booking',
           float: {
@@ -438,7 +438,7 @@ const en: SpecialistCopy = {
         context: ['A group books for 6 and arrives with 14, and the table you prepared ', { nowrap: 'is too small.' }],
         summary: '1 to 10 guests per table · shown before confirming',
         setup: 'Ask for the number of guests every time, set the maximum to the size of the table and add the message shown when it is reached.',
-        outcome: 'Guests know the table size before inviting more friends. Larger groups book a second table or contact you.',
+        outcome: 'Guests know the table size before inviting more friends. Larger groups contact you directly.',
         scene: {
           kind: 'limit',
           screenTitle: 'Guests',
@@ -486,7 +486,7 @@ const en: SpecialistCopy = {
     items: [
       ['Can guests choose the exact table?', 'Guests choose from the table types you offer, such as standard or front of stage. They don’t pick a table number or a place on a floor plan. Your team decides where each group sits on the night.'],
       ['Can we ask for a deposit only on weekends?', 'Yes. Set deposit rules by day of the week, table type or event dates, and let guests book other nights without paying. Automatic slip checks and online payments depend on your plan, and online payments have a transaction fee.'],
-      ['Can we release a table when guests are very late?', 'That is your decision under the terms you have given, such as how many minutes you hold a table. The system doesn’t release it or change the status for you. Your team marks a no-show once they are sure.'],
+      ['Can we release a table when guests are very late?', 'That is your decision under the terms you have given, such as how many minutes you hold a table. The system doesn’t release a table during the round because guests are late. Your team marks a no-show once they are sure. If nobody updates the booking, the system marks it as a no-show after the booking ends.'],
       ['Does the system check guests’ ages?', 'No. State your age conditions in the booking terms so guests read them before confirming, and keep checking ID at the door as the law requires.'],
       ['Can staff book for someone who messages us?', 'Yes. Your team creates the booking in the back office with the name, phone number, table type and group size. It appears alongside the bookings guests make themselves.'],
       ['How is pricing set if we only open some nights?', 'It depends on the plan and features you choose. Tell us your opening nights, table types and deposit method, and we’ll send a quote with an example setup for your venue.'],
@@ -542,7 +542,7 @@ const zh: SpecialistCopy = {
       before: 2,
       after: 3,
       unit: '笔预订',
-      free: { before: '剩余 ', after: '' },
+      free: { before: '剩余 ', after: ' 笔' },
       guests: [
         { initial: 'P', name: 'Parin', phone: '080-xxx-6148', count: '5 位' },
         { initial: 'L', name: 'Lucas M.', phone: '061-xxx-9027', count: '3 位' },
@@ -567,13 +567,13 @@ const zh: SpecialistCopy = {
   },
   timeline: {
     title: '开门之前，就为周五做好准备',
-    body: '客人自行选台，提前支付订金；开门前，您就能查看当晚的完整名单。',
+    body: '客人自行选择台型，提前支付订金；开门前，您就能查看当晚的完整名单。',
     listLabel: '使用流程',
     active: 2,
     stops: [
       {
         when: '周初',
-        step: '选台',
+        step: '选台型',
         title: '客人选择日期和台型',
         line: '能看到每种台型的价格和仍可预订的场次。',
         more: {
@@ -601,7 +601,7 @@ const zh: SpecialistCopy = {
         more: {
           intro: '可设为提前 4 小时，或选择适合店铺的其他时间。LINE 提醒视方案而定。',
           heading: '没有来的客人会留下记录',
-          body: '过了时间客人仍未到，员工可将状态改为“未到店”。同一位客人再次订台时，您可以参考以往记录。系统不会代替您取消订台或扣留订金。',
+          body: '过了时间客人仍未到，员工可将状态改为“未到店”。同一位客人再次订台时，您可以参考以往记录。如果没有人更新，系统会在预订时间结束后自动更改。已收的订金如何处理，由您决定。',
         },
       },
       {
@@ -690,7 +690,7 @@ const zh: SpecialistCopy = {
         context: ['订了 6 位，却来了 14 位，', { nowrap: '准备好的台就不够坐。' }],
         summary: '每桌 1 至 10 位，确认前显示',
         setup: '要求客人每次填写人数，按台的大小设置上限，并填写达到上限时显示的提示。',
-        outcome: '客人在邀请更多朋友前就知道一桌能坐几位，人数更多时可再订一桌或联系店铺。',
+        outcome: '客人在邀请更多朋友前就知道一桌能坐几位，人数更多时可直接联系店铺。',
         scene: {
           kind: 'limit',
           screenTitle: '人数',
@@ -738,7 +738,7 @@ const zh: SpecialistCopy = {
     items: [
       ['客人可以指定具体的台吗？', '客人可选择店铺提供的台型，例如普通台或舞台前台位，但不能在平面图上选择台号或位置。当晚各组坐在哪里，由员工安排。'],
       ['可以只在周末收订金吗？', '可以。按星期、台型或活动日期设置订金规则，其他日子也可以免订金预订。自动核对凭证和在线支付视方案而定，在线支付另收手续费。'],
-      ['客人迟到很久，可以把台让给别人吗？', '由您按事先告知的条款决定，例如保留多少分钟。系统不会自动释放台位或更改状态，员工确认后再标记为“未到店”。'],
+      ['客人迟到很久，可以把台让给别人吗？', '由您按事先告知的条款决定，例如保留多少分钟。系统不会因客人迟到而在场次中途释放台位。员工确认后可标记为“未到店”；如果没有人更新，系统会在预订时间结束后自动标记。'],
       ['系统会核查客人年龄吗？', '不会。请在预订条款中写明年龄条件，让客人在确认前阅读，并继续依法在门口查验证件。'],
       ['客人发消息订台，员工可以代为预订吗？', '可以。员工在后台创建预订，填写姓名、电话、台型和人数，该预订会与客人自行提交的预订显示在一起。'],
       ['只在部分日子营业，如何收费？', '费用取决于所选的方案和功能。告诉我们营业日、台型和订金方式，我们会提供报价和适合店铺的设置示例。'],
