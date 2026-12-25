@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import '../styles/restaurant-business.css';
 import BusinessSalesContent from './BusinessSalesContent.astro';
 import {businessSales} from '../data/business-sales';
+import {businessPages} from '../data/business-pages';
 import BusinessScenario from './BusinessScenario.astro';
 import BusinessProductProof from './BusinessProductProof.astro';
 import BusinessCostCalculator from './BusinessCostCalculator.astro';
@@ -109,5 +110,5 @@ const text = th ? {
   </section>
   <section class="restaurant-section restaurant-faq" id="business-questions"><h2>{text.faqTitle}</h2><div>{businessSales["food-beverage"][locale === 'zh' ? 'th' : locale].faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
   <aside class="restaurant-contact"><div><h2>{text.endTitle}</h2><p>{text.endBody}</p></div><a class="editorial-button" href={prefix+'/contact/'}>{text.cta}<Icon name="arrow-right" /></a></aside>
-  <nav class="restaurant-reading" aria-label={th ? 'อ่านเพิ่มเติม' : 'Further reading'}><a href="/blog/line-oa-booking-guide/" lang="th">{text.guide} <Icon name="arrow-right" /></a><a href="/blog/restaurant-queue-management/" lang="th">{text.article} <Icon name="arrow-right" /></a></nav>
+  <nav class="restaurant-reading" aria-label={th ? 'อ่านเพิ่มเติม' : 'Further reading'}><a href="/blog/line-oa-booking-guide/" lang="th">{text.guide} <Icon name="arrow-right" /></a><a href="/blog/restaurant-queue-management/" lang="th">{text.article} <Icon name="arrow-right" /></a>{businessPages['food-beverage'].readingLinks?.map(link => <a href={`${prefix}/businesses/${link.slug}/`}>{link[locale === 'zh' ? 'th' : locale]} <Icon name="arrow-right" /></a>)}</nav>
 </div>

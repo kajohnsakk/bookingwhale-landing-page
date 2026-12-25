@@ -9,6 +9,7 @@ export type BusinessCategory = 'dining' | 'nightlife' | 'cafe';
 export type BusinessPageCopy = { name: string; title: string; description: string; related: string };
 export type BusinessCardCopy = { title: string; unit: string; body: string; examples: string; alt: string };
 export type BusinessCard = { photo: string; width: number; height: number; responsive: boolean; th: BusinessCardCopy; en: BusinessCardCopy };
+export type BusinessReadingLink = { slug: BusinessSlug; th: string; en: string };
 export type BusinessPageData = {
   slug: BusinessSlug;
   layout: BusinessLayout;
@@ -18,6 +19,8 @@ export type BusinessPageData = {
   article: string;
   nav: { icon: keyof typeof icons; label: string };
   card?: BusinessCard;
+  nearby?: BusinessSlug[];
+  readingLinks?: BusinessReadingLink[];
   th: BusinessPageCopy;
   en: BusinessPageCopy;
 };
@@ -135,3 +138,11 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
 
 export const businessPageList: BusinessPageData[] = businessSlugs.map(item => ({ ...item, ...pageContent[item.slug] }));
 export const businessPages = Object.fromEntries(businessPageList.map(page => [page.slug, page])) as Record<BusinessSlug, BusinessPageData>;
+export const otherBusinessPages = (slug: BusinessSlug): BusinessPageData[] => {
+  const nearby = businessPages[slug].nearby ?? [];
+  const others = businessPageList.filter(page => page.slug !== slug);
+  return [
+    ...nearby.flatMap(near => others.filter(page => page.slug === near)),
+    ...others.filter(page => !nearby.includes(page.slug)),
+  ];
+};
