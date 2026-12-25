@@ -34,12 +34,12 @@ for (const path of ['businesses/', 'businesses/food-beverage/', 'businesses/fitn
  test(`Chinese ${path} is translated and retains localized navigation`, () => {
   const html = read(`zh/${path}index.html`);
   assert.match(html, /<html[^>]+lang="zh-Hans"/);
-  assert.equal(copy(html).some(text => /[ก-๛]/.test(text)), false);
+  assert.equal(copy(html).some(text => /[ก-๛]/.test(text.replaceAll('฿', ''))), false);
   assert.ok(html.includes(`href="/en/${path}"`));
   assert.ok(html.includes(`href="/zh/${path}"`));
   const schema = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
   assert.ok(schema);
-  assert.doesNotMatch(schema, /[ก-๛]/);
+  assert.doesNotMatch(schema.replaceAll('฿', ''), /[ก-๛]/);
   assert.ok(read('sitemap-0.xml').includes(`<loc>https://bookingwhale.co/zh/${path}</loc>`));
   if (path.startsWith('businesses/')) {
    for (const slug of ['food-beverage', 'fitness-sports', 'services']) {
