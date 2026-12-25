@@ -7,7 +7,7 @@ const th: SpecialistCopy = {
     accent: [{ nowrap: 'รับหนึ่งกลุ่มต่อรอบ' }, ' ', { nowrap: 'ชำระตอนจอง' }, ' ผ่าน ', { nowrap: 'LINE OA ของร้าน' }],
     sub: ['หนึ่งรอบ หนึ่งกลุ่ม ไม่จองซ้อน', 'รับชำระก่อนสั่งวัตถุดิบ', 'รู้ข้อจำกัดอาหารของทั้งกลุ่ม'],
     setupLabel: 'ตัวอย่างการตั้งค่า',
-    setup: ['1 การจองต่อรอบ', 'กลุ่มละไม่เกิน 10 คน', 'ชำระเต็มจำนวนตอนจอง'],
+    setup: ['1 การจองต่อรอบ', 'กลุ่มละไม่เกิน 10 คน', 'ชำระเต็มตอนจอง'],
     cta: 'ขอดูระบบสำหรับร้านคุณ',
     secondary: 'ดูตัวอย่างการใช้งาน',
   },
@@ -82,7 +82,7 @@ const th: SpecialistCopy = {
         more: {
           intro: 'ผู้จองชำระยอดของทั้งกลุ่มในครั้งเดียว ร้านเห็นว่าการจองไหนชำระแล้ว และการจองไหนยังรอตรวจ',
           heading: 'กลุ่มเดียวยกเลิก ว่างทั้งรอบ',
-          body: 'เมื่อทั้งรอบมีแค่โต๊ะเดียว การเก็บเงินล่วงหน้าช่วยให้ลูกค้าตัดสินใจก่อนจอง ร้านเลือกเก็บเต็มจำนวนหรือเป็นเปอร์เซ็นต์ และเลือกเปิดหรือปิดให้ลูกค้าเลื่อนเองได้ตามแพลน หากต้องคืนเงิน ร้านตัดสินตามกติกาของร้าน แล้วบันทึกยอดที่คืนพร้อมหลักฐานไว้ในการจอง',
+          body: 'เมื่อทั้งรอบมีแค่โต๊ะเดียว การเก็บเงินล่วงหน้าช่วยให้ลูกค้าตัดสินใจก่อนจอง ร้านเลือกเก็บเต็มจำนวนหรือเป็นเปอร์เซ็นต์ และเลือกเปิดหรือปิดให้ลูกค้าเลื่อนเองได้ตามแพลน หากต้องคืนเงิน ร้านตัดสินตามกติกาของร้าน เงินที่รับโอน ร้านโอนคืนเองแล้วบันทึกพร้อมหลักฐาน ส่วนยอดที่ชำระออนไลน์คืนผ่านระบบ',
         },
       },
       {
@@ -117,7 +117,7 @@ const th: SpecialistCopy = {
   },
   examples: {
     title: 'ร้านของคุณเปิดโต๊ะแบบไหน',
-    body: ['เลือกตัวอย่างที่ใกล้กับวิธีรับกลุ่มของร้าน ตัวเลขทั้งหมดเป็นตัวอย่าง ', { nowrap: 'ปรับได้ตามร้าน' }],
+    body: 'ดูตัวอย่างจากจำนวนรอบ เมนู และช่วงวันที่เปิดจอง ตัวเลขเป็นตัวอย่าง',
     items: [
       {
         tile: ['โต๊ะหน้าครัว', '1 โต๊ะ'],
@@ -148,7 +148,7 @@ const th: SpecialistCopy = {
       {
         tile: ['สองเมนูชิม', 'คนละราคา'],
         tileJoin: ' ',
-        srText: 'ตัวอย่างหน้าจอ เมนูชิมสองแบบบนโต๊ะเดียวกัน ลูกค้าเห็นรอบหัวค่ำ 17:30 - 19:30 เปลี่ยนจากว่างเป็นเต็มแล้ว และเลือกรอบค่ำ 20:00 - 22:30 ที่ยังว่าง ร้านมีสองแพ็กเกจ คือเมนู 8 คอร์ส 120 นาที และเมนู 12 คอร์ส 150 นาที',
+        srText: 'ตัวอย่างหน้าจอ เมนูชิมสองแบบบนโต๊ะเดียวกัน ลูกค้าเห็นรอบหัวค่ำ 17:00 - 19:30 เปลี่ยนจากว่างเป็นเต็มแล้ว และเลือกรอบค่ำ 20:00 - 22:30 ที่ยังว่าง ร้านมีสองแพ็กเกจ คือเมนู 8 คอร์ส 120 นาที และเมนู 12 คอร์ส 150 นาที',
         title: 'สองเมนูชิม ใช้โต๊ะเดียวกัน',
         context: ['บางกลุ่มอยากได้มื้อสั้น บางกลุ่มอยากได้เมนูเต็ม ', { nowrap: 'ราคาจึงต่างกัน' }],
         summary: '8 คอร์ส และ 12 คอร์ส · แยกเป็น 2 แพ็กเกจ',
@@ -159,7 +159,7 @@ const th: SpecialistCopy = {
           screenTitle: 'ช่วงเวลาว่าง',
           day: 'ส. 23 ม.ค.',
           count: '2 รอบ',
-          rounds: [{ time: '17:30 - 19:30', group: 'รอบหัวค่ำ', from: 0, to: 1, capacity: 1 }, { time: '20:00 - 22:30', group: 'รอบค่ำ', from: 0, to: 0, capacity: 1 }],
+          rounds: [{ time: '17:00 - 19:30', group: 'รอบหัวค่ำ', from: 0, to: 1, capacity: 1 }, { time: '20:00 - 22:30', group: 'รอบค่ำ', from: 0, to: 0, capacity: 1 }],
           selected: 1,
           unit: 'การจอง',
           free: { before: 'ว่าง ', after: '', available: 'ว่าง', full: 'เต็มแล้ว' },
@@ -208,9 +208,9 @@ const th: SpecialistCopy = {
     unit: 'ที่นั่งที่จอง',
   },
   prep: {
-    title: 'เตรียม 3 อย่าง ก่อนเปิดรับกลุ่มแรก',
+    title: 'สิ่งที่ต้องมีก่อนเปิดโต๊ะให้จอง',
     items: [
-      ['LINE OA ของร้าน', 'ผู้จองเปิดหน้าจองจากที่นี่ และรับข้อความเตือนก่อนวันนัดในแชทเดียวกัน'],
+      ['LINE OA ของร้าน', 'ผู้จองเปิดหน้าจองจากที่นี่ และรับข้อความเตือนก่อนวันจองในแชทเดียวกัน'],
       ['เมนูชิม รอบ และขนาดกลุ่ม', 'ราคาและระยะเวลาของแต่ละเมนู วันที่ครัวเปิดรับ และจำนวนคนมากที่สุดที่โต๊ะรองรับ'],
       ['กติกาชำระเงินและการเปลี่ยนวัน', ['เก็บเต็มจำนวนหรือบางส่วน เลื่อนได้ถึงเมื่อไร ', { nowrap: 'และคืนเงินในกรณีใด' }]],
     ],
@@ -222,7 +222,7 @@ const th: SpecialistCopy = {
       ['เก็บเงินล่วงหน้าแบบไหนได้?', 'เก็บเต็มจำนวน เก็บเป็นเปอร์เซ็นต์ มัดจำต่อคน หรือมัดจำคงที่ต่อกลุ่ม ผู้จองแนบสลิปโอนได้ในหน้าจอง ถ้าต้องการตรวจสลิปอัตโนมัติหรือรับชำระออนไลน์ ให้ดูแพลนที่รองรับ การรับชำระออนไลน์มีค่าธรรมเนียมต่อรายการ และทีมงานต้องเปิดให้ร้านก่อน'],
       ['ลูกค้าขอเลื่อนวันได้ไหม?', 'ร้านเลือกได้ว่าจะให้ลูกค้าเลื่อนเองหรือให้ติดต่อร้านก่อน ฟีเจอร์นี้ขึ้นกับแพลน เมื่อเลื่อนแล้ว รอบเดิมจะเปิดให้กลุ่มอื่นจอง และการจองย้ายไปอยู่ในรอบใหม่'],
       ['เก็บข้อจำกัดอาหารของแต่ละคนได้ไหม?', 'ผู้จองกรอกข้อจำกัดอาหารของทั้งกลุ่มในช่องเดียวตอนจอง เช่น "แพ้ถั่ว 1 คน ไม่ทานเนื้อวัว 2 คน" ระบบไม่มีช่องแยกสำหรับแขกแต่ละคน ถ้าต้องการรายละเอียดเพิ่ม ร้านติดต่อผู้จองจากเบอร์ในการจองได้'],
-      ['ถ้าทั้งกลุ่มไม่มาตามเวลา ต้องทำอย่างไร?', 'พนักงานเปลี่ยนสถานะเป็น "ไม่มาตามเวลา" ประวัตินี้อยู่กับลูกค้าที่จอง ส่วนเงินที่รับไว้ ร้านเป็นคนตัดสินตามกติกาที่แจ้งลูกค้า ระบบไม่หักหรือคืนเงินเอง'],
+      ['ถ้าทั้งกลุ่มไม่มาตามเวลา ต้องทำอย่างไร?', 'พนักงานเปลี่ยนสถานะเป็น "ไม่มาตามเวลา" ถ้าไม่มีใครอัปเดต ระบบจะเปลี่ยนให้หลังจบเวลาจอง ประวัตินี้อยู่กับลูกค้าที่จอง ส่วนเงินที่รับไว้ ร้านเป็นคนตัดสินตามกติกาที่แจ้งลูกค้า ระบบไม่หักหรือคืนเงินเอง'],
       ['ค่าใช้จ่ายคิดอย่างไร?', 'ราคาขึ้นกับแพลนและฟีเจอร์ที่เลือกใช้ บอกจำนวนคืนที่เปิด จำนวนเมนูชิม และวิธีเก็บเงินของร้านกับทีมงาน เพื่อขอราคาและดูตัวอย่างการตั้งค่าก่อนตัดสินใจ'],
     ],
   },
@@ -275,7 +275,7 @@ const en: SpecialistCopy = {
       capacity: 1,
       before: 0,
       after: 1,
-      unit: 'party',
+      unit: 'booking',
       free: { before: '', after: ' left', available: 'Available', full: 'Fully Booked' },
       guests: [{ initial: 'D', name: 'Daniel Carter', phone: '086-xxx-7140', count: '6 guests' }],
     },
@@ -320,7 +320,7 @@ const en: SpecialistCopy = {
         more: {
           intro: 'One person pays for the group in a single payment. You can see which bookings are paid and which are waiting for a check.',
           heading: 'One cancellation empties the whole seating',
-          body: 'When a seating has a single table, paying up front helps guests decide before they book. Charge in full or as a percentage, and choose whether guests can move their own date on plans that include it. If a refund is due, you decide under your own rules and record the amount and evidence on the booking.',
+          body: 'When a seating has a single table, paying up front helps guests decide before they book. Charge in full or as a percentage, and choose whether guests can move their own date on plans that include it. If a refund is due, you decide under your own rules. You send back bank transfers yourself and record them with evidence. Online payments are refunded through the system.',
         },
       },
       {
@@ -355,7 +355,7 @@ const en: SpecialistCopy = {
   },
   examples: {
     title: 'How do you open your table?',
-    body: 'Pick the example closest to the way you host groups. All numbers are examples you can adjust.',
+    body: 'Compare by seatings, menus and open dates. The numbers are examples.',
     items: [
       {
         tile: ['Kitchen table', '1 party'],
@@ -386,7 +386,7 @@ const en: SpecialistCopy = {
       {
         tile: ['Two menus', 'two prices'],
         tileJoin: ', ',
-        srText: 'Sample screens. Photo: two tasting courses on one table. Guests see the early seating, 17:30 - 19:30, change from available to fully booked, and choose the late seating, 20:00 - 22:30, which is still available. The restaurant has two packages: an 8-course menu, 120 minutes, and a 12-course menu, 150 minutes.',
+        srText: 'Sample screens. Photo: two tasting courses on one table. Guests see the early seating, 17:00 - 19:30, change from available to fully booked, and choose the late seating, 20:00 - 22:30, which is still available. The restaurant has two packages: an 8-course menu, 120 minutes, and a 12-course menu, 150 minutes.',
         title: 'Two tasting menus, one table',
         context: ['Some parties want a shorter meal and others the full menu, so the ', { nowrap: 'prices differ.' }],
         summary: '8 courses and 12 courses · as 2 packages',
@@ -397,7 +397,7 @@ const en: SpecialistCopy = {
           screenTitle: 'Available times',
           day: 'Sat 23 Jan',
           count: '2 rounds',
-          rounds: [{ time: '17:30 - 19:30', group: 'Early evening', from: 0, to: 1, capacity: 1 }, { time: '20:00 - 22:30', group: 'Late evening', from: 0, to: 0, capacity: 1 }],
+          rounds: [{ time: '17:00 - 19:30', group: 'Early evening', from: 0, to: 1, capacity: 1 }, { time: '20:00 - 22:30', group: 'Late evening', from: 0, to: 0, capacity: 1 }],
           selected: 1,
           unit: 'booking',
           free: { before: '', after: ' left', available: 'Available', full: 'Fully Booked' },
@@ -446,7 +446,7 @@ const en: SpecialistCopy = {
     unit: 'booked seat',
   },
   prep: {
-    title: 'Three things to prepare before your first party',
+    title: 'What to have ready before you open the table',
     items: [
       ['Your restaurant’s LINE OA', 'Guests open the booking page here and get their reminder in the same chat.'],
       ['Menus, seatings and party size', 'The price and length of each tasting menu, the nights your kitchen opens and the largest group the table can hold.'],
@@ -460,7 +460,7 @@ const en: SpecialistCopy = {
       ['How can we take payment in advance?', 'In full, as a percentage, per guest or as a fixed amount per party. Guests attach a transfer slip on the booking page. If you want automatic slip checks or online payments, choose a plan that includes them. Online payments carry a transaction fee and our team needs to switch them on for you.'],
       ['Can a party move its date?', 'You choose whether guests move the booking themselves or contact you first. This depends on your plan. After a move, the original seating opens again for other parties and the booking appears under the new one.'],
       ['Can we collect dietary needs for each guest?', 'The person booking enters the whole group’s needs in one field, for example “1 nut allergy, 2 no beef”. There isn’t a separate field for each guest. If you need more detail, contact them using the phone number on the booking.'],
-      ['What if the whole party doesn’t arrive?', 'Your team changes the status to no-show, and it stays in that customer’s history. What happens to the payment is your decision under the rules you gave the guest. The system does not deduct or refund it by itself.'],
+      ['What if the whole party doesn’t arrive?', 'Your team changes the status to no-show. If nobody updates it, the system does so after the booking ends. It stays in that customer’s history. What happens to the payment is your decision under the rules you gave the guest. The system does not deduct or refund it by itself.'],
       ['How is pricing worked out?', 'It depends on your plan and the features you choose. Tell our team how many nights you open, how many tasting menus you serve and how you take payment, then ask for a quote and an example setup before you decide.'],
     ],
   },
@@ -478,7 +478,7 @@ const en: SpecialistCopy = {
 
 const zh: SpecialistCopy = {
   hero: {
-    kicker: '适合主厨餐桌与厨房餐桌',
+    kicker: '适合主厨餐桌与厨房前餐桌',
     title: '主厨餐桌预订系统',
     accent: [{ nowrap: '每场接待一组客人，' }, { nowrap: '通过餐厅的 LINE OA' }, ' ', { nowrap: '预订并付款' }],
     sub: ['一场一组，不会重复预订', '采购食材前先收款', '提前了解整组客人的忌口'],
@@ -509,7 +509,7 @@ const zh: SpecialistCopy = {
     shop: {
       title: '预订',
       day: '1月16日 周六',
-      round: '19:00 - 22:00 · 厨房餐桌',
+      round: '19:00 - 22:00 · 厨房前餐桌',
       capacity: 1,
       before: 0,
       after: 1,
@@ -558,7 +558,7 @@ const zh: SpecialistCopy = {
         more: {
           intro: '预订人一次付清整组的应付金额。哪些预订已付款、哪些等待核对，餐厅都能看到。',
           heading: '一组取消，整场就空了',
-          body: '每场只有一桌时，提前收款能让客人想清楚再预订。您可以收取全款或按百分比收取，并在包含此功能的方案中选择是否允许客人自行改期。如需退款，由您按餐厅规则决定，并把退款金额和凭证记录在预订中。',
+          body: '每场只有一桌时，提前收款能让客人想清楚再预订。您可以收取全款或按百分比收取，并在包含此功能的方案中选择是否允许客人自行改期。如需退款，由您按餐厅规则决定。银行转账由餐厅自行退回并记录凭证，在线支付则通过系统退款。',
         },
       },
       {
@@ -593,13 +593,13 @@ const zh: SpecialistCopy = {
   },
   examples: {
     title: '您的餐桌如何开放预订？',
-    body: '请选择最接近您接待方式的示例。数字均为示例，可按需调整。',
+    body: '可按场次、菜单和开放日期参考，数字仅为示例。',
     items: [
       {
-        tile: ['厨房餐桌', '仅 1 桌'],
+        tile: ['厨房前餐桌', '仅 1 桌'],
         tileJoin: ' · ',
         srText: '示例界面。照片：开放式厨房前的一张长桌。客人看到 19:00 场次在 1月15日（周五）已订满，1月16日（周六）可预订。随后 Naphat 预订了周六，共 8 位，餐厅看到 1/1 笔预订，该场次显示已订满。',
-        title: '厨房餐桌，每晚一场',
+        title: '厨房前餐桌，每晚一场',
         context: ['整晚只有一桌，', { nowrap: '4 位或 10 位，' }, '用的都是同一张桌子。'],
         summary: '每场 1 笔预订，19:00，最多 10 位，付全款',
         setup: '开放 19:00 场次，按预订笔数计算，上限为 1 笔；每笔预订最多 10 位，并要求预订时付全款。',
@@ -624,7 +624,7 @@ const zh: SpecialistCopy = {
       {
         tile: ['两套菜单', '价格不同'],
         tileJoin: '，',
-        srText: '示例界面。照片：同一张桌上的两道品鉴菜。客人看到傍晚场 17:30 - 19:30 从可预订变为已订满，并选择仍可预订的晚间场 20:00 - 22:30。餐厅设有两个预订项目：8 道菜单，120 分钟；12 道菜单，150 分钟。',
+        srText: '示例界面。照片：同一张桌上的两道品鉴菜。客人看到傍晚场 17:00 - 19:30 从可预订变为已订满，并选择仍可预订的晚间场 20:00 - 22:30。餐厅设有两个预订项目：8 道菜单，120 分钟；12 道菜单，150 分钟。',
         title: '两套品鉴菜单，共用一桌',
         context: ['有的客人想吃得简短，', { nowrap: '有的想要完整菜单，' }, '价格也不同。'],
         summary: '8 道和 12 道，分为 2 个预订项目',
@@ -635,7 +635,7 @@ const zh: SpecialistCopy = {
           screenTitle: '可选时间',
           day: '1月23日 周六',
           count: '2 个场次',
-          rounds: [{ time: '17:30 - 19:30', group: '傍晚场', from: 0, to: 1, capacity: 1 }, { time: '20:00 - 22:30', group: '晚间场', from: 0, to: 0, capacity: 1 }],
+          rounds: [{ time: '17:00 - 19:30', group: '傍晚场', from: 0, to: 1, capacity: 1 }, { time: '20:00 - 22:30', group: '晚间场', from: 0, to: 0, capacity: 1 }],
           selected: 1,
           unit: '笔预订',
           free: { before: '剩余 ', after: ' 笔', available: '可预订', full: '已订满' },
@@ -684,7 +684,7 @@ const zh: SpecialistCopy = {
     unit: '个已订座位',
   },
   prep: {
-    title: '接待第一组客人前的三项准备',
+    title: '开放餐桌预订前需要准备什么',
     items: [
       ['餐厅的 LINE OA', '预订人从这里打开预订页面，并在同一聊天中收到用餐提醒。'],
       ['品鉴菜单、场次和人数上限', '每套菜单的价格和时长、厨房开放的日期，以及餐桌最多能坐几位。'],
@@ -698,12 +698,12 @@ const zh: SpecialistCopy = {
       ['可以怎样提前收款？', '可以收取全款、按百分比收取、按人数收取，或每组收取固定金额。客人在预订页面上传转账凭证。如需自动核对凭证或在线支付，请选择包含这些功能的方案；在线支付按笔收取手续费，并需由我们的团队开通。'],
       ['客人可以改期吗？', '您可以选择让客人自行改期，或请客人先联系餐厅，此功能视方案而定。改期后，原场次会重新开放给其他客人，预订则移到新的场次。'],
       ['可以分别记录每位客人的忌口吗？', '预订人在一个填写栏中写明整组客人的忌口，例如“1 位坚果过敏，2 位不吃牛肉”。系统没有为每位客人单独设置填写栏。如需更多细节，可通过预订中的电话联系预订人。'],
-      ['整组客人都没有来，怎么办？', '员工将状态改为“未到店”，记录会保留在该客人的历史中。已收款项如何处理，由您按事先告知客人的规则决定，系统不会自行扣款或退款。'],
+      ['整组客人都没有来，怎么办？', '员工将状态改为“未到店”；如果没有人更新，系统会在预订时间结束后自动更改。记录会保留在该客人的历史中。已收款项如何处理，由您按事先告知客人的规则决定，系统不会自行扣款或退款。'],
       ['费用如何计算？', '费用取决于方案和所选功能。请告诉我们每月开放几晚、有几套品鉴菜单以及收款方式，先了解报价和设置示例，再做决定。'],
     ],
   },
   closing: {
-    title: '让厨房餐桌的预订更有条理',
+    title: '让厨房前餐桌的预订更有条理',
     body: '告诉我们餐桌大小、品鉴菜单、开放日期和收款方式，我们会协助规划场次，以及需要向客人询问的内容。',
     note: '了解每场一组的设置方式，并咨询价格。',
     photoAlt: '主厨为厨房旁同桌的一组客人端上第一道菜',
