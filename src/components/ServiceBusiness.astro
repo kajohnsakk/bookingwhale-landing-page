@@ -5,6 +5,7 @@ import BusinessSalesContent from './BusinessSalesContent.astro';
 import {businessSales} from '../data/business-sales';
 import '../styles/business-detail.css';
 import BusinessScenario from './BusinessScenario.astro';
+import BusinessReading from './BusinessReading.astro';
 import BusinessProductProof from './BusinessProductProof.astro';
 import BusinessCostCalculator from './BusinessCostCalculator.astro';
 import '../styles/business-layouts.css';
@@ -42,6 +43,7 @@ const heroAlt=fitness?(th?'ผู้เข้าร่วมคลาสโย�
   <BusinessProductProof {slug} {locale} />
   <BusinessSalesContent {slug} {locale} variant="decision" />
   <section class="restaurant-section restaurant-faq" id="business-questions"><h2>{th?'คำถามก่อนเริ่ม':'Before you start'}</h2><div>{businessSales[slug][locale === 'zh' ? 'th' : locale].faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  {locale === 'th' && <BusinessReading slug={slug} />}
   <aside class="restaurant-contact"><div><h2>{text.endTitle}</h2><p>{text.endBody}</p></div><a class="editorial-button" href={prefix+'/contact/'}>{cta}<Icon name="arrow-right" /></a></aside>
   <nav class="restaurant-reading" aria-label={th?'อ่านเพิ่มเติม':'Further reading'}><a href="/blog/line-oa-booking-guide/" lang="th">{th?'คู่มือเริ่มรับจองผ่าน LINE OA':'LINE OA booking guide (Thai)'} <Icon name="arrow-right" /></a>{page.article!=='line-oa-booking-guide'&&<a href={`/blog/${page.article}/`} lang="th">{copy.related} <Icon name="arrow-right" /></a>}</nav>
 </div>

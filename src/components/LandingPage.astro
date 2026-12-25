@@ -8,9 +8,12 @@ import FeatureShowcase from './FeatureShowcase.astro';
 import Business from './Business.astro';
 import GettingStarted from './GettingStarted.astro';
 import FAQ from './FAQ.astro';
+import HomeReading from './HomeReading.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import SeasonalTheme from './SeasonalTheme.astro';
+import { localeFromPath } from '../i18n';
+const isThai = localeFromPath(Astro.url.pathname) === 'th';
 ---
 <BaseLayout>
   <SeasonalTheme />
@@ -25,6 +28,7 @@ import SeasonalTheme from './SeasonalTheme.astro';
         <Clients />
         <GettingStarted />
         <FAQ />
+        {isThai && <HomeReading />}
         <Contact />
       </main>
       <Footer />

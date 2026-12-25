@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { reading, type ReadingSlug } from '../data/reading';
+interface Props { slugs: ReadingSlug[] }
+const { slugs } = Astro.props;
+---
+<ul class="reading-list">
+  {slugs.map(slug => <li><a href={`/blog/${slug}/`}><span class="reading-topic">{reading[slug].topic}</span><span class="reading-title">{reading[slug].title}</span><Icon name="arrow-right" /></a></li>)}
+</ul>
+<style>
+:global(:is(#bookingwhale,html)) .reading-list{list-style:none;margin:0;padding:0;border-top:1px solid #e5e5ea}
+:global(:is(#bookingwhale,html)) .reading-list li{display:block;margin:0;padding:0;border-bottom:1px solid #e5e5ea}
+:global(:is(#bookingwhale,html)) .reading-list a{display:grid;width:100%;margin:0;grid-template-columns:120px minmax(0,1fr) 18px;gap:16px;align-items:center;min-height:64px;padding:14px 0;box-sizing:border-box;color:#1d1d1f;text-decoration:none}
+.reading-topic{font-size:14px;line-height:1.5;color:#6e6e73}
+.reading-title{font-size:17px;line-height:1.55;font-weight:600;text-wrap:balance}
+.reading-list a :global(svg){width:18px;height:18px;color:#6e6e73;transition:transform .2s}
+.reading-list a:hover .reading-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.reading-list a:hover :global(svg){transform:translateX(3px)}
+.reading-list a:focus-visible{outline:2px solid #0747ff;outline-offset:4px;border-radius:4px}
+@media(max-width:600px){
+:global(:is(#bookingwhale,html)) .reading-list a{grid-template-columns:minmax(0,1fr) 18px;gap:2px 16px;min-height:76px}
+.reading-topic{grid-column:1;font-size:13px}
+.reading-title{grid-column:1;font-size:16px}
+.reading-list a :global(svg){grid-column:2;grid-row:1/3}
+}
+@media(prefers-reduced-motion:reduce){.reading-list a :global(svg){transition:none}}
+</style>

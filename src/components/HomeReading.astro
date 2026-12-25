@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import ReadingList from './ReadingList.astro';
+import { homeReading } from '../data/reading';
+---
+<section class="bw-container bw-section bw-reading" id="articles" aria-labelledby="articles-title">
+  <div class="bw-heading">
+    <span class="bw-eyebrow">บทความ</span>
+    <h2 id="articles-title"><span>แนวทาง</span><em>จัดการการจอง</em></h2>
+    <p>วิธีวาง<span class="bw-reading-keep">ระบบจองคิวออนไลน์</span>และ<span class="bw-reading-keep">ระบบนัดหมาย</span>ให้เหมาะกับร้านของคุณ</p>
+    <a class="bw-reading-all" href="/blog/">ดูบทความทั้งหมด <Icon name="arrow-right" /></a>
+  </div>
+  <ReadingList slugs={homeReading} />
+</section>
+<style>
+:global(html #bookingwhale #main-content) #articles{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(32px,4vw,56px);align-items:start;padding-block:0 96px;border:0;background:#fff}
+:global(html #bookingwhale #main-content) #articles .bw-heading{margin:0;max-width:none;text-align:left}
+:global(html #bookingwhale #main-content) #articles .bw-eyebrow{color:#717171;font-size:13px;letter-spacing:0;font-weight:500}
+:global(html #bookingwhale #main-content) #articles h2{margin:14px 0 0;font-size:clamp(30px,2.6vw,36px);line-height:1.3;letter-spacing:-.02em;text-align:left}
+:global(html #bookingwhale #main-content) #articles h2>:is(span,em){display:block;font-style:normal}
+:global(html #bookingwhale #main-content) #articles h2>em{color:#0747ff}
+:global(html #bookingwhale #main-content) #articles .bw-heading p{max-width:30ch;margin:16px 0 0;font-size:16px;line-height:1.8;color:#6e6e73;text-align:left}
+:global(html #bookingwhale #main-content) #articles .bw-reading-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;color:#424245;font-size:16px;font-weight:500;text-decoration:none}
+:global(html #bookingwhale #main-content) #articles .bw-reading-all:hover{color:#0747ff}
+:global(html #bookingwhale #main-content) #articles .bw-reading-all:focus-visible{outline:2px solid #0747ff;outline-offset:4px;border-radius:4px}
+.bw-reading-keep{white-space:nowrap}
+.bw-reading-all :global(svg){width:16px;height:16px}
+@media(max-width:900px){:global(html #bookingwhale #main-content) #articles{grid-template-columns:minmax(0,1fr);gap:24px}:global(html #bookingwhale #main-content) #articles .bw-heading p{max-width:none}}
+@media(max-width:767px){:global(html #bookingwhale #main-content) #articles{padding-block:0 64px}:global(html #bookingwhale #main-content) #articles h2{font-size:28px;line-height:1.35}}
+</style>
