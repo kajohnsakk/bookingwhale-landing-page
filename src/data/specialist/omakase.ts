@@ -11,6 +11,11 @@ const th: SpecialistCopy = {
     cta: 'ขอดูระบบสำหรับร้านคุณ',
     secondary: 'ดูตัวอย่างการใช้งาน',
   },
+  cost: {
+    title: ['งานจองที่ทำเอง ', { nowrap: 'ใช้ต้นทุนเท่าไร?' }],
+    body: ['ลองนับเวลาตอบแชทรับจอง ตามสลิปมัดจำ และที่นั่งที่ว่างเพราะลูกค้าไม่มา ซึ่งหาคนแทนไม่ทัน', { nowrap: 'ก่อนเริ่มรอบ' }],
+    unit: 'ที่นั่งที่จอง',
+  },
   prep: {
     title: 'เตรียม 3 อย่าง ก่อนเปิดรอบแรก',
     items: [
@@ -52,6 +57,11 @@ const en: SpecialistCopy = {
     setup: ['2 seatings × 10 seats', '1,500 THB deposit per guest', 'Reminder 1 day before'],
     cta: 'See it set up for your counter',
     secondary: 'See how it works',
+  },
+  cost: {
+    title: ['What does manual booking ', { nowrap: 'cost you?' }],
+    body: ['Consider time spent answering booking chats, chasing deposit slips, and seats left empty by no-shows that can’t be refilled ', { nowrap: 'before the seating.' }],
+    unit: 'booked seat',
   },
   prep: {
     title: 'Three things to prepare before your first seating',
@@ -97,5 +107,6 @@ export const omakase: SpecialistPageData = {
       { base: `${photos}/guest-photo`, widths: [640, 960], width: 960, height: 502, position: '50% 50%' },
     ],
   },
+  cost: { bookings: 240, minutes: 5, hourlyCost: 100, missed: 6, value: 4500 },
   copy: { th, en, zh: en },
 };

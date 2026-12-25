@@ -1,0 +1,53 @@
+---
+import Icon from '../Icon.astro';
+import BusinessCostScript from '../BusinessCostScript.astro';
+import SpecialistText from './SpecialistText.astro';
+import { bookingCostLimits, bookingCostSliderMax, calculateBookingCost } from '../../lib/booking-cost';
+import { costLabels } from '../../data/specialist/cost-labels';
+import type { SpecialistCopy, SpecialistPageData } from '../../data/specialist/types';
+import '../../styles/specialist-cost.css';
+interface Props { copy: SpecialistCopy['cost']; cost: SpecialistPageData['cost']; locale: 'th' | 'en' | 'zh'; cta: string; contactHref: string }
+const { copy, cost, locale, cta, contactHref } = Astro.props;
+const labels = costLabels[locale];
+const keys = ['bookings', 'minutes', 'hourlyCost', 'missed', 'value'] as const;
+const helpKeys = keys.filter(key => key !== 'missed');
+const hintOf = (key: (typeof keys)[number]) => key === 'bookings' ? labels.hints.bookings(copy.unit) : labels.hints[key];
+const estimate = calculateBookingCost(cost);
+if (!estimate.valid) throw new Error(`Invalid calculator defaults: ${estimate.invalid.join(', ')}`);
+const numberLocale = { th: 'th-TH', en: 'en-US', zh: 'zh-CN' }[locale];
+const number = (n: number) => new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 1 }).format(n);
+const money = (n: number) => new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 0 }).format(n);
+---
+<section class="sx-section sx-cost" id="booking-cost" data-booking-cost data-locale={locale} aria-labelledby="booking-cost-title">
+  <div class="sx-cost-head"><h2 id="booking-cost-title"><SpecialistText line={copy.title} /></h2><p><SpecialistText line={copy.body} /></p></div>
+  <div class="sx-cost-layout">
+    <form class="sx-cost-form" novalidate>
+      <div class="sx-cost-form-head"><h3>{labels.month}</h3><button class="sx-cost-reset" type="button" data-cost-reset disabled>{labels.reset}</button></div>
+      {keys.map(key => <div class="sx-cost-field">
+        <div class="sx-cost-field-top">
+          <label id={`cost-${key}-label`} for={`cost-${key}`}>{labels.fields[key].label}</label>
+          <span class="sx-cost-input"><input id={`cost-${key}`} name={key} type="number" inputmode={bookingCostLimits[key].step === 1 ? 'numeric' : 'decimal'} min="0" max={bookingCostLimits[key].max} step={bookingCostLimits[key].step} value={cost[key]} required disabled aria-describedby={`cost-${key}-unit cost-${key}-hint cost-${key}-error`} /><span id={`cost-${key}-unit`}>{labels.fields[key].unit}</span></span>
+        </div>
+        <input class="sx-cost-slider" type="range" data-cost-slider={key} min="0" max={bookingCostSliderMax[key]} step={bookingCostLimits[key].step} value={cost[key]} disabled aria-labelledby={`cost-${key}-label`} aria-describedby={`cost-${key}-hint`} style={`--range-progress:${cost[key] / bookingCostSliderMax[key] * 100}%`} />
+        <div class="sx-cost-range" aria-hidden="true"><span>0</span><span data-cost-range-max={key}>{number(bookingCostSliderMax[key])}</span></div>
+        {key === 'missed' && <p class="sx-cost-hint" id={`cost-${key}-hint`}>{hintOf(key)}</p>}
+        <p class="sx-cost-error" id={`cost-${key}-error`} data-cost-error={key} hidden></p>
+      </div>)}
+      <details class="sx-cost-help"><summary>{labels.help}</summary><dl>{helpKeys.map(key => <div><dt>{labels.fields[key].label}</dt><dd id={`cost-${key}-hint`}>{hintOf(key)}</dd></div>)}</dl></details>
+    </form>
+    <div class="sx-cost-results">
+      <div class="sx-cost-panel">
+        <p class="sx-cost-state" data-cost-state>{labels.example}</p>
+        <div class="sx-cost-status" role="status" aria-live="polite" aria-atomic="true" data-cost-results>
+          <div class="sx-cost-result"><span class="sx-cost-result-label">{labels.time}</span><strong class="sx-cost-number"><output data-cost-hours for="cost-bookings cost-minutes">{number(estimate.hours)}</output> <small>{labels.hours}</small></strong><p>{labels.labor} <b><output data-cost-labor for="cost-bookings cost-minutes cost-hourlyCost">{money(estimate.laborValue)}</output> {labels.perMonth}</b></p></div>
+          <div class="sx-cost-result"><span class="sx-cost-result-label">{labels.missed}</span><strong class="sx-cost-number"><output data-cost-missed for="cost-missed cost-value">{money(estimate.missedValue)}</output> <small>{labels.perMonth}</small></strong><p><SpecialistText line={labels.missedNote} /></p></div>
+        </div>
+      </div>
+      <p class="sx-cost-disclaimer">{labels.disclaimer}</p>
+      <details class="sx-cost-method"><summary>{labels.method}</summary><ul>{labels.methodItems.map(item => <li>{item}</li>)}</ul></details>
+      <a class="editorial-button sx-button sx-cost-button" href={contactHref}>{cta}<Icon name="arrow-right" /></a>
+    </div>
+  </div>
+  <noscript><p class="sx-cost-noscript">{labels.noScript}</p></noscript>
+</section>
+<BusinessCostScript />
