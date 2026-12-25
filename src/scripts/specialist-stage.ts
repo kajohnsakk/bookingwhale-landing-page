@@ -12,6 +12,7 @@ const stateClasses = { wait: 'is-wait', run: 'is-run', paused: 'is-paused', end:
 const thresholds = Array.from({ length: 41 }, (_, index) => index / 40);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const stages: { stage: Stage; visual: HTMLElement; onYield: StageOptions['onYield'] }[] = [];
+const reveals: { state(): StageState; finish(): void }[] = [];
 
 const canMove = () => 'IntersectionObserver' in window && !reducedMotion.matches;
 
@@ -70,6 +71,7 @@ export function registerStage(root: HTMLElement, { visual, button, labels, onYie
     const previous = playback.state();
     if (previous === 'run' || !canMove()) return;
     for (const other of stages) if (other.stage !== stage) other.stage[other.onYield]();
+    for (const reveal of reveals) if (reveal.state() === 'run') reveal.finish();
     playback.set('run');
     if (previous === 'paused') return;
     onPlay();
@@ -92,7 +94,8 @@ export function registerStage(root: HTMLElement, { visual, button, labels, onYie
 export function registerReveal(root: HTMLElement, visual: HTMLElement): void {
   const start = () => {
     const heroes = stages.filter(({ stage, onYield }) => onYield === 'finish' && !['still', 'end'].includes(stage.state()));
-    if (heroes.some(({ visual }) => isSeen(visual.getBoundingClientRect(), .4))) {
+    const examplesRun = stages.some(({ stage, onYield }) => onYield === 'pause' && stage.state() === 'run');
+    if (examplesRun || heroes.some(({ visual }) => isSeen(visual.getBoundingClientRect(), .4))) {
       playback.finish();
       return;
     }
@@ -101,5 +104,6 @@ export function registerReveal(root: HTMLElement, visual: HTMLElement): void {
     void Promise.allSettled(cssAnimations(root).map(animation => animation.finished)).then(playback.finish);
   };
   const playback = createPlayback(root, visual, .3, start, () => {});
+  reveals.push(playback);
   playback.wait();
 }

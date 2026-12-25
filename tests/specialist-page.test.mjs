@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 import { businessSlugs } from '../src/data/business-slugs.mjs';
 import { businessPages } from '../src/data/business-pages.ts';
+import { bookingCostSliderMax, calculateBookingCost } from '../src/lib/booking-cost.ts';
 import { specialistPages, specialistUi } from '../src/data/specialist/index.ts';
 
 const dist = path => new URL(`../dist/${path}`, import.meta.url);
@@ -20,9 +21,10 @@ const longCopy = (node, outer = []) => {
 const repeated = values => values.filter((value, index) => values.indexOf(value) !== index);
 const hasClass = (node, name) => (attribute(node, 'class') || '').split(/\s+/).includes(name);
 const byClass = (node, name) => findAll(node, item => hasClass(item, name));
-const sectionOrder = ['sx-hero-copy', 'business-value', 'business-scenarios', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
-const requiredSections = ['sx-hero-copy', 'business-scenarios', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
+const sectionOrder = ['sx-hero-copy', 'business-value', 'sx-timeline', 'business-scenarios', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
+const requiredSections = ['sx-hero-copy', 'business-value', 'sx-timeline', 'business-scenarios', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
 const sectionOf = node => sectionOrder.find(name => attribute(node, 'id') === name || hasClass(node, name));
+const numberLocales = { th: 'th-TH', en: 'en-US', zh: 'zh-CN' };
 const locales = [['th', ''], ['en', 'en/'], ['zh', 'zh/']];
 
 for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist')) {
@@ -83,6 +85,58 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       assert.deepEqual(byTag(examples, 'details').map(node => byTag(node, 'p').map(textOf)), items.map(item => [item.summary, lineText(item.setup), item.outcome]));
       for (const { context } of items) assert.equal(textOf(examples).split(lineText(context)).length, 2);
       assert.ok(byClass(examples, 'sf-about-item').every(node => !textOf(node)));
+    });
+    test(`${locale} ${slug} hero stage is served as its final frame`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const { shop, steps } = specialistPages[slug].copy[locale].heroStage;
+      const figure = byClass(main, 'hx-figure')[0];
+      const text = node => textOf(node).replace(/\s+/g, ' ').trim();
+      const roll = name => byClass(byClass(figure, name)[0], 'hx-roll').flatMap(node => byTag(node, 'b')).map(text);
+      const guests = byClass(figure, 'hx-guest');
+      assert.deepEqual(findAll(figure, node => /(?:^|\s)is-/.test(attribute(node, 'class') || '')), []);
+      assert.deepEqual(roll('hx-count'), [shop.before, shop.after].map(String));
+      assert.ok(text(byClass(figure, 'hx-count')[0]).endsWith(`/${shop.capacity}`));
+      assert.deepEqual(roll('hx-free'), [shop.capacity - shop.before, shop.capacity - shop.after].map(String));
+      assert.equal(guests.length, shop.guests.length);
+      assert.ok(hasClass(guests.at(-1), 'hx-new') && text(guests.at(-1)).includes(shop.guests.at(-1).name));
+      assert.deepEqual(byClass(figure, 'hx-caption').flatMap(node => byTag(node, 'li')).map(text), steps);
+      assert.deepEqual(byTag(figure, 'button').map(node => attribute(node, 'hidden')), ['']);
+      assert.equal(attribute(byClass(figure, 'hx-visual')[0], 'aria-hidden'), 'true');
+      assert.ok(text(byClass(figure, 'sx-sr')[0]));
+      const script = textOf(byTag(figure, 'script')[0]);
+      assert.ok(Buffer.byteLength(script) <= 300, `${Buffer.byteLength(script)} bytes`);
+    });
+    test(`${locale} ${slug} proof and timeline are complete without motion`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const { proof, timeline } = specialistPages[slug].copy[locale];
+      const [value] = findAll(main, node => attribute(node, 'id') === 'business-value');
+      assert.equal(byTag(value, 'h2').length, 1);
+      assert.ok(textOf(value).includes(specialistUi[locale].photoLabel));
+      assert.ok(textOf(value).includes(proof.card.extraValue));
+      const [section] = byClass(main, 'sx-timeline');
+      const stops = byTag(section, 'li');
+      assert.equal(stops.length, 4);
+      assert.deepEqual(stops.map(stop => byTag(stop, 'h3').map(textOf)), timeline.stops.map(stop => [stop.title]));
+      assert.deepEqual(stops.map(stop => hasClass(stop, 'sx-timeline-active')), timeline.stops.map((_, index) => index === timeline.active));
+      const { readMore } = specialistUi[locale];
+      assert.deepEqual(byTag(section, 'summary').map(node => attribute(node, 'aria-label')), timeline.stops.filter(stop => stop.more).map(stop => `${readMore}: ${stop.title}`));
+      assert.ok(byTag(section, 'p').some(node => textOf(node) === timeline.planNote));
+      assert.ok(textOf(section).includes(timeline.phone.message));
+      for (const name of ['is-wait', 'is-run']) assert.deepEqual(byClass(main, name), []);
+    });
+    test(`${locale} ${slug} calculator starts from the page example`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const [section] = findAll(main, node => attribute(node, 'id') === 'booking-cost');
+      const { cost } = specialistPages[slug];
+      const estimate = calculateBookingCost(cost);
+      assert.equal(estimate.valid, true);
+      assert.ok(cost.value <= bookingCostSliderMax.value);
+      const shown = name => findAll(section, node => attribute(node, name) !== undefined).map(textOf);
+      const format = (value, digits) => new Intl.NumberFormat(numberLocales[locale], { maximumFractionDigits: digits }).format(value);
+      assert.deepEqual(shown('data-cost-hours'), [format(estimate.hours, 1)]);
+      assert.deepEqual(shown('data-cost-labor'), [format(estimate.laborValue, 0)]);
+      assert.deepEqual(shown('data-cost-missed'), [format(estimate.missedValue, 0)]);
+      assert.deepEqual(byTag(section, 'a').map(node => attribute(node, 'href')), [`/${prefix}contact/?business=${slug}`]);
     });
     test(`${locale} ${slug} links every other business, nearby first`, () => {
       const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
