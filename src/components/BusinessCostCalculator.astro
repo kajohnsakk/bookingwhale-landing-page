@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import BusinessCostScript from './BusinessCostScript.astro';
 import { bookingCostLimits, bookingCostSliderMax, calculateBookingCost } from '../lib/booking-cost';
 import '../styles/business-cost.css';
 interface Props { slug: 'food-beverage' | 'fitness-sports' | 'services'; locale: 'th' | 'en' | 'zh' }
@@ -62,6 +63,4 @@ const money = (n: number) => new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : t
   </div>
   <noscript><p>{th ? 'เปิด JavaScript เพื่อคำนวณด้วยตัวเลขของคุณ ขณะนี้แสดงค่าตัวอย่าง' : 'Enable JavaScript to calculate your own numbers. Example figures are shown above.'}</p></noscript>
 </section>
-<script>
-  import '../scripts/business-cost';
-</script>
+<BusinessCostScript />
