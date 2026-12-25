@@ -5,4 +5,5 @@ export const businessSlugs = /** @type {const} */ ([
   { slug: 'omakase', layout: 'specialist', tier: 'specialist', listed: false },
   { slug: 'chefs-table', layout: 'specialist', tier: 'specialist', listed: false },
   { slug: 'fine-dining', layout: 'specialist', tier: 'specialist', listed: false },
+  { slug: 'hotel-restaurant', layout: 'specialist', tier: 'specialist', listed: false },
 ]);

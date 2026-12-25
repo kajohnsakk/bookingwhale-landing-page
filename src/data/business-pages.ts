@@ -175,7 +175,7 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
     category: 'dining',
     article: 'deposit-policy-booking-business',
     nav: { icon: 'utensils', label: 'ไฟน์ไดนิ่ง' },
-    nearby: ['omakase', 'chefs-table'],
+    nearby: ['omakase', 'chefs-table', 'hotel-restaurant'],
     th: {
       name: 'ไฟน์ไดนิ่ง',
       title: 'ระบบจองร้าน Fine Dining แบ่งรอบ พร้อมรับมัดจำ',
@@ -186,6 +186,24 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
       name: 'Fine Dining',
       title: 'Fine Dining Reservation System on LINE OA',
       description: 'A fine dining reservation system on your LINE OA. Stagger arrivals, cap guests per slot, take a deposit per guest and note occasions and allergies.',
+      related: 'Deposit policy guide (Thai)',
+    },
+  },
+  'hotel-restaurant': {
+    category: 'dining',
+    article: 'deposit-policy-booking-business',
+    nav: { icon: 'utensils', label: 'ห้องอาหารโรงแรม' },
+    nearby: ['fine-dining', 'chefs-table', 'omakase'],
+    th: {
+      name: 'ห้องอาหารโรงแรม',
+      title: 'ระบบจองห้องอาหารโรงแรมผ่าน LINE OA ครบทุกมื้อ',
+      description: 'ระบบจองห้องอาหารโรงแรมผ่าน LINE OA แยกรอบมื้อเช้า กลางวัน และเย็น กำหนดจำนวนที่รับต่อรอบ และถามเลขห้องแขกที่พักตอนจอง',
+      related: 'แนวทางตั้งกติกามัดจำสำหรับธุรกิจรับจอง',
+    },
+    en: {
+      name: 'Hotel Restaurants',
+      title: 'Hotel Restaurant Reservation System for LINE',
+      description: 'A hotel restaurant reservation system on your LINE OA. Set breakfast, lunch and dinner rounds, cap guests per round and ask hotel guests for their room.',
       related: 'Deposit policy guide (Thai)',
     },
   },
