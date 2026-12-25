@@ -1,9 +1,9 @@
 export type Line = string | (string | { nowrap: string })[];
 export type SpecialistPhoto = { base: string; widths: number[]; width: number; height: number; position: string; positionPhone?: string };
 export type FloatRow = { avatar?: string; name: string; detail: string; status: string };
-export type Float = { title: string; aside: string; total?: string; rows: FloatRow[] };
+export type Float = { title: string; aside: string; total?: string; round?: 0 | 1; rows: FloatRow[] };
 export type Round = { time: string; group?: string; from: number; to: number; capacity: number };
-type Rounds = { screenTitle: string; day: string; count: string; rounds: [Round, Round]; unit: string; free: { before: string; after: string }; button: string; float: Float };
+type Rounds = { screenTitle: string; day: string; count: string; rounds: [Round, Round]; unit: string; free: { before: string; after: string; available: string; full: string }; button: string; float: Float };
 type LimitSettings = { heading: string; day: string; time: string; toggle: string; minLabel: string; min: number; maxLabel: string; messageLabel: string; optional: string };
 export type Scene =
   | ({ kind: 'rounds' } & Rounds)

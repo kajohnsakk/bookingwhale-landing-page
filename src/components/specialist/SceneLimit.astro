@@ -7,7 +7,7 @@ import type { Scene, SpecialistPhoto } from '../../data/specialist/types';
 interface Props { scene: Extract<Scene, { kind: 'limit' }>; photo: SpecialistPhoto }
 const { scene, photo } = Astro.props;
 const { settings } = scene;
-const motion = limitMotion(scene.max);
+const motion = limitMotion(settings.min, scene.max);
 const press = `--sf-at:${seconds(motion.at - .2)};--sf-gap:${seconds(motion.gap)};--sf-steps:${motion.steps}`;
 ---
 <SceneCustomer {photo} title={scene.screenTitle} button={scene.button}>

@@ -31,7 +31,7 @@ const th: SpecialistCopy = {
           count: '2 รอบ',
           rounds: [{ time: '18:00 - 20:00', from: 6, to: 6, capacity: 10 }, { time: '20:30 - 22:30', from: 2, to: 6, capacity: 10 }],
           unit: 'คน',
-          free: { before: 'ว่าง ', after: '' },
+          free: { before: 'ว่าง ', after: '', available: 'ว่าง', full: 'เต็มแล้ว' },
           button: 'ยืนยันการจอง',
           float: {
             title: 'รอบ 20:30',
@@ -61,7 +61,7 @@ const th: SpecialistCopy = {
           rounds: [{ time: '12:00 - 13:30', group: 'มื้อกลางวัน', from: 0, to: 4, capacity: 10 }, { time: '18:00 - 20:00', group: 'มื้อเย็น', from: 0, to: 6, capacity: 10 }],
           selected: 1,
           unit: 'คน',
-          free: { before: 'ว่าง ', after: '' },
+          free: { before: 'ว่าง ', after: '', available: 'ว่าง', full: 'เต็มแล้ว' },
           button: 'ยืนยันการจอง',
           float: {
             title: 'แพ็กเกจ',
@@ -173,7 +173,7 @@ const en: SpecialistCopy = {
           count: '2 rounds',
           rounds: [{ time: '18:00 - 20:00', from: 6, to: 6, capacity: 10 }, { time: '20:30 - 22:30', from: 2, to: 6, capacity: 10 }],
           unit: 'guests',
-          free: { before: '', after: ' left' },
+          free: { before: '', after: ' left', available: 'Available', full: 'Fully Booked' },
           button: 'Confirm booking',
           float: {
             title: 'Round 20:30',
@@ -203,7 +203,7 @@ const en: SpecialistCopy = {
           rounds: [{ time: '12:00 - 13:30', group: 'Lunch', from: 0, to: 4, capacity: 10 }, { time: '18:00 - 20:00', group: 'Dinner', from: 0, to: 6, capacity: 10 }],
           selected: 1,
           unit: 'guests',
-          free: { before: '', after: ' left' },
+          free: { before: '', after: ' left', available: 'Available', full: 'Fully Booked' },
           button: 'Confirm booking',
           float: {
             title: 'Packages',

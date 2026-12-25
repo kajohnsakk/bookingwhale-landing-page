@@ -9,7 +9,7 @@ const { items, seeSetup } = Astro.props;
     <div class="sf-item">
       <h3>{title}</h3>
       <p class="sf-context"><SpecialistText line={context} /></p>
-      <details class="sf-setup"><summary>{seeSetup}</summary><p class="sf-setup-summary">{summary}</p><p><SpecialistText line={setup} /></p><p>{outcome}</p></details>
+      <details class="sf-setup"><summary aria-label={`${seeSetup}: ${title}`}>{seeSetup}</summary><p class="sf-setup-summary">{summary}</p><p><SpecialistText line={setup} /></p><p>{outcome}</p></details>
     </div>
   ))}
 </div>

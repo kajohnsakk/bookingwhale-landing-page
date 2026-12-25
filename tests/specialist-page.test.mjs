@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 import { businessSlugs } from '../src/data/business-slugs.mjs';
 import { businessPages } from '../src/data/business-pages.ts';
-import { specialistPages } from '../src/data/specialist/index.ts';
+import { specialistPages, specialistUi } from '../src/data/specialist/index.ts';
 
 const dist = path => new URL(`../dist/${path}`, import.meta.url);
 const attribute = (node, name) => node.attrs?.find(item => item.name === name)?.value;
@@ -78,6 +78,7 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       const examples = findAll(main, node => attribute(node, 'id') === 'business-scenarios')[0];
       const { items } = specialistPages[slug].copy[locale].examples;
       const lineText = line => typeof line === 'string' ? line : line.map(part => part.nowrap ?? part).join('');
+      assert.deepEqual(byTag(examples, 'summary').map(node => attribute(node, 'aria-label')), items.map(item => `${specialistUi[locale].seeSetup}: ${item.title}`));
       assert.deepEqual(byTag(examples, 'h3').map(textOf), items.map(item => item.title));
       assert.deepEqual(byTag(examples, 'details').map(node => byTag(node, 'p').map(textOf)), items.map(item => [item.summary, lineText(item.setup), item.outcome]));
       for (const { context } of items) assert.equal(textOf(examples).split(lineText(context)).length, 2);

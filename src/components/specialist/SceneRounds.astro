@@ -3,11 +3,11 @@ import SceneCount from './SceneCount.astro';
 import SceneCustomer from './SceneCustomer.astro';
 import SceneRoundCards from './SceneRoundCards.astro';
 import SceneStaff from './SceneStaff.astro';
-import { countMotion, freeMotion } from './scene-motion';
+import { freeMotion, roundMotions } from './scene-motion';
 import type { Scene, SpecialistPhoto } from '../../data/specialist/types';
 interface Props { scene: Extract<Scene, { kind: 'rounds' }>; photo: SpecialistPhoto }
 const { scene, photo } = Astro.props;
-const motions = scene.rounds.map(round => countMotion(round, 1.6));
+const motions = roundMotions(scene);
 const slots = scene.rounds.map((round, index) => ({ time: round.time, free: freeMotion(round, motions[index], scene.free) }));
 ---
 <SceneCustomer {photo} title={scene.screenTitle} button={scene.button}>
