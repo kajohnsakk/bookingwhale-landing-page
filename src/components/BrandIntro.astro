@@ -6,13 +6,27 @@ import { localeFromPath } from "../i18n";
 const locale = localeFromPath(Astro.url.pathname);
 const named = clients.slice(0, 2);
 const more = clients.length - named.length;
+const ray = (index: number, count: number, from: number, to: number) => {
+  const angle = (index / count) * Math.PI * 2 - Math.PI / 2;
+  const at = (depth: number) => `${(32 + Math.cos(angle) * 29 * depth).toFixed(1)} ${(38 + Math.sin(angle) * 35 * depth).toFixed(1)}`;
+  return `M${at(from)}L${at(to)}`;
+};
+const zeroRays = [
+  { part: 'core', d: Array.from({ length: 18 }, (_, index) => ray(index, 18, .46, index % 2 ? .78 : 1)).join('') },
+  { part: 'tips', d: Array.from({ length: 18 }, (_, index) => index % 2 ? ray(index, 18, 1, 1) : '').join('') },
+];
 const logos = clients.filter(client => client.avatar).slice(0, 4);
 ---
 <section class="bwx-intro" aria-label="Booking Whale">
   <div class="bwx-intro-inner">
     {seasons.map(season => (
       <p class="bwx-intro-eyebrow bwx-season-greeting" data-season-greeting={season.id}>
-        <Icon name={season.icon} /><span class="bwx-season-text">{season.greeting}</span>
+        <Icon name={season.icon} /><span class="bwx-season-text">{typeof season.greeting === 'string' ? season.greeting : season.greeting[locale]}{season.year && <span class="bw-visually-hidden"> {season.year}</span>}</span>
+        {season.year && <span class="bwx-season-year" aria-hidden="true">{Array.from(season.year.slice(0, -1)).map(digit => digit === '0' ? (
+          <svg class="bwx-season-zero" viewBox="0 0 64 76">
+            {zeroRays.map(({ d, part }) => <path d={d} class={`is-${part}`} />)}
+          </svg>
+        ) : <span>{digit}</span>)}<span data-digit><span>{season.year.slice(-1)}</span></span></span>}
         {season.countdown && (
           <>
             <span class="bwx-cd" aria-hidden="true">
