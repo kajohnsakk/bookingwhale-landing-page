@@ -19,7 +19,7 @@ export function snow(host: HTMLElement, options: SnowOptions) {
   canvas.setAttribute('aria-hidden', 'true');
   host.prepend(canvas);
   const context = canvas.getContext('2d');
-  if (!context) return;
+  if (!context) return () => {};
   let width = 0;
   let height = 0;
   let flakes: Flake[] = [];
@@ -50,6 +50,11 @@ export function snow(host: HTMLElement, options: SnowOptions) {
     };
   };
 
+  const above = (): Flake => {
+    const flake = make(true);
+    return { ...flake, y: -20 - Math.random() * 420, vy: flake.vy * 2.6 + 40 };
+  };
+
   const measureQuiet = () => {
     const origin = canvas.getBoundingClientRect();
     quiet = (options.avoid?.() ?? []).map(element => {
@@ -69,7 +74,7 @@ export function snow(host: HTMLElement, options: SnowOptions) {
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     const count = Math.round(Math.min(140, (width * height) / options.density));
-    flakes = Array.from({ length: count }, () => make(true));
+    if (!options.foil || !flakes.length) flakes = Array.from({ length: count }, () => (options.foil ? above() : make(true)));
     measureQuiet();
     draw(0);
   };
@@ -125,7 +130,7 @@ export function snow(host: HTMLElement, options: SnowOptions) {
       flake.spin += flake.turn * delta;
       flake.y += flake.vy * delta + (delta ? drift * (flake.near ? .3 : .12) : 0);
       flake.x += Math.sin(flake.phase) * flake.drift * delta;
-      if (flake.y > height + 10) Object.assign(flake, make(false));
+      if (!options.foil && flake.y > height + 10) Object.assign(flake, make(false));
       if (flake.x < -10) flake.x = width + 10;
       if (flake.x > width + 10) flake.x = -10;
       const hushed = quiet.some(box => flake.x > box.left && flake.x < box.right && flake.y > box.top && flake.y < box.bottom);
@@ -151,10 +156,12 @@ export function snow(host: HTMLElement, options: SnowOptions) {
     const delta = last ? Math.min(.08, (time - last) / 1000) : 0;
     last = time;
     draw(delta);
+    if (options.foil && flakes.every(flake => flake.y > height + 10)) update();
   };
 
   const update = () => {
-    const run = visible && !reduced.matches && document.visibilityState === 'visible';
+    const falling = !options.foil || flakes.some(flake => flake.y <= height + 10);
+    const run = falling && visible && !reduced.matches && document.visibilityState === 'visible';
     if (run && !frame) { last = 0; frame = requestAnimationFrame(tick); }
     if (!run && frame) { cancelAnimationFrame(frame); frame = 0; draw(0); }
   };
@@ -166,4 +173,9 @@ export function snow(host: HTMLElement, options: SnowOptions) {
   reduced.addEventListener('change', update);
   window.addEventListener('load', measureQuiet, { once: true });
   resize();
+  return () => {
+    flakes = flakes.map(above);
+    measureQuiet();
+    update();
+  };
 }

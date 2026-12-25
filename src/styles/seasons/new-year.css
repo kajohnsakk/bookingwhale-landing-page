@@ -16,9 +16,18 @@ html[data-season=new-year] #bookingwhale .bwx-cd-title{display:inline-flex;align
 html[data-season=new-year] #bookingwhale .bwx-cd-row{position:relative;display:flex;align-items:flex-start;gap:18px}
 html[data-season=new-year] #bookingwhale .bwx-cd-unit{display:flex;flex-direction:column;align-items:center;min-width:2.4em}
 html[data-season=new-year] #bookingwhale .bwx-cd-label{margin-top:2px;font-size:11px;font-weight:500;line-height:1.3;color:#6e6e73}
-html[data-season=new-year] #bookingwhale .bwx-cd [data-digit]{position:relative;display:inline-block;width:1ch;height:1.1em;overflow:hidden;text-align:center}
-html[data-season=new-year] #bookingwhale .bwx-cd [data-digit]>span{display:block;line-height:1.1em}
+html[data-season=new-year] #bookingwhale .bwx-cd [data-digit]{position:relative;display:inline-block;width:1ch;height:100%;overflow:hidden;text-align:center}
+html[data-season=new-year] #bookingwhale .bwx-cd [data-digit]>span{display:block;line-height:inherit}
 html[data-season=new-year] #bookingwhale .bwx-cd [data-digit]>.is-entering{position:absolute;inset:0}
-html[data-season=new-year] #bookingwhale .bwx-lights{position:absolute;left:28px;top:calc(100% - 3px);height:24px;overflow:visible;pointer-events:none}
 html[data-season=new-year] #bookingwhale .bwx-cd-sep{display:none}
 html[data-season=new-year] #bookingwhale .bwx-cd-title i{display:none}
+html[data-season=new-year] #bookingwhale .bwx-season-greeting[data-season-greeting=new-year]{min-height:124px;margin:0 0 12px;font-size:17px;line-height:24px;letter-spacing:0}
+html[data-season=new-year] #bookingwhale .bwx-cd-title{font-size:17px;line-height:24px;letter-spacing:0}
+html[data-season=new-year] #bookingwhale .bwx-cd{gap:4px}
+html[data-season=new-year] #bookingwhale .bwx-cd-row{gap:20px}
+html[data-season=new-year] #bookingwhale .bwx-cd-unit{min-width:76px}
+html[data-season=new-year] #bookingwhale .bwx-cd-num{height:74px;font-size:60px;line-height:74px;font-weight:600;letter-spacing:-.03em}
+html[data-season=new-year] #bookingwhale .bwx-cd-label{margin-top:4px;font-size:13px;font-weight:400;line-height:18px}
+html[data-season=new-year] #bookingwhale .bwx-season-year{font-size:72px;font-weight:600;line-height:100px;letter-spacing:-.03em}
+@media(max-width:600px){html[data-season=new-year] #bookingwhale .bwx-season-greeting[data-season-greeting=new-year]{min-height:98px;margin-bottom:8px;font-size:15px;line-height:22px}html[data-season=new-year] #bookingwhale .bwx-cd-title{font-size:15px;line-height:22px}html[data-season=new-year] #bookingwhale .bwx-cd-row{gap:10px}html[data-season=new-year] #bookingwhale .bwx-cd-unit{min-width:56px}html[data-season=new-year] #bookingwhale .bwx-cd-num{height:52px;font-size:42px;line-height:52px}html[data-season=new-year] #bookingwhale .bwx-cd-label{margin-top:2px;font-size:12px}html[data-season=new-year] #bookingwhale .bwx-season-year{font-size:52px;line-height:76px}}
+@media(prefers-reduced-motion:reduce){html[data-season=new-year] #bookingwhale .bwx-cd-num{transition:none}}

@@ -12,7 +12,7 @@ Seasonal themes decorate the landing page for a date range without changing the 
 | Effects | `src/scripts/seasons/<id>.ts` | Loaded with a dynamic import only while the theme is active |
 | Shared effects | `src/scripts/seasons/snow.ts`, `src/styles/seasons/base.css` | Reusable pieces such as falling snow |
 
-| Lights and falling pieces | `src/scripts/seasons/lights.ts`, `snow.ts` | The nav lights and the snow or gold foil, shared by themes |
+| Falling pieces | `src/scripts/seasons/snow.ts` | Snow that keeps falling, or gold foil that falls once and can be replayed |
 | Countdown | `src/scripts/seasons/countdown.ts` | Shared countdown clock; the theme supplies the target time, summary and what happens at zero |
 
 Ranges may cross the new year: `start: '11-19', end: '01-06'` would be active from 19 November to 6 January. The first matching theme wins.
