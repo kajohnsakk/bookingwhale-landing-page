@@ -1,48 +1,71 @@
 ---
-import Icon from './Icon.astro';
-import ReadingList from './ReadingList.astro';
-import { homeReading, reading } from '../data/reading';
-const [lead, ...rest] = homeReading;
+import ReadingCard from './ReadingCard.astro';
+import { homeReading } from '../data/reading';
 ---
 <section class="bw-container bw-section bw-reading" id="articles" aria-labelledby="articles-title">
   <div class="bw-reading-head">
     <div class="bw-heading">
-      <h2 id="articles-title">แนวทาง<em>จัดการการจอง</em></h2>
+      <h2 id="articles-title">แนวทางจัดการการจอง</h2>
       <p>วิธีวาง<span class="bw-reading-keep">ระบบจองคิวออนไลน์</span>และ<span class="bw-reading-keep">ระบบนัดหมาย</span>ให้เหมาะกับร้านของคุณ</p>
     </div>
-    <a class="bw-reading-all" href="/blog/">ดูบทความทั้งหมด <Icon name="arrow-right" /></a>
+    <a class="bw-reading-all" href="/blog/">ดูบทความทั้งหมด</a>
   </div>
-  <div class="bw-reading-body">
-    <a class="bw-reading-lead" href={`/blog/${lead}/`}>
-      <span class="bw-reading-photo"><img src={`/images/blog/cards/${lead}-720.webp`} srcset={`/images/blog/cards/${lead}-720.webp 720w, /images/blog/${lead}.webp 1200w`} sizes="(max-width:700px) calc(100vw - 48px), (max-width:900px) 50vw, 600px" width="1200" height="630" loading="lazy" decoding="async" alt="พนักงานรับลูกค้าที่เคาน์เตอร์ร้าน" /></span>
-      <span class="bw-reading-topic">{reading[lead].topic}</span>
-      <span class="bw-reading-title">{reading[lead].title}</span>
-    </a>
-    <ReadingList slugs={rest} />
+  <div class="bw-reading-gallery" id="articles-gallery" tabindex="0" role="region" aria-label="บทความแนะนำ">
+    <ul style={`--count:${homeReading.length}`}>{homeReading.map(slug => <li><ReadingCard slug={slug} /></li>)}</ul>
+  </div>
+  <div class="bw-reading-nav">
+    <button type="button" data-step="-1" aria-controls="articles-gallery" aria-label="บทความก่อนหน้า" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" /></svg></button>
+    <button type="button" data-step="1" aria-controls="articles-gallery" aria-label="บทความถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.500 6.500 6.500-6.500 6.500" /></svg></button>
   </div>
 </section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('#articles-gallery');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.bw-reading-nav button');
+  if (gallery) {
+    const align = () => {
+      const edge = `${gallery.parentElement!.querySelector('.bw-reading-head')!.getBoundingClientRect().left}px`;
+      gallery.style.setProperty('--edge', edge);
+    };
+    const update = () => {
+      const end = gallery.scrollWidth - gallery.clientWidth;
+      buttons.forEach(button => {
+        button.disabled = button.dataset.step === '1' ? gallery.scrollLeft >= end - 2 : gallery.scrollLeft <= 2;
+      });
+      buttons[0].parentElement!.hidden = end <= 2;
+    };
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const cards = gallery.querySelectorAll('li');
+      const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      const count = Math.max(1, Math.floor(gallery.clientWidth / step) - 1);
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      gallery.scrollBy({ left: Number(button.dataset.step) * step * count, behavior: calm ? 'auto' : 'smooth' });
+    }));
+    gallery.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(() => { align(); update(); }).observe(gallery);
+    align();
+    update();
+  }
+</script>
 <style>
 :global(html #bookingwhale #main-content) #articles{display:block;padding-block:0 96px;border:0;background:#fff}
 .bw-reading-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:40px}
 :global(html #bookingwhale #main-content) #articles .bw-heading{margin:0;max-width:none;text-align:left}
-:global(html #bookingwhale #main-content) #articles h2{margin:0;max-width:none;font-size:clamp(30px,2.6vw,36px);line-height:1.3;letter-spacing:-.02em;text-align:left}
-:global(html #bookingwhale #main-content) #articles h2>em{display:inline;font-style:normal;color:#0747ff}
+:global(html #bookingwhale #main-content) #articles h2{margin:0;max-width:none;font-size:clamp(30px,2.6vw,36px);line-height:1.3;letter-spacing:-.02em;text-align:left;color:#1d1d1f}
 :global(html #bookingwhale #main-content) #articles .bw-heading p{max-width:none;margin:12px 0 0;font-size:16px;line-height:1.8;color:#6e6e73;text-align:left}
-:global(html #bookingwhale #main-content) #articles .bw-reading-all{display:inline-flex;flex-shrink:0;align-items:center;gap:8px;min-height:44px;margin:0;color:#424245;font-size:16px;font-weight:500;text-decoration:none}
-:global(html #bookingwhale #main-content) #articles .bw-reading-all:hover{color:#0747ff}
-.bw-reading-all :global(svg){width:16px;height:16px}
+:global(html #bookingwhale #main-content) #articles .bw-reading-all{display:inline-flex;flex-shrink:0;align-items:center;min-height:44px;margin:0;color:#0747ff;font-size:16px;font-weight:500;text-decoration:none}
+:global(html #bookingwhale #main-content) #articles .bw-reading-all:hover{text-decoration:underline;text-underline-offset:4px}
 .bw-reading-keep{white-space:nowrap}
-.bw-reading-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:stretch}
-:global(html #bookingwhale #main-content) #articles .bw-reading-lead{display:flex;flex-direction:column;margin:0;padding:0;color:#1d1d1f;text-decoration:none}
-.bw-reading-photo{flex:1;display:block;position:relative;min-height:300px;overflow:hidden;border-radius:28px}
-.bw-reading-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.bw-reading-topic{margin-top:20px;font-size:14px;line-height:1.5;color:#6e6e73}
-.bw-reading-title{margin-top:4px;font-size:24px;line-height:1.45;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-.bw-reading-lead:hover img{transform:scale(1.025)}
-.bw-reading-lead:hover .bw-reading-title{color:#0747ff}
-:global(html #bookingwhale #main-content) #articles a:focus-visible{outline:2px solid #0747ff;outline-offset:6px;border-radius:14px}
-@media(max-width:900px){.bw-reading-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.bw-reading-title{font-size:20px}}
-@media(max-width:700px){.bw-reading-body{grid-template-columns:minmax(0,1fr);gap:32px}.bw-reading-photo{flex:none;min-height:0;aspect-ratio:3/2}}
-@media(max-width:767px){:global(html #bookingwhale #main-content) #articles{padding-block:0 64px}:global(html #bookingwhale #main-content) #articles h2{font-size:28px;line-height:1.35}.bw-reading-head{display:block;margin-bottom:24px}:global(html #bookingwhale #main-content) #articles .bw-reading-all{margin-top:8px}.bw-reading-photo{border-radius:20px}.bw-reading-title{font-size:20px}.bw-reading-topic{margin-top:16px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.bw-reading-photo img{transition:none}.bw-reading-lead:hover img{transform:none}}
+.bw-reading-gallery{margin-inline:calc(50% - 50vw);overflow-x:auto;scroll-padding-inline:var(--edge,24px);overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:4px}
+.bw-reading-gallery::-webkit-scrollbar{display:none}
+:global(html #bookingwhale #main-content) #articles .bw-reading-gallery ul{--card:372px;--gap:20px;display:flex;gap:var(--gap);box-sizing:border-box;width:calc(var(--card)*var(--count) + var(--gap)*(var(--count) - 1) + var(--edge,24px)*2);margin:0;padding:0 var(--edge,24px);list-style:none}
+:global(html #bookingwhale #main-content) #articles .bw-reading-gallery li{flex:0 0 var(--card);width:var(--card);margin:0;padding:0;border:0;scroll-snap-align:start}
+.bw-reading-gallery:focus-visible{outline:2px solid #0747ff;outline-offset:-2px}
+.bw-reading-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+.bw-reading-nav[hidden]{display:none}
+.bw-reading-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#e8e8ed;color:#1d1d1f;cursor:pointer;transition:background-color .3s,opacity .3s}
+.bw-reading-nav button:hover:not(:disabled){background:#d2d2d7}
+.bw-reading-nav button:disabled{opacity:.42;cursor:default}
+.bw-reading-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:global(html #bookingwhale #main-content) #articles :is(.bw-reading-all,.bw-reading-nav button):focus-visible{outline:2px solid #0747ff;outline-offset:4px}
+@media(max-width:767px){:global(html #bookingwhale #main-content) #articles{padding-block:0 64px}:global(html #bookingwhale #main-content) #articles h2{font-size:28px;line-height:1.35}.bw-reading-head{display:block;margin-bottom:24px}:global(html #bookingwhale #main-content) #articles .bw-reading-all{margin-top:4px}:global(html #bookingwhale #main-content) #articles .bw-reading-gallery ul{--card:min(300px,calc(100vw - 72px));--gap:16px}.bw-reading-nav{margin-top:16px}}
 </style>
