@@ -23,7 +23,7 @@ const { phone } = copy;
         </div>
       </div>
     </div>
-    <ol class="sx-timeline-list" aria-label={copy.listLabel}>{copy.stops.map((stop, index) => (
+    <ol class="sx-timeline-list" role="list" aria-label={copy.listLabel}>{copy.stops.map((stop, index) => (
       <li class:list={['sx-timeline-stop', index === copy.active && 'sx-timeline-active']}>
         <span class="sx-timeline-when">{stop.when}</span>
         <span class="sx-sr">{stop.step}</span>
