@@ -7,7 +7,7 @@ const th: SpecialistCopy = {
     accent: [{ nowrap: 'แบ่งรอบเข้าร้าน' }, { nowrap: 'และรับมัดจำต่อคน' }, ' ผ่าน ', { nowrap: 'LINE OA ของร้าน' }],
     sub: ['แขกทยอยเข้าร้านเป็นช่วง', 'ลดโต๊ะว่างในคืนที่จองเต็ม', 'รู้โอกาสพิเศษก่อนแขกมาถึง'],
     setupLabel: 'ตัวอย่างการตั้งค่า',
-    setup: ['4 รอบ × 24 คน', 'มัดจำ 1,000 บาท/คน', 'จองได้ครั้งละไม่เกิน 6 คน'],
+    setup: ['4 รอบ × 24 คน', 'มัดจำ 1,000 บาท/คน', 'ครั้งละไม่เกิน 6 คน'],
     cta: 'ขอดูระบบสำหรับร้านคุณ',
     secondary: 'ดูตัวอย่างการใช้งาน',
   },
@@ -73,7 +73,7 @@ const th: SpecialistCopy = {
         title: 'แขกเลือกเวลาเข้าร้านเอง',
         line: ['เปิดหลายรอบในคืนเดียว ', { nowrap: 'แต่ละรอบจำกัดจำนวนคน' }],
         more: {
-          intro: 'แขกเปิดหน้าจองจาก LINE OA ใส่จำนวนคน แล้วเลือกเวลาที่ยังรับได้ พนักงานไม่ต้องไล่ตอบทีละแชทว่าเหลือช่วงไหน',
+          intro: 'แขกเปิดหน้าจองจาก LINE OA เลือกเวลาที่ยังรับได้ แล้วใส่จำนวนคน พนักงานไม่ต้องไล่ตอบทีละแชทว่าเหลือช่วงไหน',
           heading: 'ไม่ให้แขกทั้งร้านมาถึงพร้อมกัน',
           body: 'แบ่งเวลาเข้าร้านเป็น 18:00, 18:30, 19:00 และ 19:30 แล้วกำหนดว่าแต่ละช่วงรับกี่คน พนักงานมีเวลาต้อนรับ และครัวไม่ได้รับออร์เดอร์ทั้งห้องในเวลาเดียวกัน กำหนดจำนวนคนสูงสุดต่อการจองได้ด้วย กลุ่มใหญ่จึงติดต่อร้านก่อน',
         },
@@ -86,7 +86,7 @@ const th: SpecialistCopy = {
         more: {
           intro: 'แขกเห็นยอดก่อนยืนยันและแนบสลิปในหน้าจอง ร้านดูได้จากรายการจองว่าใครชำระแล้ว',
           heading: 'คืนที่จองเต็ม โต๊ะว่างเสียหายกว่าคืนปกติ',
-          body: 'เก็บมัดจำต่อคนหรือเป็นเปอร์เซ็นต์ และตั้งยอดเฉพาะวันศุกร์ เสาร์ หรือช่วงเทศกาลได้ ร้านแจ้งเงื่อนไขการจองไว้ให้แขกอ่านก่อนยืนยัน ถ้ามีแขกขอเงินคืน ร้านพิจารณาเองและบันทึกการคืนเงินไว้กับการจอง',
+          body: 'เก็บมัดจำต่อคนหรือเป็นเปอร์เซ็นต์ และตั้งยอดเฉพาะวันศุกร์ เสาร์ หรือช่วงเทศกาลได้ ร้านแจ้งเงื่อนไขการจองไว้ให้แขกอ่านก่อนยืนยัน ถ้ามีแขกขอเงินคืน ร้านพิจารณาเอง ยอดที่โอนมา ร้านโอนกลับแล้วบันทึกไว้กับการจอง ยอดที่ชำระออนไลน์คืนผ่านระบบ',
         },
       },
       {
@@ -157,7 +157,7 @@ const th: SpecialistCopy = {
         context: ['เมนูฤดูกาลราคาต่างจากเมนูประจำ ', { nowrap: 'แต่เสิร์ฟในห้องเดียวกัน' }],
         summary: 'เมนูประจำ และเมนูฤดูกาล · 2 แพ็กเกจ',
         setup: 'สร้างแพ็กเกจใหม่สำหรับเมนูฤดูกาล ใส่ราคาและรายละเอียดของตัวเอง แล้วให้จองในรอบเดิมของร้าน',
-        outcome: 'แขกเลือกเมนูตั้งแต่ตอนจอง ที่นั่งของทั้งสองเมนูนับรวมกัน จึงไม่เกินจำนวนที่ห้องรับได้',
+        outcome: 'แขกเลือกเมนูตั้งแต่ตอนจอง ที่นั่งของทั้งสองเมนูนับรวมกัน จึงไม่เกินจำนวนที่ร้านตั้งไว้ในแต่ละรอบ',
         scene: {
           kind: 'groups',
           screenTitle: 'ช่วงเวลาว่าง',
@@ -223,10 +223,10 @@ const th: SpecialistCopy = {
     title: ['คำถามจากร้าน ', { nowrap: 'Fine Dining' }],
     items: [
       ['แขกเลือกเวลาเข้าร้านอย่างไร?', 'แขกเปิดหน้าจองจาก LINE OA เลือกเมนูและวันที่ แล้วเห็นเวลาเข้าร้านพร้อมจำนวนที่ยังรับได้ เมื่อเลือกเวลาและใส่จำนวนคน ที่นั่งในรอบนั้นจะลดลงตามจำนวน ส่วนโต๊ะไหนให้ใครนั่ง ร้านจัดเองตามหน้างาน'],
-      ['ตั้งมัดจำได้แบบไหนบ้าง?', 'ตั้งเป็นยอดต่อคน ยอดคงที่ เปอร์เซ็นต์ หรือชำระเต็มจำนวน และกำหนดให้ต่างกันตามวันหรือจำนวนแขกได้ แขกโอนแล้วแนบสลิป ส่วนการตรวจสลิปอัตโนมัติและการชำระออนไลน์มีในแพลนที่รองรับ การชำระออนไลน์มีค่าธรรมเนียม และต้องให้ทีมงานเปิดใช้ก่อน'],
-      ['แขกยกเลิกหรือเลื่อนเองได้หรือไม่?', 'ร้านเปิดหรือปิดการยกเลิกและการเลื่อนแยกกันได้ ความสามารถนี้ขึ้นกับแพลน ถ้าปิดไว้ แขกจะต้องติดต่อร้าน เมื่อยกเลิกหรือเลื่อนแล้ว ที่นั่งเดิมกลับมาให้คนอื่นจองได้'],
+      ['เก็บมัดจำเฉพาะโต๊ะที่มาหลายคนได้ไหม?', 'ได้ ตั้งจำนวนคนขั้นต่ำในกติกามัดจำ เช่น ตั้งแต่ 4 คนขึ้นไปเก็บคนละ 1,000 บาท ส่วนโต๊ะ 2 คนจองได้โดยไม่เก็บเงิน แขกโอนแล้วแนบสลิปในหน้าจอง การตรวจสลิปอัตโนมัติและการชำระออนไลน์ขึ้นกับแพลน การชำระออนไลน์มีค่าธรรมเนียม และทีมงานต้องเปิดใช้ให้ก่อน'],
+      ['แขกขอเปลี่ยนจาก 18:00 เป็น 19:30 ได้ไหม?', 'ถ้าร้านเปิดให้เลื่อนเอง แขกเลือกเวลาใหม่ที่ยังรับได้ แล้วที่นั่งในช่วงเดิมกลับมาว่าง ถ้าปิดไว้ แขกติดต่อร้าน การยกเลิกเปิดหรือปิดแยกต่างหาก ทั้งสองอย่างขึ้นกับแพลน'],
       ['เก็บเรื่องอาหารที่แพ้และวันครบรอบได้อย่างไร?', 'เพิ่มช่องข้อมูลที่ร้านต้องการถาม เช่น โอกาสพิเศษ อาหารที่แพ้ หรือคำขออื่น แล้วเลือกว่าจะถามทุกการจองหรือเก็บไว้ในโปรไฟล์ลูกค้า พนักงานเห็นคำตอบในรายละเอียดการจอง ฟีเจอร์นี้ใช้ได้ตามแพลน'],
-      ['ระบบเตือนแขกก่อนวันจองไหม?', 'แขกที่จองผ่าน LINE ได้รับข้อความเตือนตามเวลาที่ร้านตั้ง หากแพลนรองรับ ถ้าแขกยังไม่มา พนักงานเลือกสถานะ "ไม่มาตามเวลา" เพื่อเก็บไว้เป็นประวัติ เงินมัดจำยังอยู่ในการตัดสินใจของร้าน'],
+      ['ระบบเตือนแขกก่อนวันจองไหม?', 'แขกที่จองผ่าน LINE ได้รับข้อความเตือนตามเวลาที่ร้านตั้ง หากแพลนรองรับ ถ้าแขกยังไม่มา พนักงานเลือกสถานะ "ไม่มาตามเวลา" เพื่อเก็บไว้เป็นประวัติ ถ้าไม่มีใครอัปเดต ระบบจะเปลี่ยนให้หลังจบเวลาจอง เงินมัดจำยังอยู่ในการตัดสินใจของร้าน'],
       ['ราคาเริ่มจากอะไร?', 'ทีมงานเสนอราคาจากแพลนและฟีเจอร์ที่ร้านต้องใช้ เตรียมจำนวนรอบต่อคืน จำนวนแขกต่อรอบ และวิธีรับมัดจำมาคุยกัน แล้วดูตัวอย่างการตั้งค่าก่อนเริ่ม'],
     ],
   },
@@ -315,7 +315,7 @@ const en: SpecialistCopy = {
         title: 'Guests choose when to arrive',
         line: 'Open several rounds in one evening, each with its own guest limit.',
         more: {
-          intro: 'Guests open the booking page from your LINE OA, enter their party size and pick a time that still has room. Your team doesn’t have to answer each chat about what is left.',
+          intro: 'Guests open the booking page from your LINE OA, pick a time that still has room and enter their party size. Your team doesn’t have to answer each chat about what is left.',
           heading: 'Keep the whole room from arriving at once',
           body: 'Offer arrivals at 18:00, 18:30, 19:00 and 19:30, and set how many guests each one can take. Your host has time to welcome people, and the kitchen doesn’t receive the whole room’s orders together. A guest limit per booking means larger parties speak to you first.',
         },
@@ -328,7 +328,7 @@ const en: SpecialistCopy = {
         more: {
           intro: 'Guests see the amount before they confirm and attach their slip on the booking page. Your booking list shows who has paid.',
           heading: 'An empty table hurts most on a full night',
-          body: 'Charge per guest or as a percentage, and set different amounts for Fridays, Saturdays or holiday periods. Guests can read your booking terms before confirming. If someone asks for a refund, you review it and record the refund on the booking.',
+          body: 'Charge per guest or as a percentage, and set different amounts for Fridays, Saturdays or holiday periods. Guests can read your booking terms before confirming. If someone asks for a refund, the decision is yours. Return bank transfers yourself and record them on the booking, or refund online payments through the system.',
         },
       },
       {
@@ -399,7 +399,7 @@ const en: SpecialistCopy = {
         context: ['The seasonal menu has its own price but is served in ', { nowrap: 'the same room.' }],
         summary: 'Signature menu and seasonal menu · 2 packages',
         setup: 'Add a package for the seasonal menu with its own price and description, bookable in your existing rounds.',
-        outcome: 'Guests choose their menu as they book. Seats for both menus are counted together, so you stay within the size of the room.',
+        outcome: 'Guests choose their menu as they book. Seats for both menus are counted together, so each round stays within the limit you set.',
         scene: {
           kind: 'groups',
           screenTitle: 'Available times',
@@ -465,10 +465,10 @@ const en: SpecialistCopy = {
     title: ['Questions from fine dining ', { nowrap: 'restaurants' }],
     items: [
       ['How do guests choose an arrival time?', 'They open the booking page from your LINE OA, choose a menu and date, and see each arrival time with the seats left. Once they choose a time and party size, the seats in that round go down. Which table each party sits at is up to your team on the night.'],
-      ['What kinds of deposit can we set?', 'An amount per guest, a fixed amount, a percentage or full payment, with different rules by day or party size. Guests transfer and attach a slip. Automatic slip checks and online payments come with plans that support them. Online payments have a transaction fee and must be switched on by our team.'],
-      ['Can guests cancel or reschedule themselves?', 'You switch cancelling and rescheduling on or off separately, depending on your plan. When they are off, guests contact you instead. After a cancellation or move, the original seats can be booked by someone else.'],
+      ['Can we ask only larger tables for a deposit?', 'Yes. Set a minimum party size in the deposit rule. For example, take ฿1,000 per guest from parties of four or more and let tables for two book without paying. Guests transfer and attach a slip on the booking page. Automatic slip checks and online payments depend on your plan. Online payments have a transaction fee and must be switched on by our team.'],
+      ['Can a guest move from 18:00 to 19:30?', 'If you allow rescheduling, guests pick another time that still has room and their original seats open up again. If you don’t, they contact you. Cancelling has its own on/off setting. Both depend on your plan.'],
       ['How do we record allergies and anniversaries?', 'Add the fields you want, such as occasion, allergies or other requests. Then choose whether to ask on every booking or keep the answer on the customer’s profile. Your team sees it in the booking details. This feature depends on your plan.'],
-      ['Are guests reminded before the day?', 'Guests who booked through LINE get a message at the time you set, on plans that include it. If a guest doesn’t come, your team marks the booking as a no-show to keep a record. The deposit remains your decision.'],
+      ['Are guests reminded before the day?', 'Guests who booked through LINE get a message at the time you set, on plans that include it. If a guest doesn’t come, your team marks the booking as a no-show to keep a record. If nobody updates it, the system does so after the booking ends. The deposit remains your decision.'],
       ['What does the price depend on?', 'We quote from the plan and features you need. Bring your rounds per evening, guests per round and deposit method, and look through an example setup before you start.'],
     ],
   },
@@ -486,7 +486,7 @@ const en: SpecialistCopy = {
 
 const zh: SpecialistCopy = {
   hero: {
-    kicker: '适合 Fine Dining 与西餐厅',
+    kicker: '适合高级餐厅（Fine Dining）',
     title: '高级餐厅预订系统',
     accent: [{ nowrap: '分时段入座，' }, { nowrap: '按人收取订金，' }, { nowrap: '通过餐厅的 LINE OA 完成' }],
     sub: ['客人分批到店', '减少满座之夜的空桌', '提前知道庆祝事项'],
@@ -557,7 +557,7 @@ const zh: SpecialistCopy = {
         title: '客人自选到店时间',
         line: '一晚开放多个时段，每个时段都有人数上限。',
         more: {
-          intro: '客人从 LINE OA 打开预订页面，填写人数，再选择仍有空位的时间。员工不必逐一回复还剩哪些时段。',
+          intro: '客人从 LINE OA 打开预订页面，选择仍有空位的时间，再填写人数。员工不必逐一回复还剩哪些时段。',
           heading: '避免全场客人同时到店',
           body: '把到店时间分为 18:00、18:30、19:00 和 19:30，并设置每个时段接待几位。前厅有时间迎接客人，厨房也不会同时收到全场的点单。还可以限制每笔预订的人数，让人数较多的客人先联系餐厅。',
         },
@@ -570,7 +570,7 @@ const zh: SpecialistCopy = {
         more: {
           intro: '客人在确认前看到金额，并在预订页面上传转账凭证。谁已付款，在预订列表中就能看到。',
           heading: '越是满座的夜晚，空桌损失越大',
-          body: '订金可按人数或百分比收取，周五、周六或节日期间也可以设置不同金额。客人确认前可以阅读餐厅的预订条款。如有客人申请退款，由您审核，并把退款记录在预订中。',
+          body: '订金可按人数或百分比收取，周五、周六或节日期间也可以设置不同金额。客人确认前可以阅读餐厅的预订条款。如有客人申请退款，由您审核。转账款项由餐厅退回并记录在预订中，在线支付的款项通过系统退回。',
         },
       },
       {
@@ -641,7 +641,7 @@ const zh: SpecialistCopy = {
         context: ['时令菜单价格不同，', { nowrap: '但在同一间餐厅供应。' }],
         summary: '招牌菜单和时令菜单，共 2 个预订项目',
         setup: '为时令菜单新建一个预订项目，填写价格和介绍，并沿用餐厅现有的时段。',
-        outcome: '客人预订时就选好菜单。两套菜单的座位合并计算，不会超过餐厅的接待人数。',
+        outcome: '客人预订时就选好菜单。两套菜单的座位合并计算，不会超过您为每个时段设置的人数。',
         scene: {
           kind: 'groups',
           screenTitle: '可选时间',
@@ -707,10 +707,10 @@ const zh: SpecialistCopy = {
     title: [{ nowrap: '高级餐厅' }, { nowrap: '常见问题' }],
     items: [
       ['客人如何选择到店时间？', '客人从 LINE OA 打开预订页面，选择菜单和日期，即可看到各时段及剩余座位。选定时间和人数后，该时段的座位随之减少。具体坐哪一桌，由餐厅当晚安排。'],
-      ['订金有哪些设置方式？', '可以按人数、固定金额或百分比收取，也可以收全款，并按日期或人数设置不同规则。客人转账后上传凭证。自动核对凭证和在线支付需使用支持的方案；在线支付收取手续费，并由我们的团队开通。'],
-      ['客人可以自行取消或改期吗？', '取消和改期可以分别开启或关闭，由您决定，此功能视方案而定。未开放时，客人需联系餐厅。取消或改期后，原座位可供其他客人预订。'],
+      ['可以只向人数较多的客人收订金吗？', '可以。在订金规则中设置最低人数，例如 4 位及以上每位收 1,000 泰铢，2 位的预订则不收。客人转账后在预订页面上传凭证。自动核对凭证和在线支付视方案而定；在线支付收取手续费，并由我们的团队开通。'],
+      ['客人可以把 18:00 改到 19:30 吗？', '如果您允许自行改期，客人可以选择仍有空位的时间，原来的座位会重新开放；如果未开放，客人需联系餐厅。取消功能可单独开启或关闭，两者均视方案而定。'],
       ['如何记录过敏和纪念日？', '添加需要询问的内容，例如庆祝事项、食物过敏或其他要求，再选择每次预订都询问，或保存在客人资料中。员工可在预订详情中查看。此功能视方案而定。'],
-      ['系统会在用餐前提醒客人吗？', '在支持的方案中，通过 LINE 预订的客人会按您设定的时间收到提醒。客人没有来时，员工可将状态标为“未到店”以保留记录，订金如何处理仍由您决定。'],
+      ['系统会在用餐前提醒客人吗？', '在支持的方案中，通过 LINE 预订的客人会按您设定的时间收到提醒。客人没有来时，员工可将状态标为“未到店”以保留记录；如果没有人更新，系统会在预订时间结束后自动更改。订金如何处理仍由您决定。'],
       ['价格取决于什么？', '我们根据所需的方案和功能报价。请准备好每晚的时段数、每个时段的接待人数和订金方式，先看设置示例再开始使用。'],
     ],
   },
