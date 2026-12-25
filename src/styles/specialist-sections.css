@@ -1,5 +1,6 @@
 .sx-page{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.sx-hero-copy{max-width:920px;margin-inline:auto;padding-top:40px;text-align:center;font-size:16px}
+.sx-hero{padding-top:40px}
+.sx-hero-copy{max-width:920px;margin-inline:auto;text-align:center;font-size:16px}
 .sx-page .sx-hero-kicker{font-size:14px;font-weight:500;letter-spacing:.01em;color:var(--sx-muted)}
 .bw-editorial-page .sx-page h1{margin:14px 0 0;font-size:50px;line-height:1.3;font-weight:600;letter-spacing:-.005em}
 .sx-hero-accent{display:block;margin-top:6px;font-size:38px;line-height:1.36}
@@ -57,7 +58,7 @@
   .sx-hero-setup:lang(en) li:not(:last-child)::after{display:none}
 }
 @media(max-width:600px){
-  .sx-hero-copy{padding-top:16px}
+  .sx-hero{padding-top:16px}
   .sx-page .sx-hero-kicker{font-size:13px}
   .bw-editorial-page .sx-page h1{font-size:31px;line-height:1.34}
   .sx-hero-accent{font-size:22px;line-height:1.45}

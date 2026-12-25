@@ -57,6 +57,26 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       assert.deepEqual(hrefs('sx-hero-copy'), [contact, '#business-scenarios']);
       assert.deepEqual(hrefs('sx-closing'), [contact]);
     });
+    test(`${locale} ${slug} hero stage is served as its final frame`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const { shop, steps } = specialistPages[slug].copy[locale].heroStage;
+      const figure = byClass(main, 'hx-figure')[0];
+      const text = node => textOf(node).replace(/\s+/g, ' ').trim();
+      const roll = name => byClass(byClass(figure, name)[0], 'hx-roll').flatMap(node => byTag(node, 'b')).map(text);
+      const guests = byClass(figure, 'hx-guest');
+      assert.deepEqual(findAll(figure, node => /(?:^|\s)is-/.test(attribute(node, 'class') || '')), []);
+      assert.deepEqual(roll('hx-count'), [shop.before, shop.after].map(String));
+      assert.ok(text(byClass(figure, 'hx-count')[0]).endsWith(`/${shop.capacity}`));
+      assert.deepEqual(roll('hx-free'), [shop.capacity - shop.before, shop.capacity - shop.after].map(String));
+      assert.equal(guests.length, shop.guests.length);
+      assert.ok(hasClass(guests.at(-1), 'hx-new') && text(guests.at(-1)).includes(shop.guests.at(-1).name));
+      assert.deepEqual(byClass(figure, 'hx-caption').flatMap(node => byTag(node, 'li')).map(text), steps);
+      assert.deepEqual(byTag(figure, 'button').map(node => attribute(node, 'hidden')), ['']);
+      assert.equal(attribute(byClass(figure, 'hx-visual')[0], 'aria-hidden'), 'true');
+      assert.ok(text(byClass(figure, 'sx-sr')[0]));
+      const script = textOf(byTag(figure, 'script')[0]);
+      assert.ok(Buffer.byteLength(script) <= 300, `${Buffer.byteLength(script)} bytes`);
+    });
     test(`${locale} ${slug} links every other business, nearby first`, () => {
       const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
       const nearby = businessPages[slug].nearby ?? [];
