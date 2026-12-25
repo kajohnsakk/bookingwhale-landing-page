@@ -6,7 +6,8 @@
 .sx-nowrap{white-space:nowrap}
 .sx-page :is(.sx-label,.sx-note){font-size:14px;line-height:1.65;color:var(--sx-muted)}
 .sx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.sx-page :is(.is-wait,.is-paused),.sx-page :is(.is-wait,.is-paused) :is(*,::before,::after){animation-play-state:paused!important}
+.sx-page :is(.is-wait,.is-paused),.sx-page :is(.is-wait,.is-paused)::before,.sx-page :is(.is-wait,.is-paused)::after,.sx-page :is(.is-wait,.is-paused) *,.sx-page :is(.is-wait,.is-paused) *::before,.sx-page :is(.is-wait,.is-paused) *::after{animation-play-state:paused!important}
+@media print{.sx-page :is(.is-wait,.is-run,.is-paused),.sx-page :is(.is-wait,.is-run,.is-paused)::before,.sx-page :is(.is-wait,.is-run,.is-paused)::after,.sx-page :is(.is-wait,.is-run,.is-paused) *,.sx-page :is(.is-wait,.is-run,.is-paused) *::before,.sx-page :is(.is-wait,.is-run,.is-paused) *::after{animation:none!important}}
 @media(max-width:600px){
   .sx-page{font-size:15px}
   .bw-editorial-page .sx-page h2{font-size:28px}

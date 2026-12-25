@@ -6,7 +6,7 @@ let copy = 0;
 
 const setup = async ({ reduced = false, observer = true } = {}) => {
   const observers = new Set();
-  const preference = { matches: reduced, listeners: [], addEventListener: (name, listener) => preference.listeners.push(listener) };
+  const preference = { matches: reduced, listeners: [], addEventListener: (...args) => preference.listeners.push(args[1]) };
   class Observer {
     constructor(callback, options) { Object.assign(this, { callback, options, targets: new Set() }); observers.add(this); }
     observe(target) { this.targets.add(target); }
@@ -26,22 +26,24 @@ const setup = async ({ reduced = false, observer = true } = {}) => {
     root.animations.push(item);
     return item;
   };
+  const createVisual = () => ({ rect: { top: 2000, height: 300, bottom: 2300 }, getBoundingClientRect() { return this.rect; } });
   const scroll = (visual, top, height) => {
-    const entry = { boundingClientRect: { top, height, bottom: top + height } };
+    visual.rect = { top, height, bottom: top + height };
+    const entry = { boundingClientRect: visual.rect };
     for (const item of [...observers]) if (item.targets.has(visual)) item.callback([entry]);
   };
   const stage = (onYield = 'finish', classes = []) => {
     const root = element(classes);
-    const visual = {};
+    const visual = createVisual();
     const label = { textContent: '' };
-    const button = { hidden: true, querySelector: () => label, addEventListener: (name, listener) => { button.click = listener; } };
+    const button = { hidden: true, querySelector: () => label, addEventListener: (...args) => { button.click = args[1]; } };
     const plays = [];
     const control = registerStage(root, { visual, button, labels, onYield, onPlay: () => plays.push(control?.state()) });
     return { root, visual, label, button, plays, control };
   };
   const reveal = () => {
     const root = element();
-    const visual = {};
+    const visual = createVisual();
     animation(root);
     registerReveal(root, visual);
     return { root, visual };
@@ -148,6 +150,64 @@ test('a reveal plays at 30 percent, finishes the hero and leaves the examples al
   }
 });
 
+test('a reveal goes straight to its final frame while a hero is still on screen', async () => {
+  const positions = [[-180, 300], [680, 300], [-3600, 4000]];
+  for (const state of ['wait', 'run', 'paused']) {
+    for (const [top, height] of positions) {
+      const { stage, reveal, scroll } = await setup();
+      const hero = stage('finish');
+      hero.visual.rect = { top, height, bottom: top + height };
+      if (state !== 'wait') hero.control.play();
+      if (state === 'paused') hero.control.pause();
+      const proof = reveal();
+      scroll(proof.visual, 500, 300);
+      assert.deepEqual(proof.root.classes, ['is-end']);
+      assert.equal(proof.root.animations[0].currentTime, 500);
+      assert.equal(hero.control.state(), state);
+    }
+  }
+});
+
+test('a reveal plays and finishes a hero that is mostly off screen', async () => {
+  for (const state of ['wait', 'run', 'paused']) {
+    const { stage, reveal, scroll } = await setup();
+    const hero = stage('finish');
+    hero.visual.rect = { top: -181, height: 300, bottom: 119 };
+    if (state !== 'wait') hero.control.play();
+    if (state === 'paused') hero.control.pause();
+    const proof = reveal();
+    scroll(proof.visual, 500, 300);
+    assert.deepEqual(proof.root.classes, ['is-run']);
+    assert.equal(hero.control.state(), 'end');
+  }
+});
+
+test('a reveal plays next to a hero that has ended or examples that run', async () => {
+  const { stage, reveal, scroll } = await setup();
+  const hero = stage('finish');
+  const examples = stage('pause');
+  for (const item of [hero, examples]) item.visual.rect = { top: 0, height: 300, bottom: 300 };
+  hero.control.play();
+  examples.control.play();
+  const proof = reveal();
+  scroll(proof.visual, 500, 300);
+  assert.deepEqual(proof.root.classes, ['is-run']);
+  assert.deepEqual([hero.control.state(), examples.control.state()], ['end', 'run']);
+});
+
+test('the observer reports at 30 and 40 percent and at least every 2.5 percent', async () => {
+  const { stage, reveal, observers } = await setup();
+  for (const register of [stage, reveal]) {
+    observers.clear();
+    register();
+    const steps = [...observers].map(item => item.options.threshold).find(Array.isArray);
+    assert.ok(steps.includes(.3) && steps.includes(.4));
+    assert.equal(steps[0], 0);
+    assert.equal(steps.at(-1), 1);
+    assert.ok(steps.slice(1).every((step, index) => step > steps[index] && step - steps[index] <= .025 + Number.EPSILON));
+  }
+});
+
 test('a visual taller than the screen starts once it fills half of the screen', async () => {
   const { stage, reveal, scroll } = await setup();
   const hero = stage();
@@ -155,6 +215,7 @@ test('a visual taller than the screen starts once it fills half of the screen', 
   assert.equal(hero.control.state(), 'wait');
   scroll(hero.visual, 400, 4000);
   assert.equal(hero.control.state(), 'run');
+  hero.control.finish();
   const proof = reveal();
   scroll(proof.visual, -3600, 4000);
   assert.deepEqual(proof.root.classes, ['is-run']);
