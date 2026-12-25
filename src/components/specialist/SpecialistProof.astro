@@ -16,7 +16,7 @@ const sizes = '(max-width: 600px) calc(100vw - 42px), 346px';
     </div>
     <div class="sx-proof-visual">
       <p class="sx-sr">{copy.srText}</p>
-      <div class="sx-proof-frame" aria-hidden="true" data-sx-reveal>
+      <div class="sx-proof-frame" aria-hidden="true">
         <div class="sx-proof-photo">
           <picture>
             <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
@@ -24,7 +24,7 @@ const sizes = '(max-width: 600px) calc(100vw - 42px), 346px';
           </picture>
           <span class="sx-proof-photo-label">{photoLabel}</span>
         </div>
-        <div class="sx-proof-card">
+        <div class="sx-proof-card" data-sx-reveal>
           <div class="sx-proof-card-head">{card.heading}</div>
           <div class="sx-proof-card-body">
             <div class="sx-proof-guest"><img src={avatar} width="56" height="56" alt="" loading="lazy" decoding="async" /><span>{card.name}</span></div>
