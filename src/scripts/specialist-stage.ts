@@ -14,6 +14,10 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const stages: { stage: Stage; visual: HTMLElement; onYield: StageOptions['onYield'] }[] = [];
 const reveals: { state(): StageState; finish(): void }[] = [];
 
+const finishReveals = () => {
+  for (const reveal of reveals) if (reveal.state() === 'run') reveal.finish();
+};
+
 const canMove = () => 'IntersectionObserver' in window && !reducedMotion.matches;
 
 const cssAnimations = (root: HTMLElement) => root.getAnimations({ subtree: true }).filter(animation => 'animationName' in animation);
@@ -71,7 +75,7 @@ export function registerStage(root: HTMLElement, { visual, button, labels, onYie
     const previous = playback.state();
     if (previous === 'run' || !canMove()) return;
     for (const other of stages) if (other.stage !== stage) other.stage[other.onYield]();
-    for (const reveal of reveals) if (reveal.state() === 'run') reveal.finish();
+    finishReveals();
     playback.set('run');
     if (previous === 'paused') return;
     onPlay();
@@ -100,6 +104,7 @@ export function registerReveal(root: HTMLElement, visual: HTMLElement): void {
       return;
     }
     heroes.forEach(({ stage }) => stage.finish());
+    finishReveals();
     playback.set('run');
     void Promise.allSettled(cssAnimations(root).map(animation => animation.finished)).then(playback.finish);
   };

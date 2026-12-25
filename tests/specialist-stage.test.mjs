@@ -212,6 +212,14 @@ test('a reveal and the examples never move together', async () => {
   assert.equal(examples.control.state(), 'paused');
 });
 
+test('a new reveal ends the one before it', async () => {
+  const { reveal, scroll } = await setup();
+  const [first, second] = [reveal(), reveal()];
+  scroll(first.visual, 100, 300);
+  scroll(second.visual, 500, 300);
+  assert.deepEqual([first.root.classes, second.root.classes], [['is-end'], ['is-run']]);
+});
+
 test('the observer reports at 30 and 40 percent and at least every 2.5 percent', async () => {
   const { stage, reveal, observers } = await setup();
   for (const register of [stage, reveal]) {
