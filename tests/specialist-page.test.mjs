@@ -35,6 +35,7 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       const main = byTag(document, 'main')[0];
       assert.equal(findAll(main, node => attribute(node, 'class')?.split(/\s+/).includes('sx-page')).length, 1);
       assert.equal(byTag(document, 'h1').length, 1);
+      assert.equal(byTag(main, 'h2').length, 8);
       assert.deepEqual(byTag(main, 'details').filter(node => attribute(node, 'open') !== undefined), []);
       const ids = findAll(document, node => attribute(node, 'id') !== undefined).map(node => attribute(node, 'id'));
       assert.deepEqual(repeated(ids), []);

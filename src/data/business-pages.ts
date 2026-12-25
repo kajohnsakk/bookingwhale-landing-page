@@ -49,6 +49,7 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
         alt: 'Restaurant dining area',
       },
     },
+    readingLinks: [{ slug: 'omakase', th: 'ระบบจองสำหรับร้านโอมากาเสะ', en: 'Omakase reservations' }],
     th: {
       name: 'ระบบจองโต๊ะร้านอาหารผ่าน LINE OA',
       title: 'ระบบจองโต๊ะร้านอาหารผ่าน LINE OA',
@@ -132,6 +133,24 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
       title: 'Service appointments through LINE OA',
       description: 'See the day ahead. Let customers choose a service and time from LINE OA, then prepare from your appointments and booking history with Booking Whale.',
       related: 'Read our spa and massage booking guide (Thai)',
+    },
+  },
+  omakase: {
+    category: 'dining',
+    article: 'deposit-policy-booking-business',
+    nav: { icon: 'utensils', label: 'โอมากาเสะ' },
+    nearby: ['food-beverage'],
+    th: {
+      name: 'โอมากาเสะ',
+      title: 'ระบบจองร้านโอมากาเสะผ่าน LINE OA พร้อมรับมัดจำ',
+      description: 'ระบบจองร้านโอมากาเสะผ่าน LINE OA เปิดรอบกลางวันและเย็น จำกัดที่นั่งต่อรอบ รับมัดจำตอนจอง และเก็บข้อมูลแพ้อาหารในหน้าจองเดียว',
+      related: 'แนวทางตั้งกติกามัดจำสำหรับธุรกิจรับจอง',
+    },
+    en: {
+      name: 'Omakase',
+      title: 'Omakase Reservation System with Deposits',
+      description: 'An omakase reservation system on your LINE OA. Open lunch and dinner seatings, cap seats per round, take deposits at booking and collect allergy details.',
+      related: 'Deposit policy guide (Thai)',
     },
   },
 };
