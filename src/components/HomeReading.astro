@@ -14,7 +14,7 @@ const [lead, ...rest] = homeReading;
   </div>
   <div class="bw-reading-body">
     <a class="bw-reading-lead" href={`/blog/${lead}/`}>
-      <span class="bw-reading-photo"><img src={`/images/blog/cards/${lead}-720.webp`} srcset={`/images/blog/cards/${lead}-720.webp 720w, /images/blog/${lead}.webp 1200w`} sizes="(max-width:900px) calc(100vw - 48px), 600px" width="1200" height="630" loading="lazy" decoding="async" alt="พนักงานรับลูกค้าที่เคาน์เตอร์ร้าน" /></span>
+      <span class="bw-reading-photo"><img src={`/images/blog/cards/${lead}-720.webp`} srcset={`/images/blog/cards/${lead}-720.webp 720w, /images/blog/${lead}.webp 1200w`} sizes="(max-width:700px) calc(100vw - 48px), (max-width:900px) 50vw, 600px" width="1200" height="630" loading="lazy" decoding="async" alt="พนักงานรับลูกค้าที่เคาน์เตอร์ร้าน" /></span>
       <span class="bw-reading-topic">{reading[lead].topic}</span>
       <span class="bw-reading-title">{reading[lead].title}</span>
     </a>
@@ -41,7 +41,8 @@ const [lead, ...rest] = homeReading;
 .bw-reading-lead:hover img{transform:scale(1.025)}
 .bw-reading-lead:hover .bw-reading-title{color:#0747ff}
 :global(html #bookingwhale #main-content) #articles a:focus-visible{outline:2px solid #0747ff;outline-offset:6px;border-radius:14px}
-@media(max-width:900px){.bw-reading-body{grid-template-columns:minmax(0,1fr);gap:32px}.bw-reading-photo{flex:none;min-height:0;aspect-ratio:16/9}}
-@media(max-width:767px){:global(html #bookingwhale #main-content) #articles{padding-block:0 64px}:global(html #bookingwhale #main-content) #articles h2{font-size:28px;line-height:1.35}.bw-reading-head{display:block;margin-bottom:24px}:global(html #bookingwhale #main-content) #articles .bw-reading-all{margin-top:8px}.bw-reading-photo{border-radius:20px;aspect-ratio:3/2}.bw-reading-title{font-size:20px}.bw-reading-topic{margin-top:16px;font-size:13px}}
+@media(max-width:900px){.bw-reading-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.bw-reading-title{font-size:20px}}
+@media(max-width:700px){.bw-reading-body{grid-template-columns:minmax(0,1fr);gap:32px}.bw-reading-photo{flex:none;min-height:0;aspect-ratio:3/2}}
+@media(max-width:767px){:global(html #bookingwhale #main-content) #articles{padding-block:0 64px}:global(html #bookingwhale #main-content) #articles h2{font-size:28px;line-height:1.35}.bw-reading-head{display:block;margin-bottom:24px}:global(html #bookingwhale #main-content) #articles .bw-reading-all{margin-top:8px}.bw-reading-photo{border-radius:20px}.bw-reading-title{font-size:20px}.bw-reading-topic{margin-top:16px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.bw-reading-photo img{transition:none}.bw-reading-lead:hover img{transform:none}}
 </style>
