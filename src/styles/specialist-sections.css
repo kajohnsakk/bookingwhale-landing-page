@@ -53,9 +53,9 @@
   .sx-closing-button{grid-row:3;margin:28px 40px 48px}
 }
 @media(max-width:640px){
-  .sx-hero-setup:lang(en){display:flex;flex-direction:column;gap:6px}
-  .sx-hero-setup:lang(en) ul{flex-direction:column;align-items:center}
-  .sx-hero-setup:lang(en) li:not(:last-child)::after{display:none}
+  .sx-hero-setup:lang(en),.sx-hero-setup:lang(zh){display:flex;flex-direction:column;gap:6px}
+  .sx-hero-setup:lang(en) ul,.sx-hero-setup:lang(zh) ul{flex-direction:column;align-items:center}
+  .sx-hero-setup:lang(en) li:not(:last-child)::after,.sx-hero-setup:lang(zh) li:not(:last-child)::after{display:none}
 }
 @media(max-width:600px){
   .sx-hero{padding-top:16px}

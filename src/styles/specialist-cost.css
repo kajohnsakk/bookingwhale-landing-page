@@ -11,7 +11,7 @@
 .sx-cost-field-top label{font-weight:500}
 .sx-cost-input{display:flex;flex:none;align-items:center;gap:8px;width:168px;height:44px;padding:0 12px 0 8px;border:1px solid #d9d9d9;border-radius:10px;background:#fff}
 .sx-cost-input input{width:100%;min-width:0;padding:0;border:0;outline:0;background:none;font:inherit;font-size:17px;font-weight:600;text-align:right;color:var(--sx-ink)}
-.sx-cost-input span{font-size:14px;color:var(--sx-muted)}
+.sx-cost-input span{white-space:nowrap;font-size:14px;color:var(--sx-muted)}
 .sx-cost-input:focus-within{border-color:var(--sx-blue)}
 .sx-cost-input:has(input[aria-invalid=true]){border-color:#b42318}
 .sx-cost-input:focus-within:has(input[aria-invalid=true]){outline:2px solid #b42318;outline-offset:2px}

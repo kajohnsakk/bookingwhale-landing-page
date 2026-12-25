@@ -17,6 +17,7 @@
 .sx-proof-rows div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;border-bottom:1px solid var(--sx-line)}
 .sx-proof-rows dt{flex:none}
 .sx-proof-rows dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;text-wrap:balance}
+.sx-proof-rows dd:lang(zh){word-break:keep-all}
 .sx-proof-extra{margin-top:28px;color:var(--sx-muted)}
 .sx-page .sx-proof-extra-heading{font-size:13px;font-weight:600}
 .sx-page .sx-proof-extra-label{margin-top:12px;font-size:15px}

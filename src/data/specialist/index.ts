@@ -34,7 +34,7 @@ export const specialistUi: Record<'th' | 'en' | 'zh', { pause: string; resume: s
     sampleLabel: '示例数据',
     readMore: '查看详情',
     seeSetup: '查看此设置',
-    otherBusinesses: '查看其他行业的预约方式',
-    furtherReading: '了解更多',
+    otherBusinesses: '查看其他行业',
+    furtherReading: '延伸阅读',
   },
 };
