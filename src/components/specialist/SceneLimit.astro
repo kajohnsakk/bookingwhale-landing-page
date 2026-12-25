@@ -1,0 +1,32 @@
+---
+import SceneCount from './SceneCount.astro';
+import SceneCustomer from './SceneCustomer.astro';
+import SceneStaff from './SceneStaff.astro';
+import { limitMotion, seconds } from './scene-motion';
+import type { Scene, SpecialistPhoto } from '../../data/specialist/types';
+interface Props { scene: Extract<Scene, { kind: 'limit' }>; photo: SpecialistPhoto }
+const { scene, photo } = Astro.props;
+const { settings } = scene;
+const motion = limitMotion(scene.max);
+const press = `--sf-at:${seconds(motion.at - .2)};--sf-gap:${seconds(motion.gap)};--sf-steps:${motion.steps}`;
+---
+<SceneCustomer {photo} title={scene.screenTitle} button={scene.button}>
+  <span class="sf-line sf-line-hint"></span>
+  <span class="sf-stepper">
+    <span class="sf-step"><span class="sf-fade" style={`--sf-at:${seconds(motion.at)};--sf-time:.3s;--sf-from:.3`}>−</span></span>
+    <span class="sf-step-number"><SceneCount {motion} /></span>
+    <span class="sf-step sf-press" style={press}><span class="sf-step-full sf-fade" style={`--sf-at:${seconds(motion.full)};--sf-time:.3s;--sf-from:1`}>+</span></span>
+  </span>
+  <span class="sf-message sf-fade" style={`--sf-at:${seconds(motion.full + .25)}`}>{scene.message}</span>
+</SceneCustomer>
+<SceneStaff title={settings.heading} tag={settings.day}>
+  <div class="sf-settings">
+    <span class="sf-round-time">{settings.time}</span>
+    <span class="sf-toggle">{settings.toggle}</span>
+    <span class="sf-fields">
+      <span class="sf-field">{settings.minLabel}<span class="sf-input sf-input-number">{settings.min}</span></span>
+      <span class="sf-field">{settings.maxLabel}<span class="sf-input sf-input-number">{scene.max}</span></span>
+    </span>
+    <span class="sf-field"><span>{settings.messageLabel} <span class="sf-optional">{settings.optional}</span></span><span class="sf-input sf-input-message">{scene.message}</span></span>
+  </div>
+</SceneStaff>

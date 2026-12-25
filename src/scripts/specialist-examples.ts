@@ -6,6 +6,7 @@ export function registerExamples(root: HTMLElement): Stage {
   const tiles = all<HTMLButtonElement>('.sf-tile');
   const layers = [all('.sf-scene'), all('.sf-about-item')];
   const about = find('.sf-about');
+  const contexts = all('.sf-context');
   const button = find<HTMLButtonElement>('.sf-play');
   const { pause = '', resume = '', replay = '' } = find('.sf-control').dataset;
   let current = 0;
@@ -41,6 +42,7 @@ export function registerExamples(root: HTMLElement): Stage {
     choosing = false;
   };
 
+  layers[1].forEach((item, index) => item.replaceChildren(...contexts[index].cloneNode(true).childNodes));
   tiles.forEach((tile, index) => {
     tile.disabled = false;
     tile.addEventListener('click', () => choose(index));

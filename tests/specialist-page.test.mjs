@@ -73,6 +73,16 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       assert.deepEqual(repeated(photos), []);
       assert.deepEqual(photos.filter(photo => photosIn(main).filter(item => item === photo).length > 1), []);
     });
+    test(`${locale} ${slug} lists each example once with its setup`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const examples = findAll(main, node => attribute(node, 'id') === 'business-scenarios')[0];
+      const { items } = specialistPages[slug].copy[locale].examples;
+      const lineText = line => typeof line === 'string' ? line : line.map(part => part.nowrap ?? part).join('');
+      assert.deepEqual(byTag(examples, 'h3').map(textOf), items.map(item => item.title));
+      assert.deepEqual(byTag(examples, 'details').map(node => byTag(node, 'p').map(textOf)), items.map(item => [item.summary, lineText(item.setup), item.outcome]));
+      for (const { context } of items) assert.equal(textOf(examples).split(lineText(context)).length, 2);
+      assert.ok(byClass(examples, 'sf-about-item').every(node => !textOf(node)));
+    });
     test(`${locale} ${slug} links every other business, nearby first`, () => {
       const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
       const nearby = businessPages[slug].nearby ?? [];

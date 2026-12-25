@@ -10,10 +10,9 @@ export type Scene =
   | ({ kind: 'groups'; selected: 0 | 1 } & Rounds)
   | { kind: 'limit'; screenTitle: string; max: number; message: string; button: string; settings: LimitSettings; float: Float };
 export type ExampleItem = { tile: [string, string]; tileJoin: string; srText: string; title: string; context: Line; summary: string; setup: Line; outcome: string; scene: Scene };
-export type ExampleStage = Pick<ExampleItem, 'tile' | 'tileJoin' | 'srText'> & { scene: Pick<Scene, 'kind' | 'screenTitle'> };
 export type SpecialistCopy = {
   hero: { kicker: string; title: Line; accent: Line; sub: string[]; setupLabel: string; setup: string[]; cta: string; secondary: string };
-  examples: { title: string; body: Line; items: [ExampleStage, ExampleStage, ExampleStage] };
+  examples: { title: string; body: Line; items: [ExampleItem, ExampleItem, ExampleItem] };
   prep: { title: string; items: [string, Line][] };
   faq: { title: Line; items: [string, string][] };
   closing: { title: string; body: Line; note: Line; photoAlt: string };

@@ -19,7 +19,7 @@ const contactHref = `${prefix}/contact/?business=${slug}`;
 ---
 <div class="sx-page">
   <SpecialistHeroCopy copy={copy.hero} {contactHref} />
-  <SpecialistExamples copy={copy.examples} photos={data.photos.examples} sampleLabel={ui.sampleLabel} labels={ui} />
+  <SpecialistExamples copy={copy.examples} photos={data.photos.examples} sampleLabel={ui.sampleLabel} seeSetup={ui.seeSetup} labels={ui} />
   <SpecialistPrep copy={copy.prep} />
   <SpecialistFaq copy={copy.faq} />
   <SpecialistClosing copy={copy.closing} photo={data.photos.closing} photoLabel={ui.photoLabel} cta={copy.hero.cta} {contactHref} />

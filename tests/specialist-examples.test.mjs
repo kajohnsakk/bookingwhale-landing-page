@@ -35,10 +35,12 @@ const setup = ({ reduced = false } = {}) => {
   observers.length = 0;
   const root = element();
   const [tiles, scenes, items] = [0, 1, 2].map(() => [element(), element(), element()]);
+  const contexts = ['a', 'b', 'c'].map(text => ({ cloneNode: () => ({ childNodes: [text] }) }));
+  items.forEach(item => { item.replaceChildren = (...nodes) => { item.nodes = nodes; }; });
   const label = { textContent: '' };
   const button = Object.assign(element(), { querySelector: () => label });
   const about = element();
-  const groups = { '.sf-tile': tiles, '.sf-scene': scenes, '.sf-about-item': items };
+  const groups = { '.sf-tile': tiles, '.sf-scene': scenes, '.sf-about-item': items, '.sf-context': contexts };
   const single = { '.sf-about': about, '.sf-play': button, '.sf-control': { dataset: { pause: 'Pause', resume: 'Resume', replay: 'Replay' } }, '.sf-frame': element() };
   const progress = { animationName: 'sf-progress', currentTime: 0 };
   Object.assign(root, { querySelectorAll: selector => groups[selector], querySelector: selector => single[selector], getAnimations: () => [progress] });
@@ -54,7 +56,7 @@ const setup = ({ reduced = false } = {}) => {
   };
   const scroll = top => [...observers].forEach(observer => observer.callback([{ boundingClientRect: { top, bottom: top + 500, height: 500 } }]));
   const end = (target = tiles[shown() - 1], animationName = 'sf-progress') => root.emit('animationend', { animationName, target });
-  return { tiles, button, label, about, progress, stage, shown, scroll, end };
+  return { tiles, items, button, label, about, progress, stage, shown, scroll, end };
 };
 
 test('the examples wait until they are seen, play 1, 2, 3 once and hold the third', () => {
@@ -71,6 +73,10 @@ test('the examples wait until they are seen, play 1, 2, 3 once and hold the thir
   end();
   assert.deepEqual([stage.state(), shown()], ['end', 3]);
   assert.equal(about.attributes['aria-live'], undefined);
+});
+
+test('the panel takes its descriptions from the list', () => {
+  assert.deepEqual(setup().items.map(item => item.nodes), [['a'], ['b'], ['c']]);
 });
 
 test('choosing a tile plays only that scene from any state', () => {
