@@ -27,7 +27,7 @@ Use Reggu’s exact responsive marketing font-size formulas from TYPOGRAPHY_REFE
 These exceptions apply only to pages with `layout: 'specialist'`, such as `/businesses/omakase/`. They follow the design approved on 25 December 2026. The rules above still apply to every other page.
 
 - Product screens may be mockups drawn in HTML instead of component captures. Label them as sample data, in the words set by `specialistUi.sampleLabel` or the page's mockup note, and use a fictional business and fictional guests.
-- The hero and the examples may sit in a framed stage with floating cards over a photo. Label photos as illustrative in the proof and closing sections.
+- The hero and the examples may sit in a framed stage with floating cards over a photo. Label photos as illustrative in the proof and closing sections. Floating cards may use a soft shadow, and photos and the stage grid may use a fade.
 - A stage may show one pause, resume or replay button. It plays once, one stage at a time, then holds its final frame.
 - Animate only transform and opacity. The page is served as its final frames, so it is complete without JavaScript and with reduced motion.
 - Use one accent colour, `#0747ff`.
