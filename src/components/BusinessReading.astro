@@ -6,11 +6,10 @@ const { slug } = Astro.props;
 ---
 <section class="restaurant-section business-reading" aria-labelledby="business-reading-title">
   <h2 id="business-reading-title">บทความที่เกี่ยวข้อง</h2>
-  <ReadingList slugs={businessReading[slug]} />
+  <ReadingList slugs={businessReading[slug]} wide />
 </section>
 <style>
-.restaurant-page .business-reading,.business-reading{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:start}
-:global(.restaurant-page) .business-reading h2{margin:12px 0 0}
-@media(max-width:1023px){.restaurant-page .business-reading,.business-reading{gap:32px}}
-@media(max-width:767px){.restaurant-page .business-reading,.business-reading{grid-template-columns:minmax(0,1fr);gap:24px}:global(.restaurant-page) .business-reading h2{margin:0}}
+:global(.restaurant-page) .business-reading{display:block}
+:global(.restaurant-page) .business-reading h2{margin:0 0 32px}
+@media(max-width:767px){:global(.restaurant-page) .business-reading h2{margin-bottom:24px}}
 </style>

@@ -11,8 +11,8 @@ export const reading = {
 export type ReadingSlug = keyof typeof reading;
 
 export const homeReading: ReadingSlug[] = [
-  'line-oa-booking-guide',
   'convert-walk-in-to-recurring-bookings',
+  'line-oa-booking-guide',
   'board-game-cafe-booking-system',
   'yoga-studio-booking-system',
   'nail-salon-booking-system',
