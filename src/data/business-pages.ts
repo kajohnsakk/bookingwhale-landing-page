@@ -139,7 +139,7 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
     category: 'dining',
     article: 'deposit-policy-booking-business',
     nav: { icon: 'utensils', label: 'โอมากาเสะ' },
-    nearby: ['food-beverage'],
+    nearby: ['chefs-table', 'food-beverage'],
     th: {
       name: 'โอมากาเสะ',
       title: 'ระบบจองร้านโอมากาเสะผ่าน LINE OA พร้อมรับมัดจำ',
@@ -150,6 +150,24 @@ const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout'
       name: 'Omakase',
       title: 'Omakase Reservation System with Deposits',
       description: 'An omakase reservation system on your LINE OA. Open lunch and dinner seatings, cap seats per round, take deposits at booking and collect allergy details.',
+      related: 'Deposit policy guide (Thai)',
+    },
+  },
+  'chefs-table': {
+    category: 'dining',
+    article: 'deposit-policy-booking-business',
+    nav: { icon: 'utensils', label: 'เชฟเทเบิล' },
+    nearby: ['omakase'],
+    th: {
+      name: 'เชฟเทเบิล',
+      title: "ระบบจอง Chef's Table ผ่าน LINE OA รับชำระตอนจอง",
+      description: "ระบบจอง Chef's Table ผ่าน LINE OA ของร้าน เปิดรับหนึ่งกลุ่มต่อรอบ ชำระเต็มจำนวนหรือมัดจำตอนจอง และเก็บข้อจำกัดอาหารของทั้งกลุ่มไว้ในรายละเอียดการจอง",
+      related: 'แนวทางตั้งกติกามัดจำสำหรับธุรกิจรับจอง',
+    },
+    en: {
+      name: "Chef's Table",
+      title: "Chef's Table Booking System with Prepayment",
+      description: "A chef's table booking system on your LINE OA. Take one party per seating, collect payment or a deposit at booking, and note the group's dietary needs.",
       related: 'Deposit policy guide (Thai)',
     },
   },

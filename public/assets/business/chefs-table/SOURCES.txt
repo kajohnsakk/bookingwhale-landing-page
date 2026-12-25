@@ -1,0 +1,40 @@
+Chef's table page images, added 2026-12-26.
+Placeholder, photo not chosen yet.
+Every file below is a plain grey image generated for this page. No third-party photograph is included.
+Replace each file with a licensed photo of the same name and size, then record its photographer, source and license here.
+
+chef-pass-640 / chef-pass-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Hero
+Size: 960x412
+Wanted photo: A chef finishing a plate at the pass, facing one table of guests, warm kitchen light, wide crop
+
+tasting-640 / tasting-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Booking details section
+Size: 960x1200
+Wanted photo: A small tasting course on a dark plate with the chef's hands in frame, vertical crop
+
+kitchen-table-640 / kitchen-table-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Example 1
+Size: 960x502
+Wanted photo: One long table set for a group in front of an open kitchen, before guests arrive
+
+menu-pairing-640 / menu-pairing-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Example 2
+Size: 960x502
+Wanted photo: Two different tasting courses side by side on one table, no wine or labels in focus
+
+calendar-prep-640 / calendar-prep-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Example 3
+Size: 960x502
+Wanted photo: A chef writing a menu or prep list at a kitchen counter
+
+closing-640 / closing-960 (.avif, .webp)
+Status: Placeholder, photo not chosen yet
+Used in: Closing card
+Size: 960x605
+Wanted photo: A group of friends seated at one table while a chef serves the first course
