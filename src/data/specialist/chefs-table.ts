@@ -275,7 +275,7 @@ const en: SpecialistCopy = {
       capacity: 1,
       before: 0,
       after: 1,
-      unit: 'booking',
+      unit: 'party',
       free: { before: '', after: ' left', available: 'Available', full: 'Fully Booked' },
       guests: [{ initial: 'D', name: 'Daniel Carter', phone: '086-xxx-7140', count: '6 guests' }],
     },
