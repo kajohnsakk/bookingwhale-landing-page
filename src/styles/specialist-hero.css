@@ -103,6 +103,7 @@
 }
 @media(max-width:600px){
   .sx-page .hx-figure{margin-top:56px}
+  .hx-visual{height:auto}
   .hx-frame{height:calc(min(512.96px,(100cqw - 34px)*458/268) + 48px);padding:8px}
   .hx-panels{--hx-scale:1;display:block;top:12px;width:268px;height:458px;margin-left:-134px;transform-origin:50% 0;transform:scale(var(--hx-scale))}
   .hx-panel{position:absolute;inset:0 auto auto 0;width:268px}
@@ -112,8 +113,8 @@
   .hx-count{font-size:44px}
   .hx-name b{font-size:16px}
   .hx-guest{gap:12px;min-height:62px}
-  .hx-message{left:10px;right:10px;width:auto}
-  .hx-caption{gap:14px;margin-top:44px}
+  .hx-message{left:10px;right:10px;top:auto;bottom:calc(100% - 74px);width:auto}
+  .hx-caption{gap:14px;margin-top:37px}
   .hx-caption ol{flex-basis:100%;flex-direction:column;gap:6px}
   .hx-caption .sx-label{flex-basis:100%;text-align:center}
   @supports(width:1cqw) and (scale:tan(atan2(1px,1px))){.hx-panels{--hx-scale:min(1.12,tan(atan2(100cqw - 34px,268px)))}}
