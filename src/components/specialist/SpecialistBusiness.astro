@@ -1,7 +1,10 @@
 ---
 import '../../styles/specialist-base.css';
 import '../../styles/specialist-sections.css';
+import '../../styles/specialist-proof.css';
 import SpecialistHeroCopy from './SpecialistHeroCopy.astro';
+import SpecialistProof from './SpecialistProof.astro';
+import SpecialistTimeline from './SpecialistTimeline.astro';
 import SpecialistPrep from './SpecialistPrep.astro';
 import SpecialistFaq from './SpecialistFaq.astro';
 import SpecialistClosing from './SpecialistClosing.astro';
@@ -18,8 +21,11 @@ const contactHref = `${prefix}/contact/?business=${slug}`;
 ---
 <div class="sx-page">
   <SpecialistHeroCopy copy={copy.hero} {contactHref} />
+  <SpecialistProof copy={copy.proof} photo={data.photos.proof} avatar={data.avatar} photoLabel={ui.photoLabel} sampleLabel={ui.sampleLabel} />
+  <SpecialistTimeline copy={copy.timeline} readMore={ui.readMore} />
   <SpecialistPrep copy={copy.prep} />
   <SpecialistFaq copy={copy.faq} />
   <SpecialistClosing copy={copy.closing} photo={data.photos.closing} photoLabel={ui.photoLabel} cta={copy.hero.cta} {contactHref} />
   <SpecialistLinks {slug} {locale} {prefix} title={ui.otherBusinesses} readingLabel={ui.furtherReading} reading={copy.reading} />
 </div>
+<script>import '../../scripts/specialist-reveal';</script>

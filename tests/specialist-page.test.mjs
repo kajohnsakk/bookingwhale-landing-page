@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 import { businessSlugs } from '../src/data/business-slugs.mjs';
 import { businessPages } from '../src/data/business-pages.ts';
-import { specialistPages } from '../src/data/specialist/index.ts';
+import { specialistPages, specialistUi } from '../src/data/specialist/index.ts';
 
 const dist = path => new URL(`../dist/${path}`, import.meta.url);
 const attribute = (node, name) => node.attrs?.find(item => item.name === name)?.value;
@@ -20,8 +20,8 @@ const longCopy = (node, outer = []) => {
 const repeated = values => values.filter((value, index) => values.indexOf(value) !== index);
 const hasClass = (node, name) => (attribute(node, 'class') || '').split(/\s+/).includes(name);
 const byClass = (node, name) => findAll(node, item => hasClass(item, name));
-const sectionOrder = ['sx-hero-copy', 'business-value', 'business-scenarios', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
-const requiredSections = ['sx-hero-copy', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
+const sectionOrder = ['sx-hero-copy', 'business-value', 'sx-timeline', 'business-scenarios', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
+const requiredSections = ['sx-hero-copy', 'business-value', 'sx-timeline', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
 const sectionOf = node => sectionOrder.find(name => attribute(node, 'id') === name || hasClass(node, name));
 const locales = [['th', ''], ['en', 'en/'], ['zh', 'zh/']];
 
@@ -56,6 +56,24 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       const hrefs = name => byClass(main, name).flatMap(node => byTag(node, 'a')).map(node => attribute(node, 'href'));
       assert.deepEqual(hrefs('sx-hero-copy'), [contact, '#business-scenarios']);
       assert.deepEqual(hrefs('sx-closing'), [contact]);
+    });
+    test(`${locale} ${slug} proof and timeline are complete without motion`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const { proof, timeline } = specialistPages[slug].copy[locale];
+      const [value] = findAll(main, node => attribute(node, 'id') === 'business-value');
+      assert.equal(byTag(value, 'h2').length, 1);
+      assert.ok(textOf(value).includes(specialistUi[locale].photoLabel));
+      assert.ok(textOf(value).includes(proof.card.extraValue));
+      const [section] = byClass(main, 'sx-timeline');
+      const stops = byTag(section, 'li');
+      assert.equal(stops.length, 4);
+      assert.deepEqual(stops.map(stop => byTag(stop, 'h3').map(textOf)), timeline.stops.map(stop => [stop.title]));
+      assert.deepEqual(stops.map(stop => hasClass(stop, 'sx-timeline-active')), timeline.stops.map((_, index) => index === timeline.active));
+      const { readMore } = specialistUi[locale];
+      assert.deepEqual(byTag(section, 'summary').map(node => attribute(node, 'aria-label')), timeline.stops.filter(stop => stop.more).map(stop => `${readMore}: ${stop.title}`));
+      assert.ok(byTag(section, 'p').some(node => textOf(node) === timeline.planNote));
+      assert.ok(textOf(section).includes(timeline.phone.message));
+      for (const name of ['is-wait', 'is-run']) assert.deepEqual(byClass(main, name), []);
     });
     test(`${locale} ${slug} links every other business, nearby first`, () => {
       const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
