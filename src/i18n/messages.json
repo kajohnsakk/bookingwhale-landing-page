@@ -3010,5 +3010,9 @@
   "ระบบจองคิวออนไลน์": {
     "en": "Online booking system",
     "zh": "在线预订系统"
+  },
+  "ดูวิธีเก็บมัดจำตอนจอง": {
+    "en": "See how booking deposits work",
+    "zh": "了解预订订金的收取方式"
   }
 }
