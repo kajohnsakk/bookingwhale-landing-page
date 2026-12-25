@@ -875,10 +875,6 @@
     "en": "Can I use my existing LINE OA?",
     "zh": "可以使用现有的 LINE OA 吗？"
   },
-  "ใช้ LINE OA เดิมพาลูกค้าเข้าหน้าจองได้ ทีมงานจะช่วยตรวจสอบการเชื่อมต่อ ส่วนคุณดูและจัดการการจองผ่านระบบร้าน": {
-    "en": "Yes. Use your existing LINE OA to send customers to your booking page. We will help check the connection, while you manage bookings in your business dashboard.",
-    "zh": "可以。通过现有的 LINE OA 引导客户进入预订页面。我们协助检查连接，你通过商家后台管理预订。"
-  },
   "ลูกค้าจองแล้ว ร้านจัดการอย่างไร?": {
     "en": "What happens after a customer books?",
     "zh": "客户预订后，商家如何管理？"
@@ -898,10 +894,6 @@
   "มีค่าใช้จ่ายเท่าไหร่ และทดลองใช้ได้ไหม?": {
     "en": "How much does it cost? Is there a trial?",
     "zh": "费用是多少？可以试用吗？"
-  },
-  "เล่ารูปแบบการจองที่ต้องการให้ทีมงานฟัง เราจะสรุปแพ็กเกจ ราคา และเงื่อนไขทดลองใช้ที่พร้อมให้บริการก่อนคุณตัดสินใจ": {
-    "en": "Tell us what you need. We will explain the available plans, pricing and trial terms before you decide.",
-    "zh": "告诉我们你的需求。我们会在你决定前说明可选套餐、价格和试用条件。"
   },
   "ให้ลูกค้าจองง่าย": {
     "en": "Easy for customers.",
@@ -2982,5 +2974,37 @@
   "จังหวัด": {
     "en": "provinces",
     "zh": "个府"
+  },
+  "Booking Whale คืออะไร?": {
+    "en": "What is Booking Whale?",
+    "zh": "Booking Whale 是什么？"
+  },
+  "Booking Whale คือระบบจองออนไลน์สำหรับธุรกิจในไทย ลูกค้าเลือกวันเวลาและจองเองผ่าน LINE OA ของร้าน ร้านดูการจอง ข้อมูลลูกค้า และการชำระเงินได้ในที่เดียว": {
+    "en": "Booking Whale is an online booking system for businesses in Thailand. Customers pick a date and time and book through your LINE OA. You see bookings, customer details and payments in one place.",
+    "zh": "Booking Whale 是面向泰国商家的在线预订系统。客户通过商家的 LINE OA 自行选择日期和时间并完成预订，商家可在同一平台查看预订、客户资料和付款情况。"
+  },
+  "ลูกค้าต้องโหลดแอปไหม?": {
+    "en": "Do customers need to download an app?",
+    "zh": "客户需要下载应用吗？"
+  },
+  "ไม่ต้อง ลูกค้าเปิดหน้าจองจาก LINE OA ของร้าน เข้าสู่ระบบด้วยบัญชี LINE แล้วเลือกวันเวลาที่ต้องการ": {
+    "en": "No. Customers open the booking page from your LINE OA, sign in with LINE and choose a date and time.",
+    "zh": "不需要。客户从商家的 LINE OA 打开预订页面，用 LINE 登录后即可选择日期和时间。"
+  },
+  "เก็บมัดจำตอนจองได้ไหม?": {
+    "en": "Can I take a deposit when customers book?",
+    "zh": "可以在预订时收取订金吗？"
+  },
+  "ได้ ตั้งเป็นจำนวนคงที่ ต่อคน เป็นเปอร์เซ็นต์ หรือเต็มจำนวน ลูกค้าแนบสลิปโอนในหน้าจอง การตรวจสลิปอัตโนมัติและการรับชำระออนไลน์ใช้ได้ตามแพ็กเกจ": {
+    "en": "Yes. Set a fixed amount, an amount per person, a percentage or full payment. Customers attach a transfer slip on the booking page. Automatic slip checks and online payments depend on your plan.",
+    "zh": "可以。可设置固定金额、按人数、按百分比或全额收取。客户在预订页面上传转账凭证。自动核对凭证和在线支付视套餐而定。"
+  },
+  "ราคาขึ้นกับแพ็กเกจและฟีเจอร์ที่ร้านใช้ ทีมงานจะสรุปราคาและเงื่อนไขทดลองใช้ก่อนคุณตัดสินใจ": {
+    "en": "Pricing depends on your plan and the features you use. We will explain the price and trial terms before you decide.",
+    "zh": "费用取决于套餐和使用的功能。我们会在你决定前说明价格和试用条件。"
+  },
+  "ใช้ได้ ลูกค้าเปิดหน้าจองจาก LINE OA เดิมของร้าน ทีมงานช่วยตรวจสอบการเชื่อมต่อก่อนเริ่มใช้": {
+    "en": "Yes. Customers open your booking page from the LINE OA you already have. We help check the connection before you start.",
+    "zh": "可以。客户从你现有的 LINE OA 打开预订页面。开始使用前，我们会协助检查连接。"
   }
 }

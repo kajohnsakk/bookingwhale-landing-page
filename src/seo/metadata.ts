@@ -4,6 +4,7 @@ export const seoCopy = {
   en: {
     title: 'LINE OA Booking System in Thailand | Booking Whale',
     description: 'Let customers book tables, classes and services through LINE OA. Manage availability, bookings and customer history in one place. Get started with Booking Whale.',
+    about: 'Booking Whale is an online booking system for businesses in Thailand. Customers pick a date and time and book through your LINE OA. You see bookings, customer details and payments in one place.',
     imageAlt: 'Booking Whale: online booking through LINE OA and a dashboard for your business',
     language: 'en',
     ogLocale: 'en_US',
@@ -11,6 +12,7 @@ export const seoCopy = {
   th: {
     title: 'ระบบจองคิวผ่าน LINE OA สำหรับธุรกิจ | Booking Whale',
     description: 'ระบบจองคิวผ่าน LINE OA สำหรับร้านอาหาร คลาส และธุรกิจบริการ ให้ลูกค้าเลือกวันเวลาเอง พร้อมจัดการรอบว่าง รายการจอง และประวัติลูกค้าในที่เดียว',
+    about: 'Booking Whale คือระบบจองออนไลน์สำหรับธุรกิจในไทย ลูกค้าเลือกวันเวลาและจองเองผ่าน LINE OA ของร้าน ร้านดูการจอง ข้อมูลลูกค้า และการชำระเงินได้ในที่เดียว',
     imageAlt: 'Booking Whale ระบบจองผ่าน LINE OA และหน้าจัดการการจองสำหรับธุรกิจ',
     language: 'th',
     ogLocale: 'th_TH',
@@ -18,11 +20,12 @@ export const seoCopy = {
   zh: {
     title: 'Booking Whale | LINE OA 在线预订系统',
     description: '通过 LINE OA 接受餐桌、课程及服务预订，让客户自主选择日期和时间。在同一平台管理可预约时段、预订记录及客户历史。开始使用 Booking Whale。',
+    about: 'Booking Whale 是面向泰国商家的在线预订系统。客户通过商家的 LINE OA 自行选择日期和时间并完成预订，商家可在同一平台查看预订、客户资料和付款情况。',
     imageAlt: 'Booking Whale：通过 LINE OA 在线预订，在商家后台集中管理预订',
     language: 'zh-Hans',
     ogLocale: 'zh_CN',
   },
-} satisfies Record<Locale, { title: string; description: string; imageAlt: string; language: string; ogLocale: string }>;
+} satisfies Record<Locale, { title: string; description: string; about: string; imageAlt: string; language: string; ogLocale: string }>;
 
 export function buildSeo(site: URL, locale: Locale, overrides: { title?: string; description?: string } = {}) {
   const copy = { ...seoCopy[locale], title: overrides.title ?? seoCopy[locale].title, description: overrides.description ?? seoCopy[locale].description };
@@ -40,6 +43,7 @@ export function buildSeo(site: URL, locale: Locale, overrides: { title?: string;
         name: 'Booking Whale',
         alternateName: 'BookingWhale',
         url: home,
+        description: copy.about,
         logo: new URL('/assets/bookingwhale-logo.png', site).href,
         email: 'info@bookingwhale.co',
         telephone: '+66-97-016-6045',
