@@ -182,17 +182,34 @@ test('a reveal plays and finishes a hero that is mostly off screen', async () =>
   }
 });
 
-test('a reveal plays next to a hero that has ended or examples that run', async () => {
+test('a reveal plays next to a hero that has ended', async () => {
   const { stage, reveal, scroll } = await setup();
   const hero = stage('finish');
-  const examples = stage('pause');
-  for (const item of [hero, examples]) item.visual.rect = { top: 0, height: 300, bottom: 300 };
   hero.control.play();
-  examples.control.play();
+  hero.control.finish();
+  hero.visual.rect = { top: 0, height: 300, bottom: 300 };
   const proof = reveal();
   scroll(proof.visual, 500, 300);
   assert.deepEqual(proof.root.classes, ['is-run']);
-  assert.deepEqual([hero.control.state(), examples.control.state()], ['end', 'run']);
+});
+
+test('a reveal and the examples never move together', async () => {
+  const { stage, reveal, scroll } = await setup();
+  const examples = stage('pause');
+  const [running, waiting, late] = [reveal(), reveal(), reveal()];
+  scroll(running.visual, 500, 300);
+  assert.deepEqual(running.root.classes, ['is-run']);
+  scroll(examples.visual, 100, 300);
+  assert.equal(examples.control.state(), 'run');
+  assert.deepEqual(running.root.classes, ['is-end']);
+  assert.deepEqual(waiting.root.classes, ['is-wait']);
+  scroll(waiting.visual, 500, 300);
+  assert.deepEqual(waiting.root.classes, ['is-end']);
+  assert.equal(examples.control.state(), 'run');
+  examples.control.pause();
+  scroll(late.visual, 500, 300);
+  assert.deepEqual(late.root.classes, ['is-run']);
+  assert.equal(examples.control.state(), 'paused');
 });
 
 test('the observer reports at 30 and 40 percent and at least every 2.5 percent', async () => {
