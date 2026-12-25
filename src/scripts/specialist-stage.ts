@@ -11,19 +11,22 @@ type StageOptions = {
 const stateClasses = { wait: 'is-wait', run: 'is-run', paused: 'is-paused', end: 'is-end' };
 const thresholds = Array.from({ length: 41 }, (_, index) => index / 40);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const stages: { stage: Stage; onYield: StageOptions['onYield'] }[] = [];
+const stages: { stage: Stage; visual: HTMLElement; onYield: StageOptions['onYield'] }[] = [];
 
 const canMove = () => 'IntersectionObserver' in window && !reducedMotion.matches;
 
 const cssAnimations = (root: HTMLElement) => root.getAnimations({ subtree: true }).filter(animation => 'animationName' in animation);
 
+const isSeen = ({ top, bottom, height }: DOMRectReadOnly, ratio: number) => {
+  const visible = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+  return visible > 0 && (visible >= height * ratio || visible >= window.innerHeight / 2);
+};
+
 const watchVisual = (visual: HTMLElement, ratio: number, onSeen: () => void, onPassed: () => void) => {
   const check = (entries: IntersectionObserverEntry[]) => {
-    const { top, bottom, height } = entries[entries.length - 1].boundingClientRect;
-    const screen = window.innerHeight;
-    const visible = Math.min(bottom, screen) - Math.max(top, 0);
-    if (bottom <= 0) onPassed();
-    else if (visible > 0 && (visible >= height * ratio || visible >= screen / 2)) onSeen();
+    const rect = entries[entries.length - 1].boundingClientRect;
+    if (rect.bottom <= 0) onPassed();
+    else if (isSeen(rect, ratio)) onSeen();
   };
   const observers = [
     new IntersectionObserver(check, { threshold: thresholds }),
@@ -77,7 +80,7 @@ export function registerStage(root: HTMLElement, { visual, button, labels, onYie
   };
   const playback = createPlayback(root, visual, .4, play, showButton);
   const stage: Stage = { play, pause, finish: playback.finish, state: playback.state };
-  stages.push({ stage, onYield });
+  stages.push({ stage, visual, onYield });
   button.addEventListener('click', () => {
     if (playback.state() === 'run') pause();
     else play();
@@ -88,7 +91,12 @@ export function registerStage(root: HTMLElement, { visual, button, labels, onYie
 
 export function registerReveal(root: HTMLElement, visual: HTMLElement): void {
   const start = () => {
-    for (const other of stages) if (other.onYield === 'finish') other.stage.finish();
+    const heroes = stages.filter(({ stage, onYield }) => onYield === 'finish' && !['still', 'end'].includes(stage.state()));
+    if (heroes.some(({ visual }) => isSeen(visual.getBoundingClientRect(), .4))) {
+      playback.finish();
+      return;
+    }
+    heroes.forEach(({ stage }) => stage.finish());
     playback.set('run');
     void Promise.allSettled(cssAnimations(root).map(animation => animation.finished)).then(playback.finish);
   };
