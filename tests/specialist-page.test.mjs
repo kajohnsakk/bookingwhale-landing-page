@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'parse5';
 import { businessSlugs } from '../src/data/business-slugs.mjs';
+import { businessPages } from '../src/data/business-pages.ts';
 import { specialistPages } from '../src/data/specialist/index.ts';
 
 const dist = path => new URL(`../dist/${path}`, import.meta.url);
@@ -17,6 +18,11 @@ const longCopy = (node, outer = []) => {
   return [...(counted ? [text] : []), ...(node.childNodes || []).flatMap(child => longCopy(child, counted ? [...outer, text] : outer))];
 };
 const repeated = values => values.filter((value, index) => values.indexOf(value) !== index);
+const hasClass = (node, name) => (attribute(node, 'class') || '').split(/\s+/).includes(name);
+const byClass = (node, name) => findAll(node, item => hasClass(item, name));
+const sectionOrder = ['sx-hero-copy', 'business-value', 'business-scenarios', 'booking-cost', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
+const requiredSections = ['sx-hero-copy', 'sx-prep', 'business-questions', 'sx-closing', 'sx-links'];
+const sectionOf = node => sectionOrder.find(name => attribute(node, 'id') === name || hasClass(node, name));
 const locales = [['th', ''], ['en', 'en/'], ['zh', 'zh/']];
 
 for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist')) {
@@ -38,6 +44,26 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
       ]).filter(source => source?.startsWith('/assets/'));
       assert.deepEqual(sources.filter(source => !existsSync(dist(source.split(/[?#]/)[0].slice(1)))), []);
       assert.deepEqual(repeated(longCopy(main)), []);
+    });
+    test(`${locale} ${slug} sections follow the approved order`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const sections = findAll(main, sectionOf).map(sectionOf);
+      assert.deepEqual(sections, sectionOrder.filter(name => requiredSections.includes(name) || sections.includes(name)));
+    });
+    test(`${locale} ${slug} hero and closing links are correct`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const contact = `/${prefix}contact/?business=${slug}`;
+      const hrefs = name => byClass(main, name).flatMap(node => byTag(node, 'a')).map(node => attribute(node, 'href'));
+      assert.deepEqual(hrefs('sx-hero-copy'), [contact, '#business-scenarios']);
+      assert.deepEqual(hrefs('sx-closing'), [contact]);
+    });
+    test(`${locale} ${slug} links every other business, nearby first`, () => {
+      const main = byTag(parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8')), 'main')[0];
+      const nearby = businessPages[slug].nearby ?? [];
+      const others = businessSlugs.map(item => item.slug).filter(item => item !== slug && !nearby.includes(item));
+      const links = byClass(main, 'sx-links').flatMap(node => byTag(node, 'aside')).flatMap(node => byTag(node, 'a'));
+      assert.deepEqual(links.map(node => attribute(node, 'href')), [...nearby, ...others].map(item => `/${prefix}businesses/${item}/`));
+      assert.ok(links.every(node => textOf(node).trim()));
     });
   }
 }

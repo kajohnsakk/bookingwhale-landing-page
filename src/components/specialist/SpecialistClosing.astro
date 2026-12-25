@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+import SpecialistText from './SpecialistText.astro';
+import type { SpecialistCopy, SpecialistPhoto } from '../../data/specialist/types';
+interface Props { copy: SpecialistCopy['closing']; photo: SpecialistPhoto; photoLabel: string; cta: string; contactHref: string }
+const { copy, photo, photoLabel, cta, contactHref } = Astro.props;
+const srcset = (format: 'avif' | 'webp') => photo.widths.map(width => `${photo.base}-${width}.${format} ${width}w`).join(', ');
+const sizes = '(max-width: 600px) calc(100vw - 42px), (max-width: 1023px) calc(100vw - 58px), 600px';
+---
+<aside class="sx-closing">
+  <div class="sx-closing-copy">
+    <h2>{copy.title}</h2>
+    <p class="sx-closing-body"><SpecialistText line={copy.body} /></p>
+    <p class="sx-note sx-closing-note"><SpecialistText line={copy.note} /></p>
+  </div>
+  <a class="editorial-button sx-button sx-closing-button" href={contactHref}>{cta}<Icon name="arrow-right" /></a>
+  <div class="sx-closing-photo">
+    <picture>
+      <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+      <img src={`${photo.base}-${photo.widths[photo.widths.length - 1]}.webp`} srcset={srcset('webp')} sizes={sizes} width={photo.width} height={photo.height} alt={copy.photoAlt} style={`object-position:${photo.position}`} loading="lazy" decoding="async" />
+    </picture>
+    <span class="sx-label sx-closing-label">{photoLabel}</span>
+  </div>
+</aside>
