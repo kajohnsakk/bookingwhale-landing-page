@@ -5,7 +5,7 @@ import type { SpecialistCopy, SpecialistPhoto } from '../../data/specialist/type
 interface Props { copy: SpecialistCopy['closing']; photo: SpecialistPhoto; photoLabel: string; cta: string; contactHref: string }
 const { copy, photo, photoLabel, cta, contactHref } = Astro.props;
 const srcset = (format: 'avif' | 'webp') => photo.widths.map(width => `${photo.base}-${width}.${format} ${width}w`).join(', ');
-const sizes = '(max-width: 600px) calc(100vw - 42px), (max-width: 1023px) calc(100vw - 58px), 600px';
+const sizes = '(max-width: 600px) calc(100vw - 42px), (max-width: 1023px) calc(100vw - 58px), 680px';
 ---
 <aside class="sx-closing">
   <div class="sx-closing-copy">
