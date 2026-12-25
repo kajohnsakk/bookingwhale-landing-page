@@ -1,8 +1,12 @@
+import { globSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { languageAlternates } from './src/seo/routes.mjs';
 import { pruneStyles } from './scripts/prune-styles.mjs';
 import { dedupeHtmlStyles } from './scripts/dedupe-styles.mjs';
+
+const unfinished = globSync('public/assets/business/*/SOURCES.txt').filter(file => readFileSync(file, 'utf8').includes('Placeholder, photo not chosen yet'));
+if (process.env.VERCEL_ENV === 'production' && unfinished.length) throw new Error(`Placeholder photos: ${unfinished.join(', ')}`);
 
 export default defineConfig({
   site: process.env.SITE_URL || 'https://bookingwhale.co',
