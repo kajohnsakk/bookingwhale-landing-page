@@ -1,14 +1,16 @@
 ---
+import Icon from './Icon.astro';
 import ReadingCard from './ReadingCard.astro';
 import { homeReading } from '../data/reading';
 ---
 <section class="bw-container bw-section bw-reading" id="articles" aria-labelledby="articles-title">
   <div class="bw-reading-head">
     <div class="bw-heading">
-      <h2 id="articles-title">แนวทางจัดการการจอง</h2>
+      <span class="bw-eyebrow">บทความ</span>
+      <h2 id="articles-title">แนวทาง<em>จัดการการจอง</em></h2>
       <p>วิธีวาง<span class="bw-reading-keep">ระบบจองคิวออนไลน์</span>และ<span class="bw-reading-keep">ระบบนัดหมาย</span>ให้เหมาะกับร้านของคุณ</p>
     </div>
-    <a class="bw-reading-all" href="/blog/">ดูบทความทั้งหมด</a>
+    <a class="bw-reading-all" href="/blog/">ดูบทความทั้งหมด <Icon name="arrow-right" /></a>
   </div>
   <div class="bw-reading-gallery" id="articles-gallery" tabindex="0" role="region" aria-label="บทความแนะนำ">
     <ul style={`--count:${homeReading.length}`}>{homeReading.map(slug => <li><ReadingCard slug={slug} /></li>)}</ul>
@@ -51,21 +53,24 @@ import { homeReading } from '../data/reading';
 .bw-reading-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:40px}
 :global(html #bookingwhale #main-content) #articles .bw-heading{margin:0;max-width:none;text-align:left}
 :global(html #bookingwhale #main-content) #articles h2{margin:0;max-width:none;font-size:clamp(30px,2.6vw,36px);line-height:1.3;letter-spacing:-.02em;text-align:left;color:#1d1d1f}
-:global(html #bookingwhale #main-content) #articles .bw-heading p{max-width:none;margin:12px 0 0;font-size:16px;line-height:1.8;color:#6e6e73;text-align:left}
-:global(html #bookingwhale #main-content) #articles .bw-reading-all{display:inline-flex;flex-shrink:0;align-items:center;min-height:44px;margin:0;color:#0747ff;font-size:16px;font-weight:500;text-decoration:none}
-:global(html #bookingwhale #main-content) #articles .bw-reading-all:hover{text-decoration:underline;text-underline-offset:4px}
+:global(html #bookingwhale #main-content) #articles h2>em{display:inline;font-style:normal;color:#0747ff}
+:global(html #bookingwhale #main-content) #articles .bw-heading p{max-width:none;margin:18px 0 0;font-size:16px;line-height:1.75;color:#6e6e73;text-align:left}
+:global(html #bookingwhale #main-content) #articles .bw-reading-all{display:inline-flex;flex-shrink:0;align-items:center;gap:8px;min-height:44px;margin:0;color:#424245;font-size:16px;font-weight:500;text-decoration:none}
+:global(html #bookingwhale #main-content) #articles .bw-reading-all:hover{color:#0747ff}
+.bw-reading-all :global(svg){width:16px;height:16px}
 .bw-reading-keep{white-space:nowrap}
 .bw-reading-gallery{margin-inline:calc(50% - 50vw);overflow-x:auto;scroll-padding-inline:var(--edge,24px);overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:4px}
 .bw-reading-gallery::-webkit-scrollbar{display:none}
-:global(html #bookingwhale #main-content) #articles .bw-reading-gallery ul{--card:372px;--gap:20px;display:flex;gap:var(--gap);box-sizing:border-box;width:calc(var(--card)*var(--count) + var(--gap)*(var(--count) - 1) + var(--edge,24px)*2);margin:0;padding:0 var(--edge,24px);list-style:none}
+:global(html #bookingwhale #main-content) #articles .bw-reading-gallery ul{--gap:24px;--card:calc((100vw - var(--edge,24px)*2 - var(--gap)*2)/3);display:flex;gap:var(--gap);box-sizing:border-box;width:calc(var(--card)*var(--count) + var(--gap)*(var(--count) - 1) + var(--edge,24px)*2);margin:0;padding:0 var(--edge,24px);list-style:none}
 :global(html #bookingwhale #main-content) #articles .bw-reading-gallery li{flex:0 0 var(--card);width:var(--card);margin:0;padding:0;border:0;scroll-snap-align:start}
 .bw-reading-gallery:focus-visible{outline:2px solid #0747ff;outline-offset:-2px}
-.bw-reading-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+.bw-reading-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:28px}
 .bw-reading-nav[hidden]{display:none}
-.bw-reading-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#e8e8ed;color:#1d1d1f;cursor:pointer;transition:background-color .3s,opacity .3s}
-.bw-reading-nav button:hover:not(:disabled){background:#d2d2d7}
+.bw-reading-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #d2d2d7;color:#424245;cursor:pointer;transition:background-color .3s,opacity .3s}
+.bw-reading-nav button:hover:not(:disabled){background:#f5f5f7;color:#1d1d1f}
 .bw-reading-nav button:disabled{opacity:.42;cursor:default}
-.bw-reading-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bw-reading-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 :global(html #bookingwhale #main-content) #articles :is(.bw-reading-all,.bw-reading-nav button):focus-visible{outline:2px solid #0747ff;outline-offset:4px}
-@media(max-width:767px){:global(html #bookingwhale #main-content) #articles{padding-block:0 64px}:global(html #bookingwhale #main-content) #articles h2{font-size:28px;line-height:1.35}.bw-reading-head{display:block;margin-bottom:24px}:global(html #bookingwhale #main-content) #articles .bw-reading-all{margin-top:4px}:global(html #bookingwhale #main-content) #articles .bw-reading-gallery ul{--card:min(300px,calc(100vw - 72px));--gap:16px}.bw-reading-nav{margin-top:16px}}
+@media(max-width:1023px){:global(html #bookingwhale #main-content) #articles .bw-reading-gallery ul{--card:calc((100vw - var(--edge,24px)*2 - var(--gap))/2)}}
+@media(max-width:767px){:global(html #bookingwhale #main-content) #articles{padding-block:0 64px}:global(html #bookingwhale #main-content) #articles h2{font-size:28px;line-height:1.35}.bw-reading-head{display:block;margin-bottom:24px}:global(html #bookingwhale #main-content) #articles .bw-reading-all{margin-top:4px}:global(html #bookingwhale #main-content) #articles .bw-reading-gallery ul{--gap:20px;--card:min(320px,calc((100vw - var(--edge,24px)*2 - var(--gap))/1.1))}.bw-reading-nav{margin-top:16px}}
 </style>
