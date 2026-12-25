@@ -2,7 +2,7 @@ import { localePath, locales, type Locale } from '../i18n';
 
 export const seoCopy = {
   en: {
-    title: 'LINE OA Booking System in Thailand | Booking Whale',
+    title: 'Online Booking System in Thailand with LINE OA | Booking Whale',
     description: 'Let customers book tables, classes and services through LINE OA. Manage availability, bookings and customer history in one place. Get started with Booking Whale.',
     about: 'Booking Whale is an online booking system for businesses in Thailand. Customers pick a date and time and book through your LINE OA. You see bookings, customer details and payments in one place.',
     imageAlt: 'Booking Whale: online booking through LINE OA and a dashboard for your business',
