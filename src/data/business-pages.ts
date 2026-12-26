@@ -2,8 +2,8 @@ import type icons from '../components/icons.json';
 import { businessSlugs } from './business-slugs.mjs';
 
 export type BusinessSlug = (typeof businessSlugs)[number]['slug'];
-export type BusinessLayout = 'restaurant' | 'studio' | 'appointment' | 'specialist';
-export type SpecialistSlug = Extract<(typeof businessSlugs)[number], { layout: 'specialist' }>['slug'];
+export type BusinessLayout = 'restaurant' | 'studio' | 'appointment' | 'specialist' | 'evening';
+export type SpecialistSlug = Extract<(typeof businessSlugs)[number], { tier: 'specialist' }>['slug'];
 export type CoreSlug = Exclude<BusinessSlug, SpecialistSlug>;
 export type BusinessCategory = 'dining' | 'nightlife' | 'cafe';
 export type BusinessPageCopy = { name: string; title: string; description: string; related: string };

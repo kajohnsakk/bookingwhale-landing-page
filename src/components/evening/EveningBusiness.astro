@@ -1,0 +1,157 @@
+---
+import '../../styles/specialist-base.css';
+import '../../styles/specialist-evening.css';
+import Icon from '../Icon.astro';
+import SpecialistText from '../specialist/SpecialistText.astro';
+import EveningPhoto from './EveningPhoto.astro';
+import EveningText from './EveningText.astro';
+import { otherBusinessPages, type BusinessSlug } from '../../data/business-pages';
+import { clients } from '../../data/clients';
+import { specialistUi } from '../../data/specialist';
+import type { EveningPageData } from '../../data/evening/types';
+interface Props { slug: BusinessSlug; locale: 'th' | 'en' | 'zh'; data: EveningPageData }
+const { slug, locale, data } = Astro.props;
+const copy = data.copy[locale];
+const { photos } = data;
+const ui = specialistUi[locale];
+const prefix = locale === 'th' ? '' : `/${locale}`;
+const contactHref = `${prefix}/contact/?business=${slug}`;
+const shown = clients.filter(client => client.avatar && copy.clients.places[client.slug]);
+const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 56px), 560px';
+---
+<div class="sx-page ev-page">
+  <section class="ev-hero">
+    <div class="ev-hero-photo" aria-hidden="true"><EveningPhoto photo={photos.hero} sizes="(max-width: 600px) 1230px, 100vw" eager /></div>
+    <div class="ev-hero-inner">
+      <div class="ev-hero-copy">
+        <h1><SpecialistText line={copy.hero.title} /> <span class="ev-hero-accent"><SpecialistText line={copy.hero.accent} /></span></h1>
+        <p class="ev-hero-sub"><SpecialistText line={copy.hero.sub} /></p>
+        <div class="ev-actions"><a class="editorial-button sx-button" href={contactHref}>{copy.hero.cta}<Icon name="arrow-right" /></a><a class="ev-call" href="tel:0970166045">{copy.hero.call} 097-016-6045</a></div>
+      </div>
+      <p class="sx-sr">{copy.booking.srText}</p>
+      <div class="ev-card ev-booking" aria-hidden="true" data-sx-reveal>
+        <div class="ev-card-head"><strong>{copy.booking.shop}</strong><span>{copy.booking.guests}</span></div>
+        <span class="ev-booking-day">{copy.booking.day}</span>
+        {copy.booking.slots.map(slot => <div class:list={['ev-slot', slot.state === 'full' && 'ev-slot-full', slot.state === 'selected' && 'ev-slot-selected']}><strong>{slot.time}</strong><span>{slot.seats}</span></div>)}
+        <div class="ev-booking-deposit"><span>{copy.booking.deposit}</span><strong>{copy.booking.amount}</strong></div>
+        <span class="ev-booking-confirm">{copy.booking.confirm}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ev-clients">
+    <h2>{copy.clients.title}</h2>
+    <ul>{shown.map(client => <li><img src={client.avatar} width="56" height="56" alt="" loading="lazy" decoding="async" /><div><strong>{client.name}</strong><span>{copy.clients.places[client.slug]}</span></div></li>)}</ul>
+  </section>
+
+  <section class="ev-story">
+    <div class="ev-intro">
+      <h2><SpecialistText line={copy.intro.title} /></h2>
+      <p class="ev-body"><SpecialistText line={copy.intro.body} /></p>
+    </div>
+
+    <div class="ev-row">
+      <div class="ev-visual">
+        <EveningPhoto photo={photos.rounds} sizes={rowSizes} alt={copy.rounds.photoAlt} />
+        <span class="ev-photo-label">{ui.photoLabel}</span>
+        <p class="sx-sr">{copy.rounds.srText}</p>
+        <div class="ev-card ev-float ev-rounds" aria-hidden="true" data-sx-reveal>
+          <div class="ev-card-head"><strong>{copy.rounds.card.title}</strong><span>{copy.rounds.card.day}</span></div>
+          {copy.rounds.card.rounds.map(([time, booked]) => <div class="ev-round"><strong>{time}</strong><span class="ev-bar"><span style={`width:${booked / copy.rounds.card.capacity * 100}%`}></span></span><span>{booked}/{copy.rounds.card.capacity}</span></div>)}
+        </div>
+      </div>
+      <EveningText moment={copy.rounds} {locale} />
+    </div>
+
+    <div class="ev-row ev-row-reverse">
+      <div class="ev-visual">
+        <EveningPhoto photo={photos.deposit} sizes={rowSizes} alt={copy.deposit.photoAlt} />
+        <span class="ev-photo-label">{ui.photoLabel}</span>
+        <p class="sx-sr">{copy.deposit.srText}</p>
+        <div class="ev-card ev-float ev-deposit" aria-hidden="true" data-sx-reveal>
+          <span class="ev-muted">{copy.deposit.card.label}</span>
+          <strong class="ev-amount">{copy.deposit.card.amount}</strong>
+          <span class="ev-status"><Icon name="check" />{copy.deposit.card.status}</span>
+        </div>
+      </div>
+      <EveningText moment={copy.deposit} {locale} />
+    </div>
+
+    <div class="ev-reminder">
+      <EveningText moment={copy.reminder} {locale} />
+      <p class="sx-sr">{copy.reminder.srText}</p>
+      <div class="ev-lock" aria-hidden="true" data-sx-reveal>
+        <span>{copy.reminder.phone.day}</span>
+        <strong class="ev-lock-time">{copy.reminder.phone.time}</strong>
+        <div class="ev-notice"><img src="/assets/line-mark-72.png" width="42" height="42" alt="" loading="lazy" decoding="async" /><div><div class="ev-notice-head"><strong>{copy.reminder.phone.sender}</strong><span>{copy.reminder.phone.now}</span></div><span>{copy.reminder.phone.message}</span></div></div>
+      </div>
+    </div>
+
+    <div class="ev-row ev-row-reverse">
+      <div class="ev-visual">
+        <EveningPhoto photo={photos.prepare} sizes={rowSizes} alt={copy.prepare.photoAlt} />
+        <span class="ev-photo-label">{ui.photoLabel}</span>
+        <p class="sx-sr">{copy.prepare.srText}</p>
+        <div class="ev-card ev-float ev-guest" aria-hidden="true" data-sx-reveal>
+          <div class="ev-person"><img src={data.avatar} width="44" height="44" alt="" loading="lazy" decoding="async" /><div><strong>{copy.prepare.card.name}</strong><span>{copy.prepare.card.booking}</span></div></div>
+          {copy.prepare.card.rows.map(([label, value]) => <div class="ev-guest-row"><span>{label}</span><strong>{value}</strong></div>)}
+        </div>
+      </div>
+      <EveningText moment={copy.prepare} {locale} />
+    </div>
+
+    <div class="ev-return">
+      <EveningText moment={copy.returning} {locale} />
+      <p class="sx-sr">{copy.returning.srText}</p>
+      <div class="ev-card ev-profile" aria-hidden="true" data-sx-reveal>
+        <div class="ev-person ev-person-large"><img src={data.avatar} width="64" height="64" alt="" loading="lazy" decoding="async" /><div><strong>{copy.returning.card.name}</strong><span>{copy.returning.card.note}</span></div></div>
+        <strong class="ev-profile-heading">{copy.returning.card.heading}</strong>
+        {copy.returning.card.bookings.map(booking => <div class="ev-history"><div><strong>{booking.when}</strong><span>{booking.detail}</span></div><span class:list={[booking.upcoming && 'ev-upcoming']}>{booking.status}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="ev-special">
+    <h2><SpecialistText line={copy.special.title} /></h2>
+    <div class="ev-special-grid">
+      <div>
+        <div class="ev-frame"><EveningPhoto photo={photos.menu} sizes="(max-width: 767px) calc(100vw - 40px), 544px" alt={copy.special.menu.photoAlt} /><span class="ev-photo-label">{ui.photoLabel}</span></div>
+        <h3>{copy.special.menu.title}</h3>
+        <p class="ev-body">{copy.special.menu.body}</p>
+      </div>
+      <div>
+        <p class="sx-sr">{copy.special.night.srText}</p>
+        <div class="ev-frame ev-night" aria-hidden="true">
+          <div class="ev-night-card">
+            <div class="ev-card-head"><strong>{copy.special.night.day}</strong><span>{copy.special.night.rule}</span></div>
+            {copy.special.night.slots.map(([time, seats], index) => <div class:list={['ev-slot', index === 1 && 'ev-slot-selected']}><strong>{time}</strong><span>{seats}</span></div>)}
+          </div>
+        </div>
+        <h3>{copy.special.night.title}</h3>
+        <p class="ev-body">{copy.special.night.body}</p>
+      </div>
+    </div>
+    <p class="sx-note ev-note">{copy.note}</p>
+  </section>
+
+  <section class="ev-faq" id="business-questions">
+    <h2><SpecialistText line={copy.faq.title} /></h2>
+    <div class="ev-faq-list">{copy.faq.items.map(([question, answer], index) => <details open={index === 0}><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div>
+  </section>
+
+  <aside class="sx-closing ev-closing">
+    <div class="ev-closing-copy">
+      <h2><SpecialistText line={copy.closing.title} /></h2>
+      <p class="ev-body"><SpecialistText line={copy.closing.body} /></p>
+      <a class="editorial-button sx-button" href={contactHref}>{copy.hero.cta}<Icon name="arrow-right" /></a>
+      <p class="ev-contact">{copy.closing.phone} <a href="tel:0970166045">097-016-6045</a> · <a href="tel:0805956458">080-595-6458</a><br /><a href="mailto:info@bookingwhale.co">info@bookingwhale.co</a></p>
+    </div>
+    <div class="ev-closing-photo"><EveningPhoto photo={photos.closing} sizes="(max-width: 1023px) calc(100vw - 40px), 500px" alt={copy.closing.photoAlt} /><span class="ev-photo-label">{ui.photoLabel}</span></div>
+  </aside>
+
+  <aside class="sx-links ev-links">
+    <h2>{ui.otherBusinesses}</h2>
+    <ul>{otherBusinessPages(slug).map(page => <li><a class="sx-link" href={`${prefix}/businesses/${page.slug}/`}>{page[locale === 'zh' ? 'th' : locale].name}</a></li>)}</ul>
+  </aside>
+</div>
+<script>import '../../scripts/specialist-reveal';</script>
