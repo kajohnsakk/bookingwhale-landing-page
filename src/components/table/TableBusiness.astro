@@ -1,0 +1,147 @@
+---
+import '../../styles/specialist-base.css';
+import '../../styles/specialist-table.css';
+import Icon from '../Icon.astro';
+import SpecialistPhoto from '../specialist/SpecialistPhoto.astro';
+import SpecialistText from '../specialist/SpecialistText.astro';
+import SampleQr from './SampleQr.astro';
+import { otherBusinessPages, type BusinessSlug } from '../../data/business-pages';
+import { clients } from '../../data/clients';
+import { specialistUi } from '../../data/specialist';
+import type { TablePageData } from '../../data/table/types';
+interface Props { slug: BusinessSlug; locale: 'th' | 'en' | 'zh'; data: TablePageData }
+const { slug, locale, data } = Astro.props;
+const copy = data.copy[locale];
+const { amount, guest, photos } = data;
+const { booking, kitchen, payment } = copy;
+const ui = specialistUi[locale];
+const prefix = locale === 'th' ? '' : `/${locale}`;
+const contactHref = `${prefix}/contact/?business=${slug}`;
+const shown = clients.filter(client => client.avatar && copy.clients.places[client.slug]);
+const tileSizes = '(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 50vw, 548px';
+---
+<div class="sx-page ct-page">
+  <section class="ct-hero">
+    <h1><SpecialistText line={copy.hero.title} /></h1>
+    <p class="ct-hero-sub"><SpecialistText line={copy.hero.sub} /></p>
+    <div class="ct-actions"><a class="editorial-button ct-button" href={contactHref}>{copy.hero.cta}<Icon name="arrow-right" /></a><a class="ct-call" href="tel:0970166045">{copy.hero.call} 097-016-6045</a></div>
+    <p class="sx-sr">{copy.hero.srText}</p>
+    <div class="ct-stage">
+      <div class="ct-stage-photo"><SpecialistPhoto photo={photos.counter} sizes="(max-width: 600px) 1000px, (max-width: 1199px) 100vw, 1120px" alt={copy.hero.photoAlt} eager /><span class="ct-photo-label">{ui.photoLabel}</span></div>
+      <div class="ct-phone ct-phone-booking" aria-hidden="true" data-sx-reveal>
+        <div class="ct-screen">
+          <div class="ct-cover"><SpecialistPhoto photo={photos.menu} sizes="340px" eager /></div>
+          <div class="ct-screen-body">
+            <strong class="ct-shop">{booking.shop}</strong>
+            <span class="ct-small">{booking.table}</span>
+            <div class="ct-between ct-choose"><strong>{booking.choose}</strong><span>{booking.month}</span></div>
+            <div class="ct-nights">{booking.nights.map(night => <div class:list={['ct-night', night.state === 'full' && 'ct-night-full', night.state === 'selected' && 'ct-night-selected']}><span>{night.day}</span><strong>{night.date}</strong><span>{night.status}</span></div>)}</div>
+            <div class="ct-between ct-guests"><strong>{booking.guests}</strong><div class="ct-stepper"><span>−</span><strong>6</strong><span>+</span></div></div>
+            <div class="ct-between ct-total"><span>{booking.menu}<br />{booking.sum}</span><strong>{amount}</strong></div>
+            <span class="ct-screen-button">{booking.confirm}</span>
+          </div>
+        </div>
+      </div>
+      <div class="ct-card ct-notice" aria-hidden="true" data-sx-reveal>
+        <img src="/assets/line-mark-72.png" width="44" height="44" alt="" decoding="async" />
+        <div><div class="ct-between"><strong>{booking.shop}</strong><span>{copy.notice.date}</span></div><span class="ct-notice-message">{copy.notice.message}</span></div>
+      </div>
+      <div class="ct-card ct-paid" aria-hidden="true" data-sx-reveal>
+        <span class="ct-status"><span class="ct-tick"><Icon name="check" /></span>{copy.paid.status}</span>
+        <strong>{amount}</strong>
+        <span class="ct-small">{copy.paid.booking}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ct-clients">
+    <h2>{copy.clients.title}</h2>
+    <ul>{shown.map(client => <li><img src={client.avatar} width="56" height="56" alt="" loading="lazy" decoding="async" /><div><strong>{client.name}</strong><span>{copy.clients.places[client.slug]}</span></div></li>)}</ul>
+  </section>
+
+  <section class="ct-kitchen">
+    <h2><SpecialistText line={kitchen.title} /></h2>
+    <div class="ct-tiles">
+      <article>
+        <div class="ct-tile">
+          <SpecialistPhoto photo={photos.chef} sizes={tileSizes} alt={kitchen.dietary.photoAlt} />
+          <span class="ct-photo-label">{ui.photoLabel}</span>
+          <p class="sx-sr">{kitchen.dietary.srText}</p>
+          <div class="ct-card ct-tile-card" aria-hidden="true" data-sx-reveal>
+            <div class="ct-person"><img src={guest.avatar} width="44" height="44" alt="" loading="lazy" decoding="async" /><div><strong>{guest.name}</strong><span class="ct-small">{kitchen.dietary.card.occasion}</span></div></div>
+            <strong class="ct-need">{kitchen.dietary.card.need}</strong>
+          </div>
+        </div>
+        <h3>{kitchen.dietary.title}</h3>
+        <p class="ct-body"><SpecialistText line={kitchen.dietary.body} /></p>
+      </article>
+      <article>
+        <div class="ct-tile">
+          <SpecialistPhoto photo={photos.plate} sizes={tileSizes} alt={kitchen.month.photoAlt} />
+          <span class="ct-photo-label">{ui.photoLabel}</span>
+          <p class="sx-sr">{kitchen.month.srText}</p>
+          <div class="ct-card ct-tile-card" aria-hidden="true" data-sx-reveal>
+            <span class="ct-small">{kitchen.month.card.status}</span>
+            <strong class="ct-month">{kitchen.month.card.month}</strong>
+            <span class="ct-small">{kitchen.month.card.until}</span>
+          </div>
+        </div>
+        <h3>{kitchen.month.title}</h3>
+        <p class="ct-body"><SpecialistText line={kitchen.month.body} /></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ct-payment">
+    <div class="ct-payment-copy">
+      <h2><SpecialistText line={payment.title} /></h2>
+      <p class="ct-body"><SpecialistText line={payment.body} /></p>
+      <ul>{payment.points.map(([title, body]) => <li><strong>{title}</strong><span>{body}</span></li>)}</ul>
+      <a class="ct-link" href="/blog/deposit-policy-booking-business/" hreflang="th">{payment.link}<Icon name="arrow-right" /></a>
+    </div>
+    <p class="sx-sr">{payment.srText}</p>
+    <div class="ct-phone ct-phone-payment" aria-hidden="true" data-sx-reveal>
+      <div class="ct-screen">
+        <div class="ct-screen-body">
+          <span class="ct-small">{payment.phone.label}</span>
+          <strong class="ct-amount">{amount}</strong>
+          <span class="ct-small">{payment.phone.booking}</span>
+          <div class="ct-qr"><SampleQr /><strong>{payment.phone.scan}</strong></div>
+          <span class="ct-screen-button">{payment.phone.attach}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ct-menus">
+    <div class="ct-menus-photo"><SpecialistPhoto photo={photos.team} sizes="(max-width: 1023px) calc(100vw - 40px), 830px" alt={copy.menus.photoAlt} /><span class="ct-photo-label">{ui.photoLabel}</span></div>
+    <div class="ct-menus-copy">
+      <h2><SpecialistText line={copy.menus.title} /></h2>
+      {copy.menus.items.map(([name, price, body]) => <div class="ct-menu"><div class="ct-between"><h3>{name}</h3><span>{price}</span></div><p class="ct-body">{body}</p></div>)}
+      <a class="ct-link" href="/blog/line-oa-booking-guide/" hreflang="th">{copy.menus.link}<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+  <p class="sx-note ct-note">{copy.note}</p>
+
+  <section class="ct-faq" id="business-questions">
+    <h2><SpecialistText line={copy.faq.title} /></h2>
+    <div class="ct-faq-list">{copy.faq.items.map(([question, answer], index) => <details open={index === 0}><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div>
+  </section>
+
+  <aside class="sx-closing ct-closing">
+    <div class="ct-closing-photo"><SpecialistPhoto photo={photos.hall} sizes="(max-width: 767px) 900px, (max-width: 1199px) 100vw, 1120px" alt={copy.closing.photoAlt} /></div>
+    <span class="ct-photo-label">{ui.photoLabel}</span>
+    <div class="ct-closing-copy">
+      <h2><SpecialistText line={copy.closing.title} /></h2>
+      <p class="ct-closing-body"><SpecialistText line={copy.closing.body} /></p>
+      <a class="editorial-button ct-button" href={contactHref}>{copy.hero.cta}<Icon name="arrow-right" /></a>
+      <p class="ct-contact">{copy.hero.call} <a href="tel:0970166045">097-016-6045</a> · <a href="tel:0805956458">080-595-6458</a><br /><a href="mailto:info@bookingwhale.co">info@bookingwhale.co</a></p>
+    </div>
+  </aside>
+
+  <aside class="sx-links ct-links">
+    <h2>{ui.otherBusinesses}</h2>
+    <ul>{otherBusinessPages(slug).map(page => <li><a href={`${prefix}/businesses/${page.slug}/`}>{page[locale === 'zh' ? 'th' : locale].name}</a></li>)}</ul>
+  </aside>
+</div>
+<script>import '../../scripts/specialist-reveal';</script>

@@ -1,16 +1,16 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import EveningBusiness from './EveningBusiness.astro';
+import TableBusiness from './TableBusiness.astro';
 import { businessPages, type BusinessSlug } from '../../data/business-pages';
-import { eveningPages } from '../../data/evening';
+import { tablePages } from '../../data/table';
 interface Props { slug: BusinessSlug; locale?: 'th' | 'en' | 'zh' }
 const { slug, locale = 'th' } = Astro.props;
-const data = eveningPages[slug];
-if (!data) throw new Error(`Missing evening page data: ${slug}`);
+const data = tablePages[slug];
+if (!data) throw new Error(`Missing table page data: ${slug}`);
 const page = businessPages[slug][locale === 'zh' ? 'th' : locale];
 const prefix = locale === 'th' ? '' : `/${locale}`;
 const breadcrumb = [{ name: locale === 'en' ? 'For businesses' : 'สำหรับธุรกิจ', path: `${prefix}/businesses/` }, { name: page.name, path: `${prefix}/businesses/${slug}/` }];
 ---
 <ContentLayout title={`${page.title} | Booking Whale`} description={page.description} {locale} {breadcrumb} faq={data.copy[locale].faq.items}>
-  <EveningBusiness {slug} {locale} {data} />
+  <TableBusiness {slug} {locale} {data} />
 </ContentLayout>
