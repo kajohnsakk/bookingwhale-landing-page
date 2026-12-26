@@ -1,7 +1,7 @@
 ---
 import BusinessPage from '../../../components/BusinessPage.astro';
 import { businessPageList, type CoreSlug } from '../../../data/business-pages';
-export function getStaticPaths() { return businessPageList.filter(item => item.layout !== 'specialist').map(item => ({ params: { slug: item.slug } })); }
+export function getStaticPaths() { return businessPageList.filter(item => item.tier !== 'specialist').map(item => ({ params: { slug: item.slug } })); }
 const slug = Astro.params.slug as CoreSlug;
 ---
 <BusinessPage slug={slug} locale="en" />

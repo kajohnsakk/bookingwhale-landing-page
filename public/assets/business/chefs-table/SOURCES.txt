@@ -3,29 +3,29 @@ Illustrative stock photographs, not Booking Whale customer endorsements.
 License for every photo: https://www.pexels.com/license/
 Each source page links to the Pexels License.
 
-chef-pass-640 / chef-pass-960 (.avif, .webp)
+chef-pass-960 / chef-pass-1920 (.avif, .webp)
 Photographer: Faheem Ahamad
 Title: Gourmet Restaurant Buffet with Chefs
 Source: https://www.pexels.com/photo/gourmet-restaurant-buffet-with-chefs-40756959/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 2400x1030 at 0,470 of the 2400x1600 download
+Crop: none, the full 2400x1600 download
 
-tasting-640 / tasting-960 (.avif, .webp)
+tasting-640 / tasting-1120 (.avif, .webp)
 Photographer: Rene Terp
 Title: Man in White Top Standing Beside Plates
 Source: https://www.pexels.com/photo/man-in-white-top-standing-beside-plates-2977514/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 1280x1600 at 960,0 of the 2400x1600 download
+Crop: 1300x1114 at 760,486 of the 2400x1600 download
 
-kitchen-table-640 / kitchen-table-960 (.avif, .webp)
+kitchen-table-640 / kitchen-table-1120 (.avif, .webp)
 Photographer: Mikhail Nilov
 Title: Man Wearing an Apron Preparing Food at the Counter
 Source: https://www.pexels.com/photo/man-wearing-an-apron-preparing-food-at-the-counter-8093855/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 2400x1255 at 0,60 of the 2400x1600 download
+Crop: 1540x1320 at 860,60 of the 2400x1600 download
 
 menu-pairing-640 / menu-pairing-960 (.avif, .webp)
 Photographer: Talha Resitoglu
@@ -35,13 +35,13 @@ License: https://www.pexels.com/license/
 Added: 2026-12-26
 Crop: 2400x1255 at 0,300 of the 2400x1600 download
 
-calendar-prep-640 / calendar-prep-960 (.avif, .webp)
+calendar-prep-640 / calendar-prep-1120 (.avif, .webp)
 Photographer: Deane Bayas
 Title: Cozy Modern Restaurant Interior with a Bar
 Source: https://www.pexels.com/photo/cozy-modern-restaurant-interior-with-a-bar-30083614/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 2400x1255 at 0,300 of the 2400x1600 download
+Crop: 1213x1040 at 900,560 of the 2400x1600 download
 
 closing-640 / closing-960 (.avif, .webp)
 Photographer: Gaurav Ranjitkar
@@ -51,4 +51,4 @@ License: https://www.pexels.com/license/
 Added: 2026-12-26
 Crop: 1550x977 at 780,30 of the 2400x1920 download
 
-Resized derivatives without metadata: AVIF at quality 62, WebP at quality 80.
+Resized derivatives without metadata: AVIF at quality 50 to 62, WebP at quality 70 to 80.
