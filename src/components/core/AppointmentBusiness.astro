@@ -57,7 +57,7 @@ const photos = [
     <div class="ap-history-copy"><h2><SpecialistText line={phrases(history.title, locale)} /></h2><p class="cb-lead">{history.body}</p></div>
     <p class="sx-sr">{history.sr}</p>
     <div class="cb-card ap-profile" aria-hidden="true" data-sx-reveal>
-      <div class="ap-person"><img src="/assets/avatars/daniel-carter-128.webp" width="56" height="56" alt="" loading="lazy" decoding="async" /><div><strong>{history.name}</strong><span>{history.detail}</span></div></div>
+      <div class="ap-person"><div><strong>{history.name}</strong><span>{history.detail}</span></div></div>
       <div class="ap-next"><span>{history.next[0]}</span><strong>{history.next[1]}</strong><span>{history.next[2]}</span></div>
       <span class="ap-label">{history.label}</span>
       {history.past.map(([name, date]) => <div class="cb-between"><span>{name}</span><span>{date}</span></div>)}

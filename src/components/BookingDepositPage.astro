@@ -12,6 +12,7 @@ const text = bookingDeposit[locale];
 const ui = text.ui;
 const prefix = locale === 'th' ? '' : '/en';
 const path = `${prefix}/features/booking-deposit/`;
+const guests = (value: number) => `${value} ${locale === 'th' ? 'คน' : 'guests'}`;
 const money = (value: number) => `${locale === 'th' ? '฿' : 'THB '}${value.toLocaleString('en-US')}`;
 const methods = [
   { id: 'dep-fixed', view: 'dep-view-fixed', copy: text.amounts.fixed, value: '500', unit: ui.perBooking, now: 500 },
@@ -60,8 +61,8 @@ const qr = cells.map((on, i) => on ? `M${i % size} ${Math.floor(i / size)}h1v1h-
         </div>
         <div class="dep-float dep-hero-list" aria-hidden="true">
           <div class="dep-row"><b class="dep-list-title">{ui.bookings}</b><small>{ui.deposit}</small></div>
-          <div class="dep-booking"><time>18:00</time><span><b>Daniel C.</b><small>{money(1000)}</small></span><em class="dep-paid">{ui.paid}</em></div>
-          <div class="dep-booking dep-booking-new"><time>19:00</time><span><b>Emma W.</b><small>{money(2000)}</small></span><span class="dep-swap"><em class="dep-paid">{ui.paid}</em><em class="dep-wait">{ui.waiting}</em></span></div>
+          <div class="dep-booking"><time>18:00</time><span><b>{guests(2)}</b><small>{money(1000)}</small></span><em class="dep-paid">{ui.paid}</em></div>
+          <div class="dep-booking dep-booking-new"><time>19:00</time><span><b>{guests(4)}</b><small>{money(2000)}</small></span><span class="dep-swap"><em class="dep-paid">{ui.paid}</em><em class="dep-wait">{ui.waiting}</em></span></div>
         </div>
       </div>
     </header>
@@ -139,9 +140,9 @@ const qr = cells.map((on, i) => on ? `M${i % size} ${Math.floor(i / size)}h1v1h-
           <div class="dep-shot" aria-hidden="true"><div class="dep-screen">
             <div class="dep-bar"><b>{ui.today}</b></div>
             <div class="dep-body dep-visits">
-              <div><time>18:00</time><span>Daniel C.</span><em class="dep-paid"><Icon name="check" />{ui.came}</em></div>
-              <div><time>19:00</time><span>Emma W.</span><em class="dep-paid"><Icon name="check" />{ui.came}</em></div>
-              <div><time>19:00</time><span>Ken T.</span><em class="dep-wait">{ui.missed}</em></div>
+              <div><time>18:00</time><span>{guests(2)}</span><em class="dep-paid"><Icon name="check" />{ui.came}</em></div>
+              <div><time>19:00</time><span>{guests(4)}</span><em class="dep-paid"><Icon name="check" />{ui.came}</em></div>
+              <div><time>19:00</time><span>{guests(2)}</span><em class="dep-wait">{ui.missed}</em></div>
             </div>
           </div></div>
           <p>{text.steps[3]}</p>

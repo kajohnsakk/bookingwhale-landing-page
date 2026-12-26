@@ -633,7 +633,7 @@
   },
   "2 คน": {
     "en": "2 guests",
-    "zh": "2位"
+    "zh": "2 位"
   },
   "ให้ลูกค้าเลือกรอบกิจกรรมและจำนวนที่นั่ง": {
     "en": "Let guests choose an event session and number of seats.",
@@ -2391,10 +2391,6 @@
     "en": "visits",
     "zh": "次"
   },
-  "คุณมายด์": {
-    "en": "Mind",
-    "zh": "Mind"
-  },
   "จองผ่าน": {
     "en": "Book via",
     "zh": "通过"
@@ -3046,5 +3042,13 @@
   "ดูวิธีเก็บมัดจำตอนจอง": {
     "en": "See how booking deposits work",
     "zh": "了解预订订金的收取方式"
+  },
+  "รีวิวหลังใช้บริการ": {
+    "en": "After the visit",
+    "zh": "到店后评价"
+  },
+  "โทรจอง": {
+    "en": "Phone booking",
+    "zh": "电话预订"
   }
 }

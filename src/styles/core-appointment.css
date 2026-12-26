@@ -41,7 +41,6 @@
 .ap-history-copy .cb-lead{margin-top:16px}
 .ap-profile{padding:32px;font-size:16px}
 .ap-person{display:flex;align-items:center;gap:16px}
-.ap-person img{flex:none;border-radius:50%}
 .ap-person strong{display:block;font-size:20px}
 .ap-person span,.ap-label{color:var(--sx-muted)}
 .ap-next{margin:20px 0;padding:18px 0;border-block:1px solid var(--sx-line)}
