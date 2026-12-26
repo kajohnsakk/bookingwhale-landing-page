@@ -234,7 +234,7 @@ const th: SpecialistCopy = {
     title: 'จัดเวลาเข้าร้านให้มื้อค่ำราบรื่น',
     body: ['เล่าให้ทีมงานฟังว่าร้านรับแขกคืนละกี่คน และช่วงไหนแน่นที่สุด เราช่วยวางรอบและมัดจำ', { nowrap: 'ให้เหมาะกับห้องของคุณ' }],
     note: ['ดูตัวอย่างรอบทุก 30 นาที ', { nowrap: 'พร้อมขอราคา' }],
-    photoAlt: 'แขกนั่งทานมื้อค่ำหลายโต๊ะ ขณะที่พนักงานนำอาหารมาเสิร์ฟ',
+    photoAlt: 'ห้องอาหารที่มีโต๊ะจัดไว้และครัวเปิดอยู่ด้านหลัง',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'คู่มือเริ่มรับจองผ่าน LINE OA' },
@@ -476,7 +476,7 @@ const en: SpecialistCopy = {
     title: 'Give every dinner service a steady start',
     body: 'Tell us how many guests you serve each night and when the door gets busiest. We’ll help plan arrivals and deposits that suit your room.',
     note: 'See arrivals every 30 minutes and ask for a quote.',
-    photoAlt: 'Guests at separate dinner tables while a server brings a dish',
+    photoAlt: 'A dining room with set tables and an open kitchen behind',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'LINE OA booking guide (Thai)' },
@@ -718,7 +718,7 @@ const zh: SpecialistCopy = {
     title: '让每晚的迎客更从容',
     body: '告诉我们每晚接待多少客人、哪个时段最忙，我们会协助规划适合餐厅的到店时间和订金。',
     note: '了解每 30 分钟一批的设置示例，并获取报价。',
-    photoAlt: '客人分坐多桌享用晚餐，服务员正在上菜',
+    photoAlt: '餐厅内摆好的餐桌，后方是开放式厨房',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'LINE OA 预订指南（泰语）' },
