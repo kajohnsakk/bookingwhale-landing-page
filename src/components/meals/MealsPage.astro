@@ -1,0 +1,16 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import MealsBusiness from './MealsBusiness.astro';
+import { businessPages, type BusinessSlug } from '../../data/business-pages';
+import { mealsPages } from '../../data/meals';
+interface Props { slug: BusinessSlug; locale?: 'th' | 'en' | 'zh' }
+const { slug, locale = 'th' } = Astro.props;
+const data = mealsPages[slug];
+if (!data) throw new Error(`Missing meals page data: ${slug}`);
+const page = businessPages[slug][locale === 'zh' ? 'th' : locale];
+const prefix = locale === 'th' ? '' : `/${locale}`;
+const breadcrumb = [{ name: locale === 'en' ? 'For businesses' : 'สำหรับธุรกิจ', path: `${prefix}/businesses/` }, { name: page.name, path: `${prefix}/businesses/${slug}/` }];
+---
+<ContentLayout title={`${page.title} | Booking Whale`} description={page.description} {locale} {breadcrumb} faq={data.copy[locale].faq.items}>
+  <MealsBusiness {slug} {locale} {data} />
+</ContentLayout>

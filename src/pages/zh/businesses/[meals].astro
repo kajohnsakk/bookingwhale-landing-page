@@ -1,0 +1,7 @@
+---
+import MealsPage from '../../../components/meals/MealsPage.astro';
+import { businessPageList, type BusinessSlug } from '../../../data/business-pages';
+export function getStaticPaths() { return businessPageList.filter(item => item.layout === 'meals').map(item => ({ params: { meals: item.slug } })); }
+const slug = Astro.params.meals as BusinessSlug;
+---
+<MealsPage slug={slug} locale="zh" />

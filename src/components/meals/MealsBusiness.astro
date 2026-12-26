@@ -1,0 +1,114 @@
+---
+import '../../styles/specialist-base.css';
+import '../../styles/specialist-meals.css';
+import Icon from '../Icon.astro';
+import SpecialistPhoto from '../specialist/SpecialistPhoto.astro';
+import SpecialistText from '../specialist/SpecialistText.astro';
+import { otherBusinessPages, type BusinessSlug } from '../../data/business-pages';
+import { clients } from '../../data/clients';
+import { specialistUi } from '../../data/specialist';
+import type { MealsPageData } from '../../data/meals/types';
+interface Props { slug: BusinessSlug; locale: 'th' | 'en' | 'zh'; data: MealsPageData }
+const { slug, locale, data } = Astro.props;
+const copy = data.copy[locale];
+const { room, avatar, photos } = data;
+const { booking, meals, guests, brunch } = copy;
+const ui = specialistUi[locale];
+const prefix = locale === 'th' ? '' : `/${locale}`;
+const contactHref = `${prefix}/contact/?business=${slug}`;
+const shown = clients.filter(client => client.avatar && copy.clients.places[client.slug]);
+const half = Math.ceil(copy.faq.items.length / 2);
+const faqColumns = [copy.faq.items.slice(0, half), copy.faq.items.slice(half)];
+---
+<div class="sx-page hm-page">
+  <section class="hm-hero">
+    <div class="hm-hero-copy">
+      <h1><SpecialistText line={copy.hero.title} /></h1>
+      <p class="hm-hero-sub"><SpecialistText line={copy.hero.sub} /></p>
+      <div class="hm-actions"><a class="editorial-button hm-button" href={contactHref}>{copy.hero.cta}<Icon name="arrow-right" /></a><a class="hm-call" href="tel:0970166045">{copy.hero.call} 097-016-6045</a></div>
+    </div>
+    <div class="hm-hero-photo"><SpecialistPhoto photo={photos.hero} sizes="(max-width: 600px) 440px, (max-width: 1023px) 150vw, max(50vw, 962px)" alt={copy.hero.photoAlt} eager /><span class="hm-photo-label">{ui.photoLabel}</span></div>
+    <p class="sx-sr">{copy.hero.srText}</p>
+    <div class="hm-card hm-booking" aria-hidden="true" data-sx-reveal>
+      <div class="hm-between"><strong class="hm-shop">{booking.shop}</strong><span class="hm-small">{booking.date}</span></div>
+      <div class="hm-choices">{booking.meals.map(([name, time, free], index) => <div class:list={['hm-choice', index === booking.meals.length - 1 && 'hm-choice-selected']}><span><strong>{name}</strong><span>{time}</span></span><span>{free}</span></div>)}</div>
+      <div class="hm-between hm-row"><span>{booking.guests[0]}</span><strong>{booking.guests[1]}</strong></div>
+      <div class="hm-between hm-row"><span>{booking.room}</span><strong>{room}</strong></div>
+      <span class="hm-confirm">{booking.confirm}</span>
+    </div>
+  </section>
+
+  <section class="hm-clients">
+    <h2>{copy.clients.title}</h2>
+    <ul>{shown.map(client => <li><img src={client.avatar} width="56" height="56" alt="" loading="lazy" decoding="async" /><div><strong>{client.name}</strong><span>{copy.clients.places[client.slug]}</span></div></li>)}</ul>
+  </section>
+
+  <section class="hm-meals">
+    <div class="hm-meals-head"><h2><SpecialistText line={meals.title} /></h2><p class="hm-body"><SpecialistText line={meals.body} /></p></div>
+    <div class="hm-columns">
+      {meals.items.map((meal, index) => <article class="hm-meal">
+        <SpecialistPhoto photo={photos.meals[index]} sizes="(max-width: 767px) 100vw, max(34vw, 440px)" alt={meal.photoAlt} />
+        <div class="hm-meal-copy"><div><span>{meal.time}</span><h3>{meal.name}</h3></div><p>{meal.booked}</p></div>
+      </article>)}
+    </div>
+    <div class="hm-channels"><p><strong>{meals.channels}</strong> {meals.channelsBody}</p><a class="hm-link" href="/blog/line-oa-booking-guide/" hreflang="th">{meals.link}<Icon name="arrow-right" /></a></div>
+  </section>
+
+  <section class="hm-guests">
+    <div class="hm-guests-copy">
+      <h2><SpecialistText line={guests.title} /></h2>
+      <p class="hm-body"><SpecialistText line={guests.body} /></p>
+      <p class="hm-check"><SpecialistText line={guests.check} /></p>
+    </div>
+    <p class="sx-sr">{guests.srText}</p>
+    <div class="hm-guest-cards" aria-hidden="true">
+      <div class="hm-card hm-guest" data-sx-reveal>
+        <div class="hm-person"><img src={avatar} width="52" height="52" alt="" loading="lazy" decoding="async" /><div><strong>{guests.staying.name}</strong><span class="hm-small">{guests.staying.detail}</span></div></div>
+        <span class="hm-small">{guests.label}</span><strong class="hm-room">{room}</strong>
+      </div>
+      <div class="hm-card hm-guest hm-guest-visitor" data-sx-reveal>
+        <div class="hm-person"><span class="hm-initial">{guests.visitor.initial}</span><div><strong>{guests.visitor.name}</strong><span class="hm-small">{guests.visitor.detail}</span></div></div>
+        <span class="hm-small">{guests.label}</span><strong class="hm-room hm-room-empty">{guests.visitor.empty}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="hm-brunch">
+    <div class="hm-brunch-photo">
+      <SpecialistPhoto photo={photos.brunch} sizes="(max-width: 767px) max(100vw, 612px), max(54vw, 890px)" alt={brunch.photoAlt} />
+      <span class="hm-photo-label">{ui.photoLabel}</span>
+      <p class="sx-sr">{brunch.srText}</p>
+      <div class="hm-card hm-rounds" aria-hidden="true" data-sx-reveal>
+        <div class="hm-between"><strong>{brunch.card.title}</strong><span class="hm-small">{brunch.card.date}</span></div>
+        {brunch.card.rounds.map(([time, free]) => <div class="hm-between hm-round"><strong>{time}</strong><span>{free}</span></div>)}
+      </div>
+    </div>
+    <div class="hm-brunch-copy">
+      <h2><SpecialistText line={brunch.title} /></h2>
+      <ul>{brunch.points.map(([title, body]) => <li><h3>{title}</h3><p><SpecialistText line={body} /></p></li>)}</ul>
+      <a class="hm-link" href="/blog/deposit-policy-booking-business/" hreflang="th">{brunch.link}<Icon name="arrow-right" /></a>
+    </div>
+  </section>
+  <p class="sx-note hm-note">{copy.note}</p>
+
+  <section class="hm-faq" id="business-questions">
+    <h2><SpecialistText line={copy.faq.title} /></h2>
+    <div class="hm-faq-columns">{faqColumns.map(items => <div>{items.map(([question, answer], index) => <details open={index === 0}><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div>)}</div>
+  </section>
+
+  <aside class="sx-closing hm-closing">
+    <div class="hm-closing-photo"><SpecialistPhoto photo={photos.closing} sizes="(max-width: 767px) calc(100vw - 40px), 480px" alt={copy.closing.photoAlt} /><span class="hm-photo-label">{ui.photoLabel}</span></div>
+    <div class="hm-closing-copy">
+      <h2><SpecialistText line={copy.closing.title} /></h2>
+      <p class="hm-body"><SpecialistText line={copy.closing.body} /></p>
+      <a class="editorial-button hm-button" href={contactHref}>{copy.hero.cta}<Icon name="arrow-right" /></a>
+      <p class="hm-contact">{copy.hero.call} <a href="tel:0970166045">097-016-6045</a> · <a href="tel:0805956458">080-595-6458</a><br /><a href="mailto:info@bookingwhale.co">info@bookingwhale.co</a></p>
+    </div>
+  </aside>
+
+  <aside class="sx-links hm-links">
+    <h2>{ui.otherBusinesses}</h2>
+    <ul>{otherBusinessPages(slug).map(page => <li><a href={`${prefix}/businesses/${page.slug}/`}>{page[locale === 'zh' ? 'th' : locale].name}</a></li>)}</ul>
+  </aside>
+</div>
+<script>import '../../scripts/specialist-reveal';</script>
