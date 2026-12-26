@@ -4,7 +4,7 @@ html #bookingwhale #main-content#main-content .hs-hero h1,html #bookingwhale #ma
 html #bookingwhale #main-content#main-content .hs-hero h1>span,html #bookingwhale #main-content#main-content .hs-story h2>span,html #bookingwhale #main-content#main-content .hs-story h3>span,html #bookingwhale #main-content#main-content .hs-contact h2>span,html #bookingwhale #main-content#main-content .hs-copy>p:not(.bwx-season-greeting)>span{display:block}
 html #bookingwhale #main-content#main-content .hs-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
 html #bookingwhale #main-content#main-content .hs-hero picture,html #bookingwhale #main-content#main-content .hs-media picture,html #bookingwhale #main-content#main-content .hs-contact picture{display:block;width:100%;height:100%}
-html #bookingwhale #main-content#main-content .hs-hero{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:stretch;padding:88px 0 0;overflow-x:clip}
+html #bookingwhale #main-content#main-content .hs-hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:stretch;padding:88px 0 0;overflow-x:clip}
 html #bookingwhale #main-content#main-content .hs-copy{padding:clamp(56px,7.5vw,128px) 24px 56px max(40px,calc((100vw - 1280px)/2));position:relative;z-index:2}
 html #bookingwhale #main-content#main-content .hs-copy h1{font-size:clamp(46px,5.35vw,77px);line-height:1.2;letter-spacing:-.025em}
 html #bookingwhale #main-content#main-content .hs-copy:lang(en) h1{font-size:clamp(40px,4.15vw,60px)}
