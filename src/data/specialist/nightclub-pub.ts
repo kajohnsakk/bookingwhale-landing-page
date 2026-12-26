@@ -244,7 +244,7 @@ const th: SpecialistCopy = {
     title: 'ให้ลูกค้าจองโต๊ะก่อนถึงคืนศุกร์',
     body: ['ส่งแบบโต๊ะ ราคา และคืนที่เปิดให้ทีมงาน เราช่วยตั้งหน้าจองและมัดจำ', { nowrap: 'ให้พร้อมใช้งาน' }],
     note: ['ดูตัวอย่างโต๊ะสองแบบ ', { nowrap: 'และสอบถามราคา' }],
-    photoAlt: 'พนักงานพากลุ่มลูกค้าไปที่โต๊ะ โดยมีแสงไฟเวทีอยู่ด้านหลัง',
+    photoAlt: 'นักดนตรีเล่นกีตาร์ในร้านที่มีแสงไฟสีแดงและรูปติดผนัง',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'คู่มือเริ่มรับจองผ่าน LINE OA' },
@@ -496,7 +496,7 @@ const en: SpecialistCopy = {
     title: 'Let guests book before Friday night',
     body: 'Send us your table types, prices and opening nights. We’ll help set up the booking page and deposits, ready to use.',
     note: 'See a setup with two table types and ask about pricing.',
-    photoAlt: 'Staff leading a group to their table with stage lights behind them',
+    photoAlt: 'A musician playing guitar in a red-lit bar with framed photos',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'LINE OA booking guide (Thai)' },
@@ -748,7 +748,7 @@ const zh: SpecialistCopy = {
     title: '让客人在周五之前就订好台',
     body: '把台型、价格和营业日告诉我们，我们会协助设置订台页面和订金，方便直接使用。',
     note: '了解两种台型的设置示例，并咨询价格。',
-    photoAlt: '员工带领一组客人入座，背景是舞台灯光',
+    photoAlt: '乐手在红色灯光、挂满相框的酒吧里弹吉他',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'LINE OA 预订指南（泰语）' },

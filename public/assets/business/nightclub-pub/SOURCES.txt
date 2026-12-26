@@ -1,1 +1,54 @@
-Placeholder, photo not chosen yet
+Nightclub and pub page photography, added 2026-12-26.
+Illustrative stock photographs, not Booking Whale customer endorsements.
+License for every photo: https://www.pexels.com/license/
+Each source page links to the Pexels License.
+
+venue-tables-640 / venue-tables-960 (.avif, .webp)
+Photographer: Matheus Bertelli
+Title: People Sitting on Concert in Casino
+Source: https://www.pexels.com/photo/people-sitting-on-concert-in-casino-16674070/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2400x1030 at 0,350 of the 2400x1600 download
+
+door-host-640 / door-host-960 (.avif, .webp)
+Photographer: Leonardo Delsabio
+Title: Live Music Performance in Mar del Plata Cafe
+Source: https://www.pexels.com/photo/live-music-performance-in-mar-del-plata-cafe-33731258/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1280x1600 at 560,0 of the 2400x1600 download
+
+stage-tables-640 / stage-tables-960 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Band at Nightclub
+Source: https://www.pexels.com/photo/band-at-nightclub-9419380/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1760x920 at 330,120 of the 2400x1600 download
+
+live-band-640 / live-band-960 (.avif, .webp)
+Photographer: Maor Attias
+Title: People at a Nightclub
+Source: https://www.pexels.com/photo/people-at-a-nightclub-5191742/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2400x1255 at 0,120 of the 2400x1600 download
+
+group-table-640 / group-table-960 (.avif, .webp)
+Photographer: RDNE Stock project
+Title: A Woman Wearing Leather Outfit Near Stage
+Source: https://www.pexels.com/photo/a-woman-wearing-leather-outfit-near-stage-6173891/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2400x1255 at 0,130 of the 2400x1600 download
+
+closing-640 / closing-960 (.avif, .webp)
+Photographer: cottonbro studio
+Title: A Man Playing Guitar in the Bar
+Source: https://www.pexels.com/photo/a-man-playing-guitar-in-the-bar-10177855/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1220x769 at 960,230 of the 2400x1600 download
+
+Resized derivatives without metadata: AVIF at quality 62, WebP at quality 80.
