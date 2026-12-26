@@ -1,6 +1,6 @@
 export type Line = string | (string | { nowrap: string })[];
 export type SpecialistPhoto = { base: string; widths: number[]; width: number; height: number; position: string; positionPhone?: string };
-export type FloatRow = { avatar?: string; name: string; detail: string; status: string };
+export type FloatRow = { name: string; detail: string; status: string };
 export type Float = { title: string; aside: string; total?: string; round?: 0 | 1; rows: FloatRow[] };
 export type Round = { time: string; group?: string; from: number; to: number; capacity: number };
 type Rounds = { screenTitle: string; day: string; count: string; rounds: [Round, Round]; unit: string; free: { before: string; after: string; available: string; full: string }; button: string; float: Float };
@@ -16,13 +16,13 @@ export type SpecialistCopy = {
     srText: string;
     steps: [string, string, string];
     customer: { shop: string; time: string; date: string; guestsLabel: string; guests: number; extraLabel: string; extraValue: string; confirm: string; payTitle: string; payLine: string; amount: string; payButton: string; paid: string; confirmed: string };
-    shop: { title: string; day: string; round: string; capacity: number; before: number; after: number; unit: string; free: { before: string; after: string }; guests: { initial: string; name: string; phone: string; count: string }[] };
+    shop: { title: string; day: string; round: string; capacity: number; before: number; after: number; unit: string; free: { before: string; after: string }; guests: { name: string; phone: string; count: string }[] };
     slip: { title: string; detail: string };
     line: { app: string; now: string; sender: string; message: string };
   };
   proof: {
     title: Line; body: string; srText: string;
-    card: { heading: string; name: string; rows: [string, string][]; extraHeading: string; extraLabel: string; extraValue: string };
+    card: { heading: string; rows: [string, string][]; extraHeading: string; extraLabel: string; extraValue: string };
   };
   timeline: {
     title: string; body: string; listLabel: string; active: 0 | 1 | 2 | 3;
@@ -39,7 +39,6 @@ export type SpecialistCopy = {
 };
 export type SpecialistPageData = {
   photos: Record<'hero' | 'proof' | 'closing', SpecialistPhoto> & { examples: [SpecialistPhoto, SpecialistPhoto, SpecialistPhoto] };
-  avatar: string;
   cost: { bookings: number; minutes: number; hourlyCost: number; missed: number; value: number };
   copy: { th: SpecialistCopy; en: SpecialistCopy; zh: SpecialistCopy };
 };
