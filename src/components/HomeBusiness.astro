@@ -1,0 +1,20 @@
+---
+import { localeFromPath } from '../i18n';
+import HomePhoto from './HomePhoto.astro';
+import Icon from './Icon.astro';
+const locale = localeFromPath(Astro.url.pathname);
+const base = `${locale === 'th' ? '' : `/${locale}`}/businesses/`;
+const view = '(max-width: 599px) 78vw, (max-width: 999px) 46vw, 300px';
+const cards = [
+  { photo: 'card-dining', sizes: [420, 720], width: 720, height: 960, slug: 'food-beverage/', title: 'ร้านอาหาร & เครื่องดื่ม', text: 'ให้ลูกค้าเลือกมื้อ เวลา และจำนวนคนก่อนมาถึง' },
+  { photo: 'card-beauty', sizes: [400], width: 400, height: 533, slug: 'services/', title: 'ความงาม & เวลเนส', text: 'เปิดเวลาจองนวด ดูแลผิว และทรีตเมนต์' },
+  { photo: 'card-fitness', sizes: [480], width: 480, height: 640, slug: 'fitness-sports/', title: 'ฟิตเนส & กีฬา', text: 'เปิดคลาสให้จอง พร้อมกำหนดจำนวนที่รับ' },
+  { photo: 'card-rentals', sizes: [420, 720], width: 720, height: 960, slug: '', title: 'ธุรกิจให้เช่า', text: 'รับจองห้อง สตูดิโอ และอุปกรณ์ตามช่วงเวลา' },
+];
+const more = ['การศึกษา & การสอน', 'อีเวนต์ & บัตรเข้างาน', 'การท่องเที่ยว & ที่พัก', 'บริการทั่วไป'];
+---
+<section id="business" class="hp-section hp-business bw-section" aria-labelledby="hp-business-title">
+  <div class="hp-head"><h2 id="hp-business-title">ธุรกิจแบบไหน<br />ก็รับจองได้</h2><p>ร้านอาหาร ร้านตัดผม ร้านเสริมสวย ร้านนวด ร้านทำเล็บ หรือคลาส คุณกำหนดเวลาและจำนวนที่รับ ลูกค้าเลือกรอบที่สะดวก</p></div>
+  <ul class="hp-cards">{cards.map(card => <li><a href={base + card.slug}><HomePhoto name={`home-story/${card.photo}`} sizes={card.sizes} width={card.width} height={card.height} at="50% 50%" view={view} /><div><h3>{card.title}</h3><p>{card.text}</p><span>ดูตัวอย่าง<Icon name="arrow-right" /></span></div></a></li>)}</ul>
+  <div class="hp-more"><ul>{more.map(name => <li>{name}</li>)}</ul><a href={base}>ดูธุรกิจทั้งหมด<Icon name="arrow-right" /></a></div>
+</section>

@@ -463,6 +463,10 @@ const headingSweep = () => {
 };
 
 export function start() {
+  if (document.querySelector('[data-season-quiet]')) {
+    setupGreeting();
+    return;
+  }
   fairyLights();
   shakeButtons();
   snowCaps();

@@ -2,23 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from './Navbar.astro';
 import HomeStory from './HomeStory.astro';
-import FeatureShowcase from './FeatureShowcase.astro';
-import Business from './Business.astro';
-import GettingStarted from './GettingStarted.astro';
+import HomeBusiness from './HomeBusiness.astro';
+import HomeFeatures from './HomeFeatures.astro';
+import HomeSteps from './HomeSteps.astro';
 import FAQ from './FAQ.astro';
 import HomeContact from './HomeContact.astro';
 import Footer from './Footer.astro';
 import SeasonalTheme from './SeasonalTheme.astro';
+import '../styles/home-page.css';
 ---
 <BaseLayout>
   <SeasonalTheme />
   <div id="bookingwhale">
     <div class="bw-page bw-ui-static">
       <Navbar />
-      <main id="main-content">
-        <HomeStory><Business /></HomeStory>
-        <FeatureShowcase continued />
-        <GettingStarted />
+      <main id="main-content" data-season-quiet>
+        <HomeStory><HomeBusiness /></HomeStory>
+        <HomeFeatures />
+        <HomeSteps />
         <FAQ />
         <HomeContact />
       </main>

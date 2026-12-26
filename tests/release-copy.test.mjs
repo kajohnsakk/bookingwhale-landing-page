@@ -24,7 +24,6 @@ test('primary CTA wording and contact scene photos are published', () => {
     const showcase = nodes.find(node => node.tagName === 'section' && attr(node, 'id') === 'bfs-showcase');
     assert.ok(showcase, `Feature showcase must be present for ${locale}`);
     const messages = JSON.parse(readFileSync(new URL('../src/i18n/messages.json', import.meta.url), 'utf8'));
-    const dictionary = JSON.parse(text(nodes.find(node => node.tagName === 'script' && attr(node, 'id') === 'bfs-i18n')));
-    for (const label of ['ปฏิทินการจอง', 'รายงานและใบเสร็จ']) assert.equal(locale === 'th' ? undefined : dictionary[label], locale === 'th' ? undefined : messages[label][locale]);
+    for (const label of ['ปฏิทินการจอง', 'รายงานและใบเสร็จ']) assert.ok(text(showcase).includes(locale === 'th' ? label : messages[label][locale]), label);
   }
 });

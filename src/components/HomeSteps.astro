@@ -1,0 +1,13 @@
+---
+import { contactPath, localeFromPath } from '../i18n';
+const contact = contactPath(localeFromPath(Astro.url.pathname));
+const steps = [
+  ['เชื่อม LINE OA ของร้าน', 'ใช้ LINE OA เดิมพาลูกค้าเข้าหน้าจอง'],
+  ['กำหนดรอบรับจอง', 'เลือกบริการ เวลา และจำนวนคนที่รับได้ในแต่ละรอบ'],
+  ['แชร์หน้าจองให้ลูกค้า', 'ส่งลิงก์ผ่าน LINE OA แล้วให้ลูกค้าเลือกจองเอง'],
+];
+---
+<section id="how" class="hp-section hp-steps bw-section" aria-labelledby="hp-steps-title">
+  <div class="hp-head"><h2 id="hp-steps-title"><span>เริ่มรับจอง</span>{' '}<span>ใน 3 ขั้นตอน</span></h2><a class="hs-button bw-start-button" href={contact}>เริ่มใช้งาน</a></div>
+  <ol>{steps.map(([title, text], index) => <li><i aria-hidden="true">{index + 1}</i><h3>{title}</h3><p>{text}</p></li>)}</ol>
+</section>

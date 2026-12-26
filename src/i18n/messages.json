@@ -3387,17 +3387,9 @@
     "en": "Couple room",
     "zh": "需要双人间"
   },
-  "จองคลาสได้ที่เมนูด้านล่าง": {
-    "en": "Book a class from the menu below",
-    "zh": "点击下方菜单预订课程"
-  },
   "จองคลาส": {
     "en": "Book a class",
     "zh": "预订课程"
-  },
-  "ตารางคลาส": {
-    "en": "Timetable",
-    "zh": "课程表"
   },
   "แผนที่สตูดิโอ": {
     "en": "Map",
@@ -3415,14 +3407,6 @@
     "en": "Every slot you hold",
     "zh": "为顾客保留的时段"
   },
-  "การ์ดลูกค้า คุณแพรว จองสนาม 1 เวลา 18:30 ขอยืมเสื้อทีม 2 ชุด": {
-    "en": "Customer card: Praew, court 1 at 18:30, 2 team shirts to borrow",
-    "zh": "顾客卡片：Praew，18:30 使用 1 号场，借用 2 件队服"
-  },
-  "วันนี้ 18:30 · สนาม 1": {
-    "en": "Today 18:30 · Court 1",
-    "zh": "今天 18:30 · 1号场"
-  },
   "ใช้บริการ": {
     "en": "Visits",
     "zh": "到访"
@@ -3431,8 +3415,92 @@
     "en": "4 times",
     "zh": "4 次"
   },
-  "ขอยืมเสื้อทีม 2 ชุด": {
-    "en": "2 team shirts",
-    "zh": "借 2 件队服"
+  "จองเวิร์กช็อปได้ที่เมนูด้านล่าง": {
+    "en": "Book a workshop from the menu below",
+    "zh": "点击下方菜单预订工作坊"
+  },
+  "จองเวิร์กช็อป": {
+    "en": "Book a workshop",
+    "zh": "预订工作坊"
+  },
+  "ตารางรอบ": {
+    "en": "Schedule",
+    "zh": "场次表"
+  },
+  "เวิร์กช็อป": {
+    "en": "Workshop",
+    "zh": "工作坊"
+  },
+  "ปั้นเซรามิก": {
+    "en": "Pottery",
+    "zh": "陶艺"
+  },
+  "การ์ดลูกค้า คุณแพรว จองคลาสมวยเวลา 18:30 ขอยืมนวม 1 คู่": {
+    "en": "Customer card: Praew, boxing class at 18:30, borrowing 1 pair of gloves",
+    "zh": "顾客卡片：Praew，18:30 拳击课，借用 1 副拳套"
+  },
+  "วันนี้ 18:30 · คลาสมวย": {
+    "en": "Today 18:30 · Boxing",
+    "zh": "今天 18:30 · 拳击课"
+  },
+  "ขอยืมนวม 1 คู่": {
+    "en": "Borrow gloves",
+    "zh": "借 1 副拳套"
+  },
+  "ดูตัวอย่าง": {
+    "en": "See examples",
+    "zh": "查看示例"
+  },
+  "ระบบจองออนไลน์": {
+    "en": "Everything a shop needs",
+    "zh": "店家所需的"
+  },
+  "ที่ร้านใช้ได้ครบ": {
+    "en": "to take bookings online",
+    "zh": "店家所需功能齐全"
+  },
+  "เห็นการจองทั้งวันในปฏิทินเดียว": {
+    "en": "See the whole day in one calendar",
+    "zh": "在一个日历中查看全天预订"
+  },
+  "กำหนดจำนวนที่รับแยกตามรอบ": {
+    "en": "Set the capacity of each round",
+    "zh": "为每个场次设定名额"
+  },
+  "ขายแพ็กเกจแบบเหมาครั้งล่วงหน้า": {
+    "en": "Sell multi-visit packages in advance",
+    "zh": "预先销售次数套餐"
+  },
+  "ลูกค้าแสดง QR ร้านสแกนเพื่อเช็กอิน": {
+    "en": "Customers show a QR code and you scan it",
+    "zh": "顾客出示二维码，店家扫码签到"
+  },
+  "ชวนลูกค้าให้คะแนนหลังใช้บริการ": {
+    "en": "Invite customers to rate their visit",
+    "zh": "邀请顾客在服务后评分"
+  },
+  "ดูรายงานการจองและยอดของร้าน": {
+    "en": "Review bookings and sales",
+    "zh": "查看预订报表和店铺营收"
+  },
+  "รอบวันเสาร์": {
+    "en": "Saturday rounds",
+    "zh": "周六场次"
+  },
+  "รับ 10 คนต่อรอบ": {
+    "en": "10 per round",
+    "zh": "每场 10 位"
+  },
+  "แพ็กเกจ 10 ครั้ง": {
+    "en": "10-visit package",
+    "zh": "10 次套餐"
+  },
+  "เหลือ 7 ครั้ง": {
+    "en": "7 visits left",
+    "zh": "剩余 7 次"
+  },
+  "การจองสัปดาห์นี้": {
+    "en": "Bookings this week",
+    "zh": "本周预订"
   }
 }

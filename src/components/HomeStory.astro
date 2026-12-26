@@ -12,7 +12,7 @@ const days = Array.from({ length: 35 }, (_, index) => ({ date: index < 4 ? 28 + 
 const wide = '(max-width: 999px) 100vw, 480px';
 ---
 <section id="top" class="hs-hero" data-scene="900,1900,3100,4000" aria-labelledby="hs-title">
-  <div class="hs-backdrop"><HomePhoto name="home-story/spa" sizes={[800, 1200]} width={1200} height={800} at="50% 88%" view="100vw" eager /></div>
+  <div class="hs-backdrop"><HomePhoto name="home-story/massage" sizes={[640, 960]} width={960} height={640} at="12% 50%" view="(max-width: 999px) 100vw, 56vw" eager /></div>
   <div class="hs-hero-in">
     <div class="hs-copy">
       <SeasonGreeting />
@@ -69,30 +69,30 @@ const wide = '(max-width: 999px) 100vw, 480px';
     <div class="hs-in">
       <h2 id="hs-story-title"><span>ดูแลทุกการจอง</span><span>ตั้งแต่เลือกเวลา</span>{' '}<span>จนถึงหน้าร้าน</span></h2>
       <div class="hs-media">
-        <HomePhoto name="home-story/pilates" sizes={[560, 960]} width={960} height={1152} at="50% 50%" view={wide} />
+        <HomePhoto name="home-story/workshop" sizes={[640, 960]} width={960} height={640} at="34% 50%" view={wide} />
         <HomePhone label="ลูกค้ากดจองจากเมนูใน LINE แล้วได้รับข้อความยืนยันและข้อความเตือน">
-          <div class="hs-chat-top"><Icon name="chevron-left" /><b>Whale Pilates</b><Icon name="search" /><Icon name="menu" /></div>
+          <div class="hs-chat-top"><Icon name="chevron-left" /><b>Whale Workshop</b><Icon name="search" /><Icon name="menu" /></div>
           <div class="hs-chat">
-            <div class="hs-say hs-s1"><span class="hs-seal"><b>Whale</b><b>Pilates</b></span><p>จองคลาสได้ที่เมนูด้านล่าง</p><small>18:02</small></div>
-            <div class="hs-say hs-s3"><span class="hs-seal"><b>Whale</b><b>Pilates</b></span>
-              <div class="hs-flex"><strong class="hs-flex-shop">Whale Pilates</strong><small>แจ้งเตือนการจอง</small><hr /><strong>จองเรียบร้อยแล้ว</strong><small>แล้วพบกันตามวันและเวลาที่จองไว้</small>
+            <div class="hs-say hs-s1"><span class="hs-seal"><b>Whale</b><b>Clay</b></span><p>จองเวิร์กช็อปได้ที่เมนูด้านล่าง</p><small>18:02</small></div>
+            <div class="hs-say hs-s3"><span class="hs-seal"><b>Whale</b><b>Clay</b></span>
+              <div class="hs-flex"><strong class="hs-flex-shop">Whale Workshop</strong><small>แจ้งเตือนการจอง</small><hr /><strong>จองเรียบร้อยแล้ว</strong><small>แล้วพบกันตามวันและเวลาที่จองไว้</small>
                 <div class="hs-when"><small>เสาร์ 16 ม.ค. 2570</small><b>18:30</b></div>
-                <dl><div><dt>คลาส</dt><dd>พิลาทิส</dd></div><div><dt>สถานะ</dt><dd class="hs-ok">ยืนยันแล้ว</dd></div></dl>
+                <dl><div><dt>เวิร์กช็อป</dt><dd>ปั้นเซรามิก</dd></div><div><dt>สถานะ</dt><dd class="hs-ok">ยืนยันแล้ว</dd></div></dl>
                 <em>ดูรายละเอียด</em></div><small>18:04</small></div>
           </div>
-          <div class="hs-rich"><div class="hs-rich-main"><b>จองคลาส</b><small>เลือกวันและเวลา</small><i class="hs-tap"></i></div><div>ตารางคลาส</div><div>แผนที่สตูดิโอ</div></div>
+          <div class="hs-rich"><div class="hs-rich-main"><b>จองเวิร์กช็อป</b><small>เลือกวันและเวลา</small><i class="hs-tap"></i></div><div>ตารางรอบ</div><div>แผนที่สตูดิโอ</div></div>
           <div class="hs-type"><Icon name="menu" /><span>เมนู</span></div>
         </HomePhone>
-        <div class="hs-push hs-s4" aria-hidden="true"><img src="/assets/line-mark-72.png" width="40" height="40" alt="" loading="lazy" /><div><b>Whale Pilates</b><p>ใกล้ถึงเวลาจองของคุณ</p></div><small>ตอนนี้</small></div>
+        <div class="hs-push hs-s4" aria-hidden="true"><img src="/assets/line-mark-72.png" width="40" height="40" alt="" loading="lazy" /><div><b>Whale Workshop</b><p>ใกล้ถึงเวลาจองของคุณ</p></div><small>ตอนนี้</small></div>
       </div>
       <div class="hs-text"><h3><span>ลูกค้าจองเอง</span><span>ไม่ต้องรอแชตตอบ</span></h3><p>เปิดจาก LINE OA ของร้าน เลือกวัน เวลา และจำนวนคน</p><ul><li>เห็นเฉพาะเวลาที่ยังว่าง</li><li>ไม่ต้องติดตั้งแอปเพิ่ม</li></ul></div>
     </div>
   </article>
 
   <article class="hs-chapter hs-dark hs-flip" data-scene="800,1700,2900,3900">
+    <div class="hs-bleed"><HomePhoto name="home-story/host" sizes={[960, 1600, 2200]} width={2200} height={1467} at="50% 30%" view="100vw" /></div>
     <div class="hs-in">
       <div class="hs-media">
-        <HomePhoto name="home-story/tables" sizes={[560, 960]} width={960} height={1152} at="50% 50%" view={wide} />
         <HomePhone label="ลูกค้าแนบสลิปมัดจำ 500 บาท ระบบตรวจแล้วยืนยันการจอง">
           <div class="hs-view hs-pay">
             <div class="hs-nav"><Icon name="arrow-left" /><b>ชำระเงิน</b></div>
@@ -114,15 +114,14 @@ const wide = '(max-width: 999px) 100vw, 480px';
   <article class="hs-chapter hs-team" data-scene="700,1500,2300">
     <div class="hs-in">
       <div class="hs-media">
-        <HomePhoto name="home-story/court" sizes={[525]} width={525} height={630} at="50% 50%" view={wide} />
-        <div class="hs-guest hs-s1" role="img" aria-label="การ์ดลูกค้า คุณแพรว จองสนาม 1 เวลา 18:30 ขอยืมเสื้อทีม 2 ชุด">
-          <div class="hs-guest-top"><span>พร</span><div><strong>คุณแพรว</strong><small>วันนี้ 18:30 · สนาม 1</small></div></div>
-          <ul><li class="hs-s2"><small>ใช้บริการ</small><b>มาแล้ว 4 ครั้ง</b></li><li class="hs-s3"><small>หมายเหตุ</small><b>ขอยืมเสื้อทีม 2 ชุด</b></li></ul>
+        <HomePhoto name="home-story/boxing" sizes={[640, 960]} width={960} height={640} at="50% 30%" view={wide} />
+        <div class="hs-guest hs-s1" role="img" aria-label="การ์ดลูกค้า คุณแพรว จองคลาสมวยเวลา 18:30 ขอยืมนวม 1 คู่">
+          <div class="hs-guest-top"><span>พร</span><div><strong>คุณแพรว</strong><small>วันนี้ 18:30 · คลาสมวย</small></div></div>
+          <ul><li class="hs-s2"><small>ใช้บริการ</small><b>มาแล้ว 4 ครั้ง</b></li><li class="hs-s3"><small>หมายเหตุ</small><b>ขอยืมนวม 1 คู่</b></li></ul>
         </div>
       </div>
       <div class="hs-text"><h3><span>ทีมรู้ก่อนเปิดร้าน</span><span>ว่าวันนี้ใครจะมา</span></h3><p>รายการจองรวมอยู่หน้าเดียว พร้อมหมายเหตุจากลูกค้า</p><ul><li>ดูตามรอบและจำนวนที่รับ</li><li>เปิดดูประวัติการจองของลูกค้า</li></ul></div>
     </div>
   </article>
-  <p class="hs-note">ชื่อ เวลา และยอดเงินในภาพเป็นข้อมูลตัวอย่าง</p>
 </section>
 <script>import '../scripts/home-story.ts';</script>
