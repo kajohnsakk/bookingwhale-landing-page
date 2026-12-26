@@ -1,0 +1,54 @@
+Hotel restaurant page photography, added 2026-12-26.
+Illustrative stock photographs, not Booking Whale customer endorsements.
+License for every photo: https://www.pexels.com/license/
+Each source page links to the Pexels License.
+
+coffee-service-800 / coffee-service-1280 / coffee-service-1920 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Person Pouring Coffee on White Ceramic Cup
+Source: https://www.pexels.com/photo/person-pouring-coffee-on-white-ceramic-cup-6466304/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2700x2133 at 500,0 of the 3200x2133 download
+
+breakfast-plate-640 / breakfast-plate-1200 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Delicious Breakfast Poached Eggs and Salmon with Caviar on White Ceramic Plate
+Source: https://www.pexels.com/photo/delicious-breakfast-poached-eggs-and-salmon-with-caviar-on-white-ceramic-plate-6466287/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2615x3560 at 0,180 of the 2615x3922 download
+
+lunch-buffet-640 / lunch-buffet-1200 (.avif, .webp)
+Photographer: Western Skyline Hotel
+Title: A Buffet with Fruit Snacks
+Source: https://www.pexels.com/photo/a-buffet-with-fruit-snacks-4873365/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1200x1056 at 320,1080 of the 3200x2136 download
+
+dinner-640 / dinner-1200 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Person Removing the Cloche
+Source: https://www.pexels.com/photo/person-removing-the-cloche-6466301/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1600x2133 at 850,0 of the 3200x2133 download
+
+brunch-table-800 / brunch-table-1600 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Person Serving Order on Hotel Room Service
+Source: https://www.pexels.com/photo/person-serving-order-on-hotel-room-service-6466289/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2700x2133 at 0,0 of the 3200x2133 download
+
+hotel-room-640 / hotel-room-1200 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Food Served on Table in a Hotel Room
+Source: https://www.pexels.com/photo/food-served-on-table-in-a-hotel-room-6466290/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2133x2700 at 0,500 of the 2133x3200 download
+
+Resized derivatives without metadata: AVIF at quality 62, WebP at quality 80.
