@@ -1,0 +1,11 @@
+---
+import { contactPath, localeFromPath } from '../i18n';
+import HomePhoto from './HomePhoto.astro';
+const contact = contactPath(localeFromPath(Astro.url.pathname));
+---
+<section id="contact" class="hs-contact" aria-labelledby="hs-contact-title">
+  <div class="hs-contact-copy"><h2 id="hs-contact-title"><span>คุยกับทีมงาน</span><span>ก่อนเริ่มใช้</span></h2>
+    <p><a href="tel:+66970166045">097-016-6045</a><a href="mailto:info@bookingwhale.co">info@bookingwhale.co</a></p>
+    <a class="hs-button hs-light bw-start-button" href={contact}>เริ่มใช้งาน</a></div>
+  <HomePhoto name="contact/team-wide" sizes={[960, 1440]} width={1440} height={960} at="50% 40%" view="(max-width: 999px) 100vw, 50vw" />
+</section>

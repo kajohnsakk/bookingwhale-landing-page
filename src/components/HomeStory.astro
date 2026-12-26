@@ -1,0 +1,98 @@
+---
+import { contactPath, localeFromPath } from '../i18n';
+import { clients } from '../data/clients';
+import HomePhoto from './HomePhoto.astro';
+import SeasonGreeting from './SeasonGreeting.astro';
+import '../styles/home-story.css';
+const contact = contactPath(localeFromPath(Astro.url.pathname));
+const days = [['พฤ', 24], ['ศ', 25], ['ส', 26], ['อา', 27], ['จ', 28]];
+const list = [['คุณนัท', '4 คน', 'ขอเก้าอี้เด็ก'], ['คุณมินท์', '2 คน', 'แพ้กุ้ง'], ['คุณแพรว', '2 คน', 'ฉลองวันครบรอบ']];
+---
+<section id="top" class="hs-hero" data-scene="700,1500,2700,3400" aria-labelledby="hs-title">
+  <div class="hs-copy">
+    <SeasonGreeting />
+    <h1 id="hs-title"><span>ระบบจองคิว</span><span>ผ่าน LINE OA</span></h1>
+    <p><span>ลูกค้าเลือกวันและเวลาเองใน LINE</span><span>ร้านเห็นทุกการจองในที่เดียว</span></p>
+    <div class="hs-actions"><a class="hs-button bw-start-button" href={contact}>เริ่มใช้งาน</a><a class="hs-link" href="#features">ดูขั้นตอนการจอง</a></div>
+  </div>
+  <div class="hs-stage">
+    <HomePhoto name="home-story/evening" sizes={[640, 1120]} width={1120} height={747} at="42% 50%" view="(max-width: 999px) 100vw, 58vw" eager />
+    <div class="hs-board" role="img" aria-label="หน้าจอร้าน การจองของคุณแพรวเข้าตารางทันที">
+      <div class="hs-board-top"><strong>เสาร์ 26 ธันวาคม</strong><span>รอบ 19:00</span></div>
+      <div class="hs-board-count"><span>จองแล้ว</span><b data-from="6" data-to="8">8</b><span>จาก 10 ที่</span></div>
+      <div class="hs-rows">{list.map(([name, size], index) => <div class:list={['hs-row', index === 2 && 'hs-new']}><b>{name}</b><span>{size}</span><span>{index === 1 ? 'รอมัดจำ' : 'มัดจำแล้ว'}</span></div>)}</div>
+    </div>
+    <div class="hs-phone" role="img" aria-label="หน้าจอลูกค้า เลือกเวลา 19:00 แล้วจองสำเร็จ"><div class="hs-glass">
+      <div class="hs-status"><b>9:41</b><i></i><u></u></div>
+      <div class="hs-view">
+        <img class="hs-cover" src="/assets/product-captures/restaurant-cover.jpg" width="640" height="360" alt="" decoding="async" />
+        <div class="hs-shop"><b>ครัวต้นมะขาม</b><span>จองโต๊ะ · 2 คน</span></div>
+        <div class="hs-days">{days.map(([day, date]) => <div class:list={[date === 26 && 'is-on']}><small>{day}</small><b>{date}</b></div>)}</div>
+        <div class="hs-slot hs-full"><b>17:30</b><span>เต็มแล้ว</span></div>
+        <div class="hs-slot hs-pick"><b>19:00</b><span>ว่าง 4 ที่</span><i class="hs-tap"></i></div>
+        <div class="hs-slot"><b>20:30</b><span>ว่าง 6 ที่</span></div>
+        <div class="hs-cta"><span>ยืนยันการจอง</span><i class="hs-tap"></i></div>
+      </div>
+      <div class="hs-view hs-done">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 25l10 10 19-22" /></svg>
+        <strong>จองสำเร็จ</strong><p>ครัวต้นมะขาม</p>
+        <dl><div><dt>วันที่</dt><dd>เสาร์ 26 ธ.ค.</dd></div><div><dt>เวลา</dt><dd>19:00</dd></div><div><dt>จำนวน</dt><dd>2 คน</dd></div><div><dt>ผู้จอง</dt><dd>คุณแพรว</dd></div></dl>
+      </div>
+    </div></div>
+    <button class="hs-pause" type="button" aria-pressed="false" aria-label="หยุดภาพเคลื่อนไหว" hidden><i></i><i></i></button>
+  </div>
+</section>
+
+<section class="hs-clients" id="clients" aria-labelledby="hs-clients-title">
+  <h2 id="hs-clients-title">ร้านที่รับจองผ่าน Booking Whale</h2>
+  <ul>{clients.map(client => <li><img src={client.avatar} width="56" height="56" alt="" loading="lazy" decoding="async" /><div><b>{client.name}</b><span>{(client.locations ?? []).map((place, index) => <Fragment>{index > 0 && <i> · </i>}<span>{place.label}</span></Fragment>)}</span></div></li>)}</ul>
+</section>
+
+<section class="hs-story" id="features" aria-labelledby="hs-story-title">
+  <h2 id="hs-story-title"><span>ดูแลทุกการจอง</span><span>ตั้งแต่เลือกเวลา</span>{' '}<span>จนถึงหน้าร้าน</span></h2>
+
+  <article class="hs-chapter" data-scene="600,1700,2500,4300">
+    <div class="hs-media">
+      <HomePhoto name="home-story/phone" sizes={[640, 960]} width={960} height={720} at="50% 100%" view="(max-width: 999px) 100vw, 55vw" />
+      <div class="hs-phone" role="img" aria-label="ลูกค้ากดจองจากเมนูใน LINE แล้วได้รับข้อความยืนยันและข้อความเตือน"><div class="hs-glass">
+        <div class="hs-status"><b>9:41</b><i></i><u></u></div>
+        <div class="hs-chat-top"><b>ครัวต้นมะขาม</b><img src="/assets/line-mark-72.png" width="24" height="24" alt="" loading="lazy" /></div>
+        <div class="hs-chat">
+          <div class="hs-bubble hs-s1">จองโต๊ะได้ที่เมนูด้านล่าง</div>
+          <div class="hs-ticket hs-s3"><b>ยืนยันการจองแล้ว</b><p><span>เสาร์ 26 ธ.ค. · 19:00</span><span>2 คน · คุณแพรว</span></p><em>ดูการจอง</em></div>
+          <div class="hs-bubble hs-s4"><span>พรุ่งนี้พบกันเวลา 19:00</span></div>
+        </div>
+        <div class="hs-menu"><div class="hs-menu-main"><span>จองโต๊ะ</span><i class="hs-tap"></i></div><div>เมนูอาหาร</div><div>แผนที่ร้าน</div></div>
+      </div></div>
+    </div>
+    <div class="hs-text"><h3><span>ลูกค้าจองเอง</span><span>ไม่ต้องรอแชตตอบ</span></h3><p>เปิดจาก LINE OA ของร้าน เลือกวัน เวลา และจำนวนคน</p><ul><li>เห็นเฉพาะเวลาที่ยังว่าง</li><li>ไม่ต้องติดตั้งแอปเพิ่ม</li></ul></div>
+  </article>
+
+  <article class="hs-chapter hs-flip" data-scene="700,1500,2800,3500">
+    <div class="hs-media">
+      <HomePhoto name="home-story/table" sizes={[640, 1120]} width={1120} height={747} at="60% 50%" view="(max-width: 999px) 100vw, 55vw" />
+      <div class="hs-phone" role="img" aria-label="ลูกค้าแนบสลิปมัดจำ 500 บาท ระบบตรวจแล้วเปลี่ยนสถานะเป็นชำระแล้ว"><div class="hs-glass">
+        <div class="hs-status"><b>9:41</b><i></i><u></u></div>
+        <div class="hs-pay"><span>มัดจำ</span><strong>฿500</strong>
+          <dl><div><dt>ร้าน</dt><dd>ครัวต้นมะขาม</dd></div><div><dt>วันที่</dt><dd>เสาร์ 26 ธ.ค.</dd></div><div><dt>เวลา</dt><dd>19:00</dd></div><div><dt>สถานะ</dt><dd class="hs-swap"><span>รอสลิป</span><span>ชำระแล้ว</span></dd></div></dl>
+          <div class="hs-verified hs-s4"><b>ตรวจสลิปแล้ว</b><span>ยอดเงินและบัญชีผู้รับตรงกัน</span></div>
+        </div>
+      </div></div>
+      <div class="hs-slip hs-s2" aria-hidden="true"><span>โอนเงินสำเร็จ</span><strong>฿500.00</strong><p><span>จาก</span><b>คุณแพรว</b></p><p><span>ถึง</span><b>ครัวต้นมะขาม</b></p><i class="hs-scan"></i></div>
+    </div>
+    <div class="hs-text"><h3><span>โต๊ะที่เก็บไว้</span><span>มีมัดจำรองรับ</span></h3><p>ร้านกำหนดยอดมัดจำ ระบบตรวจสลิปก่อนยืนยันการจอง</p><ul><li>ตั้งยอดมัดจำแยกตามบริการ</li><li>ดูสถานะการชำระได้ทุกการจอง</li></ul></div>
+  </article>
+
+  <article class="hs-chapter hs-team" data-scene="700,1700,2700,3700">
+    <div class="hs-media">
+      <HomePhoto name="home-story/team" sizes={[640, 960]} width={960} height={502} at="30% 50%" view="(max-width: 999px) 100vw, 55vw" />
+      <div class="hs-board hs-floor" role="img" aria-label="หน้าจอร้าน ลูกค้าทยอยเช็กอินในรอบ 19:00">
+        <div class="hs-board-top"><strong>รอบ 19:00</strong><span>8 จาก 10 ที่</span></div>
+        <div class="hs-rows">{list.map(([name, size, note], index) => <div class={`hs-row ${['hs-in1', 'hs-in2', 'hs-in3'][index]}`}><div><b>{name}</b><span>{note}</span></div><span>{size}</span><span class="hs-swap"><span>ยืนยันแล้ว</span><span>เช็กอินแล้ว</span></span></div>)}</div>
+      </div>
+    </div>
+    <div class="hs-text"><h3><span>ทีมรู้ก่อนเปิดร้าน</span><span>ว่าวันนี้ใครจะมา</span></h3><p>รายการจองรวมอยู่หน้าเดียว พร้อมหมายเหตุจากลูกค้า</p><ul><li>ดูตามรอบและจำนวนที่รับ</li><li>เปิดดูประวัติการจองของลูกค้า</li></ul></div>
+  </article>
+  <p class="hs-note">ชื่อ เวลา และยอดเงินในภาพเป็นข้อมูลตัวอย่าง</p>
+</section>
+<script>import '../scripts/home-story.ts';</script>

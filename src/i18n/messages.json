@@ -3010,5 +3010,261 @@
   "ระบบจองคิวออนไลน์": {
     "en": "Online booking system",
     "zh": "在线预订系统"
+  },
+  "ลูกค้าเลือกวันและเวลาเองใน LINE": {
+    "en": "Customers pick a date and time in LINE",
+    "zh": "顾客在 LINE 中自行选择日期和时间"
+  },
+  "ร้านเห็นทุกการจองในที่เดียว": {
+    "en": "You see every booking in one place",
+    "zh": "店家在一处查看所有预订"
+  },
+  "หน้าจอร้าน การจองของคุณแพรวเข้าตารางทันที": {
+    "en": "Shop screen: Praew’s booking joins the list right away",
+    "zh": "店家画面：Praew 的预订立即进入列表"
+  },
+  "เสาร์ 26 ธันวาคม": {
+    "en": "Saturday 26 December",
+    "zh": "12月26日 星期六"
+  },
+  "รอบ 19:00": {
+    "en": "19:00 round",
+    "zh": "19:00 场次"
+  },
+  "จาก 10 ที่": {
+    "en": "of 10 seats",
+    "zh": "/ 10 席"
+  },
+  "8 จาก 10 ที่": {
+    "en": "8 of 10 seats",
+    "zh": "8 / 10 席"
+  },
+  "คุณนัท": {
+    "en": "Nat",
+    "zh": "Nat"
+  },
+  "คุณมินท์": {
+    "en": "Mint",
+    "zh": "Mint"
+  },
+  "คุณแพรว": {
+    "en": "Praew",
+    "zh": "Praew"
+  },
+  "รอมัดจำ": {
+    "en": "Deposit due",
+    "zh": "待付订金"
+  },
+  "มัดจำแล้ว": {
+    "en": "Deposit paid",
+    "zh": "已付订金"
+  },
+  "ขอเก้าอี้เด็ก": {
+    "en": "Needs a high chair",
+    "zh": "需要儿童椅"
+  },
+  "แพ้กุ้ง": {
+    "en": "Shrimp allergy",
+    "zh": "对虾过敏"
+  },
+  "ฉลองวันครบรอบ": {
+    "en": "Anniversary dinner",
+    "zh": "周年庆祝"
+  },
+  "หน้าจอลูกค้า เลือกเวลา 19:00 แล้วจองสำเร็จ": {
+    "en": "Customer screen: 19:00 is chosen and the booking is confirmed",
+    "zh": "顾客画面：选择 19:00 并预订成功"
+  },
+  "ครัวต้นมะขาม": {
+    "en": "Tamarind Kitchen",
+    "zh": "Tamarind Kitchen"
+  },
+  "เต็มแล้ว": {
+    "en": "Full",
+    "zh": "已满"
+  },
+  "ว่าง 4 ที่": {
+    "en": "4 seats left",
+    "zh": "余 4 席"
+  },
+  "ว่าง 6 ที่": {
+    "en": "6 seats left",
+    "zh": "余 6 席"
+  },
+  "วันที่": {
+    "en": "Date",
+    "zh": "日期"
+  },
+  "เสาร์ 26 ธ.ค.": {
+    "en": "Sat 26 Dec",
+    "zh": "12月26日 周六"
+  },
+  "จำนวน": {
+    "en": "Guests",
+    "zh": "人数"
+  },
+  "ผู้จอง": {
+    "en": "Name",
+    "zh": "预订人"
+  },
+  "หยุดภาพเคลื่อนไหว": {
+    "en": "Pause animation",
+    "zh": "暂停动画"
+  },
+  "ร้านที่รับจองผ่าน Booking Whale": {
+    "en": "Taking bookings with Booking Whale",
+    "zh": "使用 Booking Whale 接受预订的店家"
+  },
+  "ดูแลทุกการจอง": {
+    "en": "Every booking looked after,",
+    "zh": "照看每一笔预订"
+  },
+  "ตั้งแต่เลือกเวลา": {
+    "en": "from choosing a time",
+    "zh": "从选择时间"
+  },
+  "จนถึงหน้าร้าน": {
+    "en": "to arriving at the door",
+    "zh": "到顾客到店"
+  },
+  "ลูกค้ากดจองจากเมนูใน LINE แล้วได้รับข้อความยืนยันและข้อความเตือน": {
+    "en": "A customer books from the LINE menu, then gets a confirmation and a reminder",
+    "zh": "顾客通过 LINE 菜单预订，随后收到确认和提醒"
+  },
+  "จองโต๊ะได้ที่เมนูด้านล่าง": {
+    "en": "Book a table from the menu below",
+    "zh": "请从下方菜单订位"
+  },
+  "ยืนยันการจองแล้ว": {
+    "en": "Booking confirmed",
+    "zh": "预订已确认"
+  },
+  "เสาร์ 26 ธ.ค. · 19:00": {
+    "en": "Sat 26 Dec · 19:00",
+    "zh": "12月26日 周六 · 19:00"
+  },
+  "2 คน · คุณแพรว": {
+    "en": "2 guests · Praew",
+    "zh": "2 位 · Praew"
+  },
+  "ดูการจอง": {
+    "en": "View booking",
+    "zh": "查看预订"
+  },
+  "พรุ่งนี้พบกันเวลา 19:00": {
+    "en": "See you tomorrow at 19:00",
+    "zh": "明天 19:00 见"
+  },
+  "เมนูอาหาร": {
+    "en": "Menu",
+    "zh": "菜单"
+  },
+  "แผนที่ร้าน": {
+    "en": "Map",
+    "zh": "地图"
+  },
+  "ไม่ต้องรอแชตตอบ": {
+    "en": "no waiting for a reply",
+    "zh": "无需等待聊天回复"
+  },
+  "เปิดจาก LINE OA ของร้าน เลือกวัน เวลา และจำนวนคน": {
+    "en": "They open your LINE OA and choose the date, time and party size.",
+    "zh": "打开店家的 LINE OA，选择日期、时间和人数。"
+  },
+  "เห็นเฉพาะเวลาที่ยังว่าง": {
+    "en": "Only free times are offered",
+    "zh": "只显示可预订的时间"
+  },
+  "ไม่ต้องติดตั้งแอปเพิ่ม": {
+    "en": "No extra app to install",
+    "zh": "无需另外安装应用"
+  },
+  "ลูกค้าแนบสลิปมัดจำ 500 บาท ระบบตรวจแล้วเปลี่ยนสถานะเป็นชำระแล้ว": {
+    "en": "A customer attaches a 500 baht deposit slip; it is checked and marked as paid",
+    "zh": "顾客上传 500 泰铢订金转账单，系统核验后显示已付款"
+  },
+  "ร้าน": {
+    "en": "Shop",
+    "zh": "店家"
+  },
+  "รอสลิป": {
+    "en": "Awaiting slip",
+    "zh": "待上传转账单"
+  },
+  "ชำระแล้ว": {
+    "en": "Paid",
+    "zh": "已付款"
+  },
+  "ยอดเงินและบัญชีผู้รับตรงกัน": {
+    "en": "Amount and receiving account match",
+    "zh": "金额与收款账户一致"
+  },
+  "โอนเงินสำเร็จ": {
+    "en": "Transfer successful",
+    "zh": "转账成功"
+  },
+  "จาก": {
+    "en": "From",
+    "zh": "付款方"
+  },
+  "ถึง": {
+    "en": "To",
+    "zh": "收款方"
+  },
+  "โต๊ะที่เก็บไว้": {
+    "en": "Every table you hold",
+    "zh": "为顾客保留的座位"
+  },
+  "มีมัดจำรองรับ": {
+    "en": "has a deposit behind it",
+    "zh": "有订金保障"
+  },
+  "ร้านกำหนดยอดมัดจำ ระบบตรวจสลิปก่อนยืนยันการจอง": {
+    "en": "You set the deposit. The slip is checked before the booking is confirmed.",
+    "zh": "由店家设定订金，系统核验转账单后才确认预订。"
+  },
+  "ตั้งยอดมัดจำแยกตามบริการ": {
+    "en": "Set a deposit for each service",
+    "zh": "按服务分别设定订金"
+  },
+  "ดูสถานะการชำระได้ทุกการจอง": {
+    "en": "See the payment status of every booking",
+    "zh": "查看每笔预订的付款状态"
+  },
+  "หน้าจอร้าน ลูกค้าทยอยเช็กอินในรอบ 19:00": {
+    "en": "Shop screen: guests check in for the 19:00 round",
+    "zh": "店家画面：19:00 场次的顾客陆续签到"
+  },
+  "ทีมรู้ก่อนเปิดร้าน": {
+    "en": "Know who is coming",
+    "zh": "开店之前"
+  },
+  "ว่าวันนี้ใครจะมา": {
+    "en": "before you open",
+    "zh": "就知道今天谁会来"
+  },
+  "รายการจองรวมอยู่หน้าเดียว พร้อมหมายเหตุจากลูกค้า": {
+    "en": "All bookings on one page, with each customer’s notes.",
+    "zh": "所有预订集中在一页，并附顾客备注。"
+  },
+  "ดูตามรอบและจำนวนที่รับ": {
+    "en": "View by round and capacity",
+    "zh": "按场次和接待人数查看"
+  },
+  "เปิดดูประวัติการจองของลูกค้า": {
+    "en": "Open a customer’s booking history",
+    "zh": "查看顾客的预订记录"
+  },
+  "ชื่อ เวลา และยอดเงินในภาพเป็นข้อมูลตัวอย่าง": {
+    "en": "Names, times and amounts shown are sample data",
+    "zh": "图中的姓名、时间和金额均为示例数据"
+  },
+  "ก่อนเริ่มใช้": {
+    "en": "before you start",
+    "zh": "开始使用之前"
+  },
+  "ระบบจองคิว": {
+    "en": "Booking system",
+    "zh": "预订系统"
   }
 }
