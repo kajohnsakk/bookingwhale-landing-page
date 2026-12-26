@@ -1,0 +1,15 @@
+---
+interface Props { title: string; tag: string }
+const { title, tag } = Astro.props;
+const lines = [52, 60, 68, 76, 84, 92, 100, 100];
+---
+<div class="sf-staff">
+  <div class="sf-side"><img src="/assets/showcase/logo.webp" width="26" height="26" alt="" loading="lazy" decoding="async" /><span class="sf-side-current"></span><span></span><span></span><span></span><span></span></div>
+  <div class="sf-staff-main">
+    <div class="sf-staff-bar"><span class="sf-staff-title">{title}</span><span class="sf-tag">{tag}</span></div>
+    <div class="sf-staff-body">
+      <div class="sf-staff-cards"><slot /></div>
+      <div class="sf-staff-list">{lines.map(width => <div class="sf-staff-row"><span class="sf-line"></span><span class="sf-staff-lines"><span class="sf-line" style={`width:${width}%`}></span><span class="sf-line"></span></span></div>)}</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+---
+import { seconds, type RollMotion } from './scene-motion';
+interface Props { motion: RollMotion }
+const { values, at, gap } = Astro.props.motion;
+const style = `--sf-at:${seconds(at)};--sf-gap:${seconds(gap)};--sf-roll:${seconds(Math.min(.35, gap || .35))}`;
+---
+{values.length > 1 ? <span class="sf-roll" style={style}>{values.map((value, index) => <span class="sf-roll-item" style={`--sf-i:${index}`}>{value}</span>)}</span> : values[0]}

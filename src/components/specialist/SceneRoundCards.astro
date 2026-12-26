@@ -1,0 +1,14 @@
+---
+import SceneCount from './SceneCount.astro';
+import { seatTimes, seconds, type CountMotion } from './scene-motion';
+import type { Round } from '../../data/specialist/types';
+interface Props { rounds: Round[]; motions: CountMotion[]; unit: string }
+const { rounds, motions, unit } = Astro.props;
+---
+{rounds.map((round, index) => (
+  <div class="sf-round">
+    <span class="sf-round-time">{round.time}</span>
+    <span class="sf-round-count"><span class="sf-round-number"><SceneCount motion={motions[index]} />/{round.capacity}</span>{unit}</span>
+    {round.capacity <= 12 && <span class="sf-seats" style={`--sf-seats:${round.capacity}`}>{seatTimes(round, motions[index]).map(time => <span class="sf-seat">{time !== null && <span class:list={['sf-seat-taken', time > 0 && 'sf-fade']} style={time > 0 ? `--sf-at:${seconds(time)};--sf-time:.25s` : undefined}></span>}</span>)}</span>}
+  </div>
+))}

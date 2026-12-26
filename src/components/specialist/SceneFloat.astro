@@ -1,0 +1,23 @@
+---
+import SceneCount from './SceneCount.astro';
+import { roundMotions } from './scene-motion';
+import type { Scene } from '../../data/specialist/types';
+interface Props { scene: Scene }
+const { scene } = Astro.props;
+const { title, aside, total, rows, round = 1 } = scene.float;
+const counted = scene.kind !== 'limit' && total?.startsWith(`${scene.rounds[round].to}/`) ? { motion: roundMotions(scene)[round], rest: total.slice(`${scene.rounds[round].to}`.length) } : null;
+const rowTime = { rounds: '1.3s', groups: '1.1s', limit: '1.8s' }[scene.kind];
+---
+<div class="sf-float">
+  <div class="sf-float-head">
+    <span>{title}</span>
+    <span class:list={['sf-float-aside', scene.kind !== 'groups' && 'sf-float-date']}>{aside}</span>
+    {total && <span class="sf-float-total">{counted ? <><SceneCount motion={counted.motion} />{counted.rest}</> : total}</span>}
+  </div>
+  {rows.map(({ avatar, name, detail, status }, index) => (
+    <div class:list={['sf-float-row', !avatar && 'sf-float-plain', index > 0 && 'sf-enter sf-enter-side']} style={index > 0 ? `--sf-at:${rowTime}` : undefined}>
+      {avatar && <img src={avatar} width="28" height="28" alt="" loading="lazy" decoding="async" />}
+      <span class="sf-float-name">{name}</span><span class="sf-float-detail">{detail}</span><span class={avatar ? 'sf-pill' : 'sf-tag'}>{status}</span>
+    </div>
+  ))}
+</div>
