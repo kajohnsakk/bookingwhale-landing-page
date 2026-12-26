@@ -15,7 +15,7 @@ const th: TableCopy = {
     guests: 'จำนวนคน', menu: 'เมนูชิม 8 คอร์ส', sum: '3,500 × 6 คน', confirm: 'จองและชำระ',
   },
   notice: { date: '14 ม.ค.', message: 'ใกล้ถึงเวลาจองของคุณ' },
-  paid: { status: 'ตรวจสลิปแล้ว', booking: 'Daniel Carter · 6 คน · ส. 16 ม.ค.' },
+  paid: { status: 'ตรวจสลิปแล้ว', booking: '6 คน · ส. 16 ม.ค. · 19:00' },
   clients: { title: 'ร้านที่รับจองผ่าน Booking Whale', places: { 'kaito-omakase': 'ทองหล่อ และนิฮอนมาชิ', 'kinji-omakase': 'พัทยา', 'ralph-house': 'ลาดพร้าว' } },
   kitchen: {
     title: [{ nowrap: 'ครัวเตรียมได้พอดี' }, ' ', { nowrap: 'เพราะรู้ก่อนแขกมาถึง' }],
@@ -23,7 +23,7 @@ const th: TableCopy = {
       title: 'รู้ว่าใครทานอะไรไม่ได้',
       body: ['ผู้จองกรอกแทนทั้งกลุ่ม', { nowrap: 'ตั้งแต่ตอนจอง' }, ' ', { nowrap: 'ครัวจึงปรับจานได้' }, { nowrap: 'ก่อนลงมือทำ' }],
       photoAlt: 'เชฟในชุดดำกำลังเตรียมอาหารหน้าเคาน์เตอร์',
-      srText: 'ตัวอย่างการจองของ Daniel Carter ฉลองวันเกิด 6 คน แพ้ถั่ว 1 คน',
+      srText: 'ตัวอย่างการจองเพื่อฉลองวันเกิด 6 คน แพ้ถั่ว 1 คน',
       card: { occasion: 'ฉลองวันเกิด · 6 คน', need: 'แพ้ถั่ว 1 คน' },
     },
     month: {
@@ -84,7 +84,7 @@ const en: TableCopy = {
     guests: 'Guests', menu: '8-course tasting', sum: '3,500 × 6 guests', confirm: 'Book and pay',
   },
   notice: { date: '14 Jan', message: 'Your booking is coming up' },
-  paid: { status: 'Slip checked', booking: 'Daniel Carter · 6 guests · Sat 16 Jan' },
+  paid: { status: 'Slip checked', booking: '6 guests · Sat 16 Jan · 19:00' },
   clients: { title: 'Taking bookings with Booking Whale', places: { 'kaito-omakase': 'Thonglor and Nihonmachi', 'kinji-omakase': 'Pattaya', 'ralph-house': 'Lat Phrao' } },
   kitchen: {
     title: ['Prep exactly what you need, ', { nowrap: 'before guests arrive' }],
@@ -92,7 +92,7 @@ const en: TableCopy = {
       title: 'Know what each group can’t eat',
       body: 'The person booking fills it in for everyone, so the kitchen can change a plate before cooking starts.',
       photoAlt: 'A chef in black preparing food at the counter',
-      srText: 'Sample booking: Daniel Carter, birthday, 6 guests, 1 nut allergy.',
+      srText: 'Sample booking: a birthday for 6 guests, 1 nut allergy.',
       card: { occasion: 'Birthday · 6 guests', need: '1 nut allergy' },
     },
     month: {
@@ -153,7 +153,7 @@ const zh: TableCopy = {
     guests: '人数', menu: '8 道品鉴菜单', sum: '3,500 × 6 位', confirm: '预订并付款',
   },
   notice: { date: '1月14日', message: '您的预订时间快到了' },
-  paid: { status: '凭证已核对', booking: 'Daniel Carter · 6 位 · 1月16日 周六' },
+  paid: { status: '凭证已核对', booking: '6 位 · 1月16日 周六 · 19:00' },
   clients: { title: '正在使用 Booking Whale 的餐厅', places: { 'kaito-omakase': '通罗与 Nihonmachi', 'kinji-omakase': '芭提雅', 'ralph-house': '拉抛' } },
   kitchen: {
     title: [{ nowrap: '客人到店前就知道，' }, { nowrap: '备料刚刚好' }],
@@ -161,7 +161,7 @@ const zh: TableCopy = {
       title: '提前知道客人的忌口',
       body: '预订人在预订时替整组填写，厨房动手前就能调整菜品。',
       photoAlt: '身穿黑色制服的主厨在吧台前准备料理',
-      srText: '预订示例：Daniel Carter，庆祝生日，6 位，其中 1 位坚果过敏。',
+      srText: '预订示例：庆祝生日，6 位，其中 1 位坚果过敏。',
       card: { occasion: '庆祝生日 · 6 位', need: '1 位坚果过敏' },
     },
     month: {
@@ -219,6 +219,5 @@ export const chefsTable: TablePageData = {
     hall: { base: `${photos}/chef-pass`, widths: [960, 1920], width: 1920, height: 1280, position: '50% 62%' },
   },
   amount: '฿21,000',
-  guest: { name: 'Daniel Carter', avatar: '/assets/showcase/daniel-carter-128.webp' },
   copy: { th, en, zh },
 };

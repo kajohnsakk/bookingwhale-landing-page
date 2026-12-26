@@ -12,7 +12,7 @@ const th: SpecialistCopy = {
     secondary: 'ดูตัวอย่างการใช้งาน',
   },
   heroStage: {
-    srText: 'ตัวอย่าง ข้อมูลสมมติ: ลูกค้าเลือกโต๊ะธรรมดา รอบ 20:00 วันศุกร์ที่ 29 ม.ค. 2570 จำนวน 4 คน ใน LINE ของร้าน Velvet Yard แจ้งว่าจะมาถึง 20:30 และชำระมัดจำ ฿1,000 ผ่านพร้อมเพย์ ระบบตรวจสลิป แล้วการจองของ Emma Wilson 4 คน ขึ้นในรอบของร้าน เพิ่มจาก 2 เป็น 3 จาก 10 การจอง',
+    srText: 'ตัวอย่าง ข้อมูลสมมติ: ลูกค้าเลือกโต๊ะธรรมดา รอบ 20:00 วันศุกร์ที่ 29 ม.ค. 2570 จำนวน 4 คน ใน LINE ของร้าน Velvet Yard แจ้งว่าจะมาถึง 20:30 และชำระมัดจำ ฿1,000 ผ่านพร้อมเพย์ ระบบตรวจสลิป แล้วการจอง 4 คน ขึ้นในรอบของร้าน เพิ่มจาก 2 เป็น 3 จาก 10 การจอง',
     steps: ['เลือกโต๊ะคืนศุกร์', 'จ่ายมัดจำ ฿1,000', 'ร้านเห็นโต๊ะที่จอง'],
     customer: {
       shop: 'Velvet Yard',
@@ -40,9 +40,9 @@ const th: SpecialistCopy = {
       unit: 'การจอง',
       free: { before: 'ว่าง ', after: '' },
       guests: [
-        { initial: 'ป', name: 'คุณปริญ', phone: '080-xxx-6148', count: '5 คน' },
-        { initial: 'L', name: 'Lucas M.', phone: '061-xxx-9027', count: '3 คน' },
-        { initial: 'E', name: 'Emma Wilson', phone: '092-xxx-3381', count: '4 คน' },
+        { name: 'จองผ่าน LINE', phone: '080-xxx-6148', count: '5 คน' },
+        { name: 'โทรจอง', phone: '061-xxx-9027', count: '3 คน' },
+        { name: 'จองผ่าน LINE', phone: '092-xxx-3381', count: '4 คน' },
       ],
     },
     slip: { title: 'ตรวจสลิปแล้ว', detail: 'มัดจำ ฿1,000' },
@@ -51,10 +51,9 @@ const th: SpecialistCopy = {
   proof: {
     title: ['รู้ว่าแต่ละกลุ่ม', { nowrap: 'มากี่คน' }, ' ', { nowrap: 'และจะมาถึงกี่โมง' }],
     body: 'ถามเวลาที่ลูกค้าจะมาถึงตั้งแต่ตอนจอง พนักงานหน้าร้านเปิดดูชื่อ จำนวนคน และเวลาจากรายการเดียว โดยไม่ต้องค้นแชทตอนร้านกำลังยุ่ง',
-    srText: 'ตัวอย่าง ข้อมูลสมมติ: ภาพพนักงานหน้าร้านตรวจรายชื่อ ข้างหน้าจอรายละเอียดการจองของ Emma Wilson วันศุกร์ที่ 29 ม.ค. 2570 เวลา 20:00 - 23:30 จำนวน 4 คน ในข้อมูลเพิ่มเติมระบุว่าจะมาถึง 20:30',
+    srText: 'ตัวอย่าง ข้อมูลสมมติ: ภาพพนักงานหน้าร้านตรวจรายชื่อ ข้างหน้าจอรายละเอียดการจองวันศุกร์ที่ 29 ม.ค. 2570 เวลา 20:00 - 23:30 จำนวน 4 คน ในข้อมูลเพิ่มเติมระบุว่าจะมาถึง 20:30',
     card: {
       heading: 'รายละเอียดการจอง',
-      name: 'Emma Wilson',
       rows: [['วันเวลา', 'ศ. 29 ม.ค. 2570 · 20:00 - 23:30'], ['จำนวนคน', '4 คน']],
       extraHeading: 'ข้อมูลเพิ่มเติม',
       extraLabel: 'เวลาที่จะมาถึง',
@@ -155,7 +154,7 @@ const th: SpecialistCopy = {
       {
         tile: ['คืนที่มี', 'ดนตรีสด'],
         tileJoin: '',
-        srText: 'ตัวอย่างหน้าจอ วงดนตรีเล่นบนเวทีเล็ก วันเสาร์ที่ 30 ม.ค. ลูกค้าเห็นรอบ 18:30 ว่าง 15 คน และรอบ 21:00 ว่างลดจาก 30 เหลือ 26 คน หลังคุณธีรภัทรจอง 4 คน ร้านเห็น 34 จาก 60 คน',
+        srText: 'ตัวอย่างหน้าจอ วงดนตรีเล่นบนเวทีเล็ก วันเสาร์ที่ 30 ม.ค. ลูกค้าเห็นรอบ 18:30 ว่าง 15 คน และรอบ 21:00 ว่างลดจาก 30 เหลือ 26 คน หลังมีคนจอง 4 คน ร้านเห็น 34 จาก 60 คน',
         title: 'แบ่งรอบในคืนที่มีดนตรีสด',
         context: ['มีวงเล่นสองช่วง ', { nowrap: 'และคนมากกว่าคืนปกติ' }],
         summary: 'เสาร์ 30 ม.ค. · 2 รอบ × 60 คน',
@@ -174,7 +173,7 @@ const th: SpecialistCopy = {
             title: 'รอบ 21:00',
             aside: 'ส. 30 ม.ค.',
             total: '34/60 คน',
-            rows: [{ name: 'คุณธีรภัทร', detail: '4 คน', status: 'ยืนยันแล้ว' }],
+            rows: [{ name: '4 คน', detail: 'LINE', status: 'ยืนยันแล้ว' }],
           },
         },
       },
@@ -208,8 +207,8 @@ const th: SpecialistCopy = {
             title: 'รอบ 21:00',
             aside: 'ส. 30 ม.ค.',
             rows: [
-              { name: 'คุณกฤตเมธ', detail: '10 คน', status: 'ยืนยันแล้ว' },
-              { name: 'Nina S.', detail: '5 คน', status: 'ยืนยันแล้ว' },
+              { name: '10 คน', detail: 'LINE', status: 'ยืนยันแล้ว' },
+              { name: '5 คน', detail: 'LINE', status: 'ยืนยันแล้ว' },
             ],
           },
         },
@@ -264,7 +263,7 @@ const en: SpecialistCopy = {
     secondary: 'See how it works',
   },
   heroStage: {
-    srText: 'Sample data: in Velvet Yard’s LINE, a guest picks a standard table at 20:00 on Fri 29 Jan 2027 for 4 guests, says they will arrive at 20:30 and pays a ฿1,000 deposit by PromptPay. The slip is checked, and Emma Wilson’s booking for 4 guests appears in the venue’s round, which goes from 2 to 3 out of 10 bookings.',
+    srText: 'Sample data: in Velvet Yard’s LINE, a guest picks a standard table at 20:00 on Fri 29 Jan 2027 for 4 guests, says they will arrive at 20:30 and pays a ฿1,000 deposit by PromptPay. The slip is checked, and the booking for 4 guests appears in the venue’s round, which goes from 2 to 3 out of 10 bookings.',
     steps: ['Pick a Friday table', 'Pay a ฿1,000 deposit', 'The venue sees the table'],
     customer: {
       shop: 'Velvet Yard',
@@ -292,9 +291,9 @@ const en: SpecialistCopy = {
       unit: 'bookings',
       free: { before: '', after: ' left' },
       guests: [
-        { initial: 'P', name: 'Parin', phone: '080-xxx-6148', count: '5 guests' },
-        { initial: 'L', name: 'Lucas M.', phone: '061-xxx-9027', count: '3 guests' },
-        { initial: 'E', name: 'Emma Wilson', phone: '092-xxx-3381', count: '4 guests' },
+        { name: 'Booked on LINE', phone: '080-xxx-6148', count: '5 guests' },
+        { name: 'Booked by phone', phone: '061-xxx-9027', count: '3 guests' },
+        { name: 'Booked on LINE', phone: '092-xxx-3381', count: '4 guests' },
       ],
     },
     slip: { title: 'Slip checked', detail: 'Deposit ฿1,000' },
@@ -303,10 +302,9 @@ const en: SpecialistCopy = {
   proof: {
     title: ['Know how many are coming ', { nowrap: 'and what time' }],
     body: 'Ask for an arrival time as guests book. Door staff see the name, group size and time in one list, with no need to search the chat while the venue is busy.',
-    srText: 'Sample data: door staff checking a guest list, next to the booking details for Emma Wilson on Friday 29 Jan 2027, 20:00 - 23:30, 4 guests. The additional information gives an arrival time of 20:30.',
+    srText: 'Sample data: door staff checking a guest list, next to the details of a booking on Friday 29 Jan 2027, 20:00 - 23:30, 4 guests. The additional information gives an arrival time of 20:30.',
     card: {
       heading: 'Booking Details',
-      name: 'Emma Wilson',
       rows: [['Date & time', 'Fri 29 Jan 2027 · 20:00 - 23:30'], ['Guests', '4 guests']],
       extraHeading: 'Additional Info',
       extraLabel: 'Arrival time',
@@ -407,7 +405,7 @@ const en: SpecialistCopy = {
       {
         tile: ['Live music', 'night'],
         tileJoin: ' ',
-        srText: 'Sample screens. Photo: a band on a small stage. On Saturday 30 Jan, guests see 15 places left at 18:30, and places left at 21:00 go from 30 to 26 after Theerapat books for 4. The venue sees 34 of 60 guests.',
+        srText: 'Sample screens. Photo: a band on a small stage. On Saturday 30 Jan, guests see 15 places left at 18:30, and places left at 21:00 go from 30 to 26 after a booking for 4. The venue sees 34 of 60 guests.',
         title: 'Rounds for a live music night',
         context: ['The band plays two sets, and more people come than on ', { nowrap: 'a regular night.' }],
         summary: 'Sat 30 Jan · 2 rounds × 60 guests',
@@ -426,7 +424,7 @@ const en: SpecialistCopy = {
             title: 'Round 21:00',
             aside: 'Sat 30 Jan',
             total: '34/60 guests',
-            rows: [{ name: 'Theerapat', detail: '4 guests', status: 'Confirmed' }],
+            rows: [{ name: '4 guests', detail: 'LINE', status: 'Confirmed' }],
           },
         },
       },
@@ -460,8 +458,8 @@ const en: SpecialistCopy = {
             title: 'Round 21:00',
             aside: 'Sat 30 Jan',
             rows: [
-              { name: 'Krittamet', detail: '10 guests', status: 'Confirmed' },
-              { name: 'Nina S.', detail: '5 guests', status: 'Confirmed' },
+              { name: '10 guests', detail: 'LINE', status: 'Confirmed' },
+              { name: '5 guests', detail: 'LINE', status: 'Confirmed' },
             ],
           },
         },
@@ -516,7 +514,7 @@ const zh: SpecialistCopy = {
     secondary: '查看使用示例',
   },
   heroStage: {
-    srText: '示例数据：客人在 Velvet Yard 的 LINE 中选择 2027年1月29日（周五）20:00 的普通台，共 4 位，注明 20:30 到店，并通过 PromptPay 支付订金 ฿1,000。转账凭证核对后，Emma Wilson 的预订（4 位）出现在店铺的场次中，预订从 2 笔增至 3 笔，上限为 10 笔。',
+    srText: '示例数据：客人在 Velvet Yard 的 LINE 中选择 2027年1月29日（周五）20:00 的普通台，共 4 位，注明 20:30 到店，并通过 PromptPay 支付订金 ฿1,000。转账凭证核对后，该预订（4 位）出现在店铺的场次中，预订从 2 笔增至 3 笔，上限为 10 笔。',
     steps: ['选择周五的台', '支付订金 ฿1,000', '店铺看到订台'],
     customer: {
       shop: 'Velvet Yard',
@@ -544,9 +542,9 @@ const zh: SpecialistCopy = {
       unit: '笔预订',
       free: { before: '剩余 ', after: ' 笔' },
       guests: [
-        { initial: 'P', name: 'Parin', phone: '080-xxx-6148', count: '5 位' },
-        { initial: 'L', name: 'Lucas M.', phone: '061-xxx-9027', count: '3 位' },
-        { initial: 'E', name: 'Emma Wilson', phone: '092-xxx-3381', count: '4 位' },
+        { name: 'LINE 预订', phone: '080-xxx-6148', count: '5 位' },
+        { name: '电话预订', phone: '061-xxx-9027', count: '3 位' },
+        { name: 'LINE 预订', phone: '092-xxx-3381', count: '4 位' },
       ],
     },
     slip: { title: '转账凭证已核对', detail: '订金 ฿1,000' },
@@ -555,10 +553,9 @@ const zh: SpecialistCopy = {
   proof: {
     title: [{ nowrap: '每组来几位、' }, { nowrap: '几点到，' }, { nowrap: '提前知道' }],
     body: '订台时就询问到店时间。门口员工在同一份列表中查看姓名、人数和时间，繁忙时也不用翻找聊天记录。',
-    srText: '示例数据：门口员工正在核对名单，旁边是 Emma Wilson 的预订详情，2027年1月29日（周五）20:00 - 23:30，4 位。附加信息中的到店时间为 20:30。',
+    srText: '示例数据：门口员工正在核对名单，旁边是一笔预订的详情，2027年1月29日（周五）20:00 - 23:30，4 位。附加信息中的到店时间为 20:30。',
     card: {
       heading: '预订详情',
-      name: 'Emma Wilson',
       rows: [['日期与时间', '2027年1月29日 周五 · 20:00 - 23:30'], ['人数', '4 位']],
       extraHeading: '附加信息',
       extraLabel: '到店时间',
@@ -659,7 +656,7 @@ const zh: SpecialistCopy = {
       {
         tile: ['现场', '音乐之夜'],
         tileJoin: '',
-        srText: '示例界面。照片：乐队在小舞台上演出。1月30日（周六），客人看到 18:30 剩余 15 位；Theerapat 预订 4 位后，21:00 的剩余人数从 30 位变为 26 位。店铺看到 34/60 位。',
+        srText: '示例界面。照片：乐队在小舞台上演出。1月30日（周六），客人看到 18:30 剩余 15 位；新增一笔 4 位的预订后，21:00 的剩余人数从 30 位变为 26 位。店铺看到 34/60 位。',
         title: '现场音乐之夜分场次',
         context: ['乐队演出两场，', { nowrap: '客人也比平时多。' }],
         summary: '1月30日 周六，2 个场次 × 60 位',
@@ -678,7 +675,7 @@ const zh: SpecialistCopy = {
             title: '21:00 场次',
             aside: '1月30日 周六',
             total: '34/60 位',
-            rows: [{ name: 'Theerapat', detail: '4 位', status: '已确认' }],
+            rows: [{ name: '4 位', detail: 'LINE', status: '已确认' }],
           },
         },
       },
@@ -712,8 +709,8 @@ const zh: SpecialistCopy = {
             title: '21:00 场次',
             aside: '1月30日 周六',
             rows: [
-              { name: 'Krittamet', detail: '10 位', status: '已确认' },
-              { name: 'Nina S.', detail: '5 位', status: '已确认' },
+              { name: '10 位', detail: 'LINE', status: '已确认' },
+              { name: '5 位', detail: 'LINE', status: '已确认' },
             ],
           },
         },
@@ -769,7 +766,6 @@ export const nightclubPub: SpecialistPageData = {
       { base: `${photos}/group-table`, widths: [640, 960], width: 960, height: 502, position: '50% 50%' },
     ],
   },
-  avatar: '/assets/showcase/emma-wilson-128.webp',
   cost: { bookings: 300, minutes: 5, hourlyCost: 80, missed: 15, value: 1500 },
   copy: { th, en, zh },
 };

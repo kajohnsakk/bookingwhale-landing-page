@@ -67,11 +67,7 @@
 .ct-tile{position:relative;height:520px;border-radius:var(--ct-radius);overflow:hidden}
 .ct-tile .ct-photo-label{right:18px;left:auto}
 .ct-tile-card{position:absolute;left:40px;bottom:40px;width:292px;max-width:calc(100% - 40px)}
-.ct-person{display:flex;align-items:center;gap:12px;line-height:1.45}
-.ct-person img{flex:none;width:44px;height:44px;border-radius:50%}
-.ct-person strong{display:block}
-.ct-need{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--sx-line);font-size:22px;line-height:1.4}
-.ct-month{display:block;font-size:26px;line-height:1.35}
+.ct-tile-card :is(.ct-need,.ct-month){display:block;font-size:26px;line-height:1.35}
 .bw-editorial-page .ct-page h3{font-size:28px;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .bw-editorial-page .ct-tiles h3{margin-top:24px}
 .ct-tiles .ct-body{margin-top:6px}

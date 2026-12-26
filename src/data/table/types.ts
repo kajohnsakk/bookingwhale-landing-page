@@ -18,6 +18,5 @@ export type TableCopy = {
 export type TablePageData = {
   photos: Record<'counter' | 'menu' | 'chef' | 'plate' | 'team' | 'hall', SpecialistPhoto>;
   amount: string;
-  guest: { name: string; avatar: string };
   copy: { th: TableCopy; en: TableCopy; zh: TableCopy };
 };

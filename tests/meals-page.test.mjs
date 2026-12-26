@@ -46,9 +46,9 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'meals')) {
       const main = loadMain();
       const spoken = [copy.hero.srText, copy.guests.srText, copy.brunch.srText];
       assert.deepEqual(byClass(main, 'sx-sr').map(textOf), spoken);
-      assert.equal(byClass(main, 'hm-card').length, 4);
+      assert.equal(byClass(main, 'hm-card').length, 3);
       const hidden = findAll(main, node => attribute(node, 'aria-hidden') === 'true');
-      assert.equal(hidden.flatMap(node => byClass(node, 'hm-card')).length, 4);
+      assert.equal(hidden.flatMap(node => byClass(node, 'hm-card')).length, 3);
       assert.equal(textOf(byClass(main, 'hm-note')[0]), copy.note);
     });
 

@@ -8,17 +8,15 @@
 .sx-proof-photo{position:relative;flex:0 0 240px}
 .sx-proof-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--sx-proof-position)}
 .sx-proof-photo-label{position:absolute;left:12px;bottom:12px;padding:2px 8px;border-radius:4px;background:rgb(0 0 0/.5);font-size:11px;color:#fff}
-.sx-proof-card{flex:1;min-width:0}
+.sx-proof-card{display:flex;flex:1;flex-direction:column;min-width:0}
 .sx-proof-card-head{display:flex;align-items:center;min-height:54px;padding-inline:16px;border-bottom:1px solid var(--sx-line);font-size:16px;font-weight:600}
-.sx-proof-card-body{padding:24px 28px 28px}
-.sx-proof-guest{display:flex;align-items:center;gap:14px;font-size:18px;font-weight:700}
-.sx-proof-guest img{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover}
-.sx-proof-rows{margin:20px 0 0;border-top:1px solid var(--sx-line);font-size:15px}
+.sx-proof-card-body{display:flex;flex:1;flex-direction:column;padding:12px 28px 28px}
+.sx-proof-rows{margin:0;font-size:15px}
 .sx-proof-rows div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;border-bottom:1px solid var(--sx-line)}
 .sx-proof-rows dt{flex:none}
 .sx-proof-rows dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;text-wrap:balance}
 .sx-proof-rows dd:lang(zh){word-break:keep-all}
-.sx-proof-extra{margin-top:28px;color:var(--sx-muted)}
+.sx-proof-extra{margin-top:auto;padding-top:28px;color:var(--sx-muted)}
 .sx-page .sx-proof-extra-heading{font-size:13px;font-weight:600}
 .sx-page .sx-proof-extra-label{margin-top:12px;font-size:15px}
 .sx-page .sx-proof-extra-value{width:fit-content;margin-top:2px;font-size:44px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--sx-ink)}
@@ -52,8 +50,7 @@
 .bw-editorial-page .sx-timeline h4{margin:14px 0 0;font-family:IBM Plex Sans Thai,"IBM Plex Sans Thai",sans-serif;letter-spacing:-.025em;font-size:16px;font-weight:600;line-height:1.6}
 .sx-page .sx-timeline-plan{margin-top:48px;line-height:1.6}
 .sx-page .sx-timeline-mock{margin-top:6px;line-height:1.6}
-.sx-page :is(.is-wait,.is-run,.is-paused) .sx-proof-guest{animation:sx-proof-rise .45s var(--sx-ease) .3s both}
-.sx-page :is(.is-wait,.is-run,.is-paused) .sx-proof-rows{animation:sx-proof-rise .45s var(--sx-ease) .45s both}
+.sx-page :is(.is-wait,.is-run,.is-paused) .sx-proof-rows{animation:sx-proof-rise .45s var(--sx-ease) .3s both}
 .sx-page :is(.is-wait,.is-run,.is-paused) .sx-proof-extra{animation:sx-proof-rise .45s var(--sx-ease) .9s both}
 .sx-page :is(.is-wait,.is-run,.is-paused) .sx-proof-extra-value{animation:sx-proof-pop .5s var(--sx-ease) 1.6s both}
 .sx-page :is(.is-wait,.is-run,.is-paused) .sx-lock-notice{animation:sx-lock-drop .62s var(--sx-ease) .9s both}
