@@ -1,10 +1,11 @@
 ---
 import Icon from "./Icon.astro";
+import ShopMark from './ShopMark.astro';
 import { localeFromPath } from '../i18n';
 const businessPrefix = localeFromPath(Astro.url.pathname) === 'en' ? '/en' : '';
 const businessLinks: Record<number,string> = {0:'food-beverage',1:'services',2:'fitness-sports',7:'services'};
 const photos = ['restaurant','wellness','fitness','education','events','travel','rentals','services'];
-const shops = ['Whale Bistro','Whale Spa','Whale Pilates','Whale Academy','Whale Workshop','Whale Tours','Whale Studio','Whale Consult'];
+const shops = ['ครัวต้นมะขาม','ใบบัวสปา','ลมหายใจพิลาทิส','บ้านภาษา','โต๊ะไม้เวิร์กช็อป','เดินเล่นทัวร์','ห้องเหนือสตูดิโอ','นัดคุย'];
 const industries = [
   { kind:0, title:'ร้านอาหาร & เครื่องดื่ม', description:'ให้ลูกค้าเลือกมื้อ เวลา และจำนวนคนก่อนมาถึง', label:'ลูกค้าเลือกเวลาเอง', cap:'จองโต๊ะมื้อเย็น · 2 คน' },
   { kind:1, title:'ความงาม & เวลเนส', description:'เปิดเวลาจองนวด ดูแลผิว และทรีตเมนต์', label:'ลูกค้าเลือกระยะเวลาบริการ', cap:'นวดอโรม่า' },
@@ -12,18 +13,18 @@ const industries = [
   { kind:6, title:'ธุรกิจให้เช่า', description:'รับจองห้อง สตูดิโอ และอุปกรณ์ตามช่วงเวลา', label:'ลูกค้าจองช่วงเวลาที่ต้องการ', cap:'สตูดิโอ A · 24 ต.ค.' },
   { kind:5, title:'การท่องเที่ยว & ที่พัก', description:'จองรอบทัวร์ เลือกวันและจำนวนผู้ร่วมทริป', label:'ลูกค้าเลือกรอบทัวร์', cap:'เดินเที่ยวเมืองเก่า · 2 คน' },
   { kind:4, title:'อีเวนต์ & บัตรเข้างาน', description:'ให้ลูกค้าเลือกรอบกิจกรรมและจำนวนที่นั่ง', label:'ลูกค้าเลือกจำนวนที่นั่ง', cap:'เวิร์กช็อปออกแบบ' },
-  { kind:3, title:'การศึกษา & การสอน', description:'ให้ผู้เรียนเลือกวันและเวลาเรียนที่สะดวก', label:'ลูกค้าเลือกวันและเวลาเรียน', cap:'English กับครูแดเนียล' },
+  { kind:3, title:'การศึกษา & การสอน', description:'ให้ผู้เรียนเลือกวันและเวลาเรียนที่สะดวก', label:'ลูกค้าเลือกวันและเวลาเรียน', cap:'ภาษาอังกฤษกับครูแนน' },
   { kind:7, title:'บริการทั่วไป', description:'เปิดเวลาปรึกษาและบริการให้ลูกค้าจองล่วงหน้า', label:'ลูกค้าเลือกวันนัดหมาย', cap:'จองเวลาปรึกษา · 60 นาที' },
 ] as const;
 ---
-<div class="bw-business-scroll-track">
+<div class="hi-business">
 <section class="bw-container bw-section bw-business" id="business">
-  <div class="bw-business-intro"><div class="bw-heading"><span class="bw-eyebrow">ประเภทธุรกิจ</span><h2>ธุรกิจแบบไหน<br><em>ก็รับจองได้</em></h2><p class="bw-business-context">ร้านอาหาร ร้านตัดผม ร้านเสริมสวย ร้านนวด ร้านทำเล็บ หรือคลาส คุณกำหนดเวลาและจำนวนที่รับ ลูกค้าเลือกรอบที่สะดวก</p></div></div>
+  <div class="bw-business-intro"><div class="bw-heading"><h2>ธุรกิจแบบไหน<br><em>ก็รับจองได้</em></h2><p class="bw-business-context">ร้านอาหาร ร้านตัดผม ร้านเสริมสวย ร้านนวด ร้านทำเล็บ หรือคลาส คุณกำหนดเวลาและจำนวนที่รับ ลูกค้าเลือกรอบที่สะดวก</p></div><div class="hi-rail-buttons"><button type="button" data-rail="-1" aria-controls="business-gallery" aria-label="ก่อนหน้า" disabled><Icon name="chevron-right" /></button><button type="button" data-rail="1" aria-controls="business-gallery" aria-label="ถัดไป"><Icon name="chevron-right" /></button></div></div>
   <div id="business-gallery" class="bw-industry-viewport" tabindex="0" role="region" aria-label="รูปแบบการจองสำหรับธุรกิจ"><div class="bw-business-directory">
     {industries.map((item) => <article class="bw-industry-graphic">
       <div class="bwx-snap bwx-scene-snap" data-industry-index={item.kind} aria-hidden="true">
         <picture><source type="image/avif" srcset={`/assets/business/card/${photos[item.kind]}.avif`} /><img class="bwx-photo" src={`/assets/business/card/${photos[item.kind]}.webp`} width="720" height="640" loading="lazy" decoding="async" alt="" /></picture>
-        <div class="bwx-mphone"><div class="bwx-mp-bar"><b>9:41</b><i></i></div><div class="bwx-mp-shop"><img src="/assets/showcase/logo.webp" width="40" height="40" alt="" /><b>{shops[item.kind]}</b></div>
+        <div class="bwx-mphone"><div class="bwx-mp-bar"><b>9:41</b><i></i></div><div class="bwx-mp-shop"><ShopMark kind={item.kind} size={22} /><b>{shops[item.kind]}</b></div>
         <div class="bwx-hl">
           <span class="bwx-hl-label">{item.label}</span>
           {item.kind===0&&<div class="bwx-chips"><span>18:00</span><span class="is-on">19:00</span><span>20:30</span></div>}
@@ -115,3 +116,22 @@ const industries = [
   .bw-business-detail-link:hover{text-decoration:underline;text-underline-offset:5px}
   .bw-business-detail-link:focus-visible{outline:2px solid #0747ff;outline-offset:4px}
 </style>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('#business-gallery');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-rail]')];
+  if (rail && buttons.length) {
+    const sync = () => {
+      const end = rail.scrollWidth - rail.clientWidth;
+      buttons.forEach(button => { button.disabled = button.dataset.rail === '1' ? rail.scrollLeft >= end - 4 : rail.scrollLeft <= 4; });
+    };
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const card = rail.querySelector<HTMLElement>('.bw-industry-graphic');
+      const step = (card?.offsetWidth ?? 320) + 24;
+      const count = Math.max(1, Math.floor(rail.clientWidth / step));
+      rail.scrollBy({ left: Number(button.dataset.rail) * step * count, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+    rail.addEventListener('scroll', sync, { passive: true });
+    new ResizeObserver(sync).observe(rail);
+  }
+</script>

@@ -49,25 +49,30 @@ test('local assets used by the document exist', () => {
   }
   assert.doesNotMatch(html, /fonts\.googleapis|cdnjs/);
 });
-test('hero screens have eager images and embedded fallbacks without waiting for JavaScript', () => {
+test('home opening shows one eager photo and finished rounds without JavaScript', () => {
   for (const locale of ['en','th','zh']) {
     const page=readFileSync(new URL(`../dist/${locale==='th'?'':locale+'/'}index.html`,import.meta.url),'utf8');
-    const images=[...page.matchAll(/<img\b[^>]*src="(\/assets\/hero-screens-v2\/[^\"]+)"[^>]*>/g)];
-    const eager=images.filter(([tag])=>/loading="eager"/.test(tag));
-    assert.equal(eager.length,3);
-    for(const [tag] of images.filter(([tag])=>!/loading="eager"/.test(tag)))assert.match(tag,/loading="lazy"/);
+    const hero=page.slice(page.indexOf('data-home-hero'),page.indexOf('id="features"'));
+    const photos=[...hero.matchAll(/<img\b[^>]*src="(\/assets\/business\/[^"]+)"[^>]*>/g)];
+    assert.equal(photos.length,3);
+    assert.equal(new Set(photos.map(([,src])=>src)).size,3);
+    assert.equal(photos.filter(([tag])=>/loading="eager"/.test(tag)).length,1);
+    assert.match(photos[0][0],/fetchpriority="high"/);
+    const preload=page.match(/<link\b[^>]*as="image"[^>]*>/)[0];
+    const source=hero.match(/<source\b[^>]*srcset="([^"]+)"/)[1];
+    assert.equal(preload.match(/imagesrcset="([^"]+)"/)[1],source);
+    const rounds=[...hero.matchAll(/data-before="(\d+)" data-after="(\d+)"/g)];
+    const counts=[...hero.matchAll(/data-count[^>]*>(\d+)</g)];
+    assert.equal(rounds.length,3);
+    rounds.forEach(([,before,after],index)=>{
+      assert.ok(Number(before)<Number(after));
+      assert.equal(counts[index][1],after);
+    });
+    const images=[...page.matchAll(/<img\b[^>]*src="(\/assets\/hero-screens-v2\/[^"]+)"[^>]*>/g)];
     for(const [tag,src] of images){
+      assert.match(tag,/loading="lazy"/);
       assert.ok(src.startsWith(`/assets/hero-screens-v2/${locale}/`));
-      assert.match(tag,/width="\d+" height="\d+"/);
       assert.ok(existsSync(new URL('../dist'+src,import.meta.url)));
-    }
-    const fallbacks=[...page.matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g)];
-    assert.equal(fallbacks.length,3);
-    assert.ok(fallbacks.reduce((size,[,data])=>size+data.length,0)<15000);
-    for(const [,data] of fallbacks){
-      const bytes=Buffer.from(data,'base64');
-      assert.equal(bytes.toString('ascii',0,4),'RIFF');
-      assert.equal(bytes.toString('ascii',8,12),'WEBP');
     }
   }
 });

@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import WhaleSpout from './WhaleSpout.astro';
+import { contactPath, localeFromPath } from '../i18n';
+const rounds = [
+  { tab: 'ร้านอาหาร', time: '19:00', round: 'รอบเย็น · เสาร์ 26 ธ.ค.', total: 10, before: 6, add: 2, unit: 'ที่นั่ง', guest: 'คุณแพรว', detail: '2 คน · รอบ 19:00', photo: '/assets/business/food-beverage/dining', widths: [640, 1200], width: 1200, height: 799, position: '62% 50%' },
+  { tab: 'คลาสและฟิตเนส', time: '18:00', round: 'คลาสเย็น · เสาร์ 26 ธ.ค.', total: 8, before: 5, add: 1, unit: 'ที่', guest: 'คุณนัท', detail: '1 คน · รอบ 18:00', photo: '/assets/business/fitness-sports/training', widths: [640, 1000], width: 1000, height: 667, position: '60% 40%' },
+  { tab: 'สปาและนวด', time: '13:00', round: 'รอบบ่าย · เสาร์ 26 ธ.ค.', total: 4, before: 2, add: 1, unit: 'ห้อง', guest: 'คุณมินท์', detail: '60 นาที · รอบ 13:00', photo: '/assets/business/services/hero', widths: [640, 1200], width: 1200, height: 800, position: '40% 60%' },
+] as const;
+---
+<section class="hi-hero" id="top" data-home-hero>
+  <div class="bw-container hi-hero-copy">
+    <h1>ระบบจองคิวผ่าน <span class="hi-accent">LINE OA</span></h1>
+    <p class="hi-lead">ลูกค้าจองเอง ร้านจัดการง่าย</p>
+    <p class="hi-text">ให้ลูกค้าเลือกวันเวลาผ่าน LINE OA ลดแชทถามเวลาว่าง ดูรายการจองและประวัติลูกค้าในที่เดียว</p>
+    <div class="hi-actions"><a class="bw-button bw-primary bw-start-button" href={contactPath(localeFromPath(Astro.url.pathname))}>เริ่มใช้งาน <span class="bw-start-arrow" aria-hidden="true"><Icon name="arrow-right" class="bw-action-icon" /></span></a><a class="hi-watch" href="#features">ดูขั้นตอนการจอง <Icon name="chevron-down" class="bw-action-icon" /></a></div>
+    <p class="hi-users"><strong>28,141</strong> <span>ลูกค้าใช้งานผ่านแอป</span></p>
+  </div>
+  <div class="bw-container hi-stage-wrap">
+    <div class="hi-stage">
+      {rounds.map((item, index) => {
+        const after = item.before + item.add;
+        return (
+          <div class:list={['hi-round', index === 0 && 'is-active']} id={`hi-round-${index}`} role="tabpanel" aria-labelledby={`hi-tab-${index}`} data-before={item.before} data-after={after} aria-hidden={index === 0 ? undefined : 'true'}>
+            <div class="hi-photo">
+              <picture><source type="image/avif" srcset={item.widths.map(w => `${item.photo}-${w}.avif ${w}w`).join(', ')} sizes="(max-width: 767px) 100vw, 560px" /><img src={`${item.photo}-${item.widths[1]}.webp`} srcset={item.widths.map(w => `${item.photo}-${w}.webp ${w}w`).join(', ')} sizes="(max-width: 767px) 100vw, 560px" width={item.width} height={item.height} alt="" style={`object-position:${item.position}`} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} decoding="async" /></picture>
+            </div>
+            <div class="hi-board">
+              <p class="hi-when">{item.round}</p>
+              <p class="hi-time">{item.time}</p>
+              <p class="hi-count"><b data-count>{after}</b><span>/{item.total}</span> <small>{item.unit}</small></p>
+              <div class="hi-seats" style={`--seats:${item.total}`} aria-hidden="true">
+                {Array.from({ length: item.total }, (_, seat) => (
+                  <i class:list={[seat < item.before && 'is-taken', seat >= item.before && seat < after && 'is-new']} style={`--n:${seat - item.before}`}>{seat === after - 1 && <WhaleSpout />}</i>
+                ))}
+              </div>
+            </div>
+            <div class="hi-ticket">
+              <span class="hi-ticket-from"><img src="/assets/line-mark-72.png" width="24" height="24" alt="" />จองผ่าน LINE OA</span>
+              <strong>{item.guest}</strong>
+              <span class="hi-ticket-detail">{item.detail}</span>
+              <span class="hi-ticket-state"><span class="hi-ask">ยืนยันการจอง</span><span class="hi-done"><Icon name="check" />จองแล้ว</span></span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div class="hi-below">
+      <div class="hi-tabs" role="tablist" aria-label="ตัวอย่างบริการที่จองได้">{rounds.map((item, index) => <button type="button" role="tab" id={`hi-tab-${index}`} aria-controls={`hi-round-${index}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? undefined : -1}>{item.tab}</button>)}</div>
+      <p class="hi-sample">ตัวอย่างการจอง ข้อมูลสมมติ</p>
+    </div>
+  </div>
+</section>
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-home-hero]');
+  if (hero) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const rounds = [...hero.querySelectorAll<HTMLElement>('.hi-round')];
+    const tabs = [...hero.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    let timers: number[] = [];
+    const later = (run: () => void, wait: number) => timers.push(window.setTimeout(run, wait));
+    const settle = (round: HTMLElement) => {
+      round.classList.remove('is-waiting', 'is-pressed');
+      round.querySelector('[data-count]')!.textContent = round.dataset.after!;
+    };
+    const play = (round: HTMLElement) => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      rounds.forEach(settle);
+      if (reduced.matches) return;
+      const count = round.querySelector('[data-count]')!;
+      const before = Number(round.dataset.before);
+      const after = Number(round.dataset.after);
+      count.textContent = String(before);
+      round.classList.add('is-waiting');
+      later(() => round.classList.add('is-pressed'), 1300);
+      later(() => {
+        round.classList.remove('is-waiting', 'is-pressed');
+        for (let value = before + 1; value <= after; value++) later(() => { count.textContent = String(value); }, (value - before - 1) * 220);
+      }, 1550);
+    };
+    const show = (index: number, focus = false) => {
+      rounds.forEach((round, i) => {
+        round.classList.toggle('is-active', i === index);
+        if (i === index) round.removeAttribute('aria-hidden');
+        else round.setAttribute('aria-hidden', 'true');
+      });
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      if (focus) tabs[index].focus();
+      play(rounds[index]);
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => show(index));
+      tab.addEventListener('keydown', event => {
+        const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        show((next + tabs.length) % tabs.length, true);
+      });
+    });
+    const stage = hero.querySelector('.hi-stage')!;
+    if (!reduced.matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        play(rounds[0]);
+      }, { threshold: .35 });
+      observer.observe(stage);
+    }
+    reduced.addEventListener('change', () => { if (reduced.matches) { timers.forEach(clearTimeout); rounds.forEach(settle); } });
+  }
+</script>
