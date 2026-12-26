@@ -16,16 +16,15 @@ const article = {title:post.data.title,published:post.data.pubDate,modified:post
 <ContentLayout title={`${post.data.title} | Booking Whale`} description={post.data.description} {breadcrumb} {article}>
   <article class="editorial-article">
     <header class="editorial-article-header">
-      <span class="editorial-kicker">{post.data.category}</span>
-      <h1>{post.data.title}</h1>
-      <p class="editorial-date">เผยแพร่ <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('th-TH',{dateStyle:'long',timeZone:'UTC'})}</time>{post.data.updatedDate && <> · ปรับปรุง <time datetime={post.data.updatedDate.toISOString()}>{post.data.updatedDate.toLocaleDateString('th-TH',{dateStyle:'long',timeZone:'UTC'})}</time></>}{post.data.readingTime && <> · อ่าน {post.data.readingTime}</>}</p>
+      <h1>{post.data.title.split(/(โอมากาเสะ|แพ็กเกจ|ออนไลน์|LINE OA)/).map((part, index) => index % 2 ? <span class="bl-word">{part}</span> : part)}</h1>
+      <p class="editorial-date">{post.data.category} · เผยแพร่ <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('th-TH',{dateStyle:'long',timeZone:'UTC'})}</time>{post.data.updatedDate && <> · ปรับปรุง <time datetime={post.data.updatedDate.toISOString()}>{post.data.updatedDate.toLocaleDateString('th-TH',{dateStyle:'long',timeZone:'UTC'})}</time></>}{post.data.readingTime && <> · อ่าน {post.data.readingTime}</>}</p>
       {post.data.heroImage && <img class="editorial-cover" src={post.data.heroImage} {...images[post.data.heroImage as keyof typeof images]} alt={post.data.title} fetchpriority="high" decoding="async" />}
     </header>
     <div class="editorial-prose">
-    {headings.some(item => item.depth === 2) && <details class="editorial-toc"><summary>เนื้อหาในบทความ</summary><ul>{headings.filter(item => item.depth === 2).map(item => <li><a href={`#${item.slug}`}>{item.text}</a></li>)}</ul></details>}
+    {headings.some(item => item.depth === 2) && <details class="editorial-toc"><summary>เนื้อหาในบทความ<Icon name="plus" /></summary><ul>{headings.filter(item => item.depth === 2).map(item => <li><a href={`#${item.slug}`}>{item.text}</a></li>)}</ul></details>}
     <Content />
     <aside class="editorial-cta"><h2>เริ่มรับจองให้เหมาะกับร้านคุณ</h2><p>ดูรูปแบบสำหรับ <a href="/businesses/food-beverage/">ร้านอาหาร</a> <a href="/businesses/fitness-sports/">คลาสและฟิตเนส</a> หรือ <a href="/businesses/services/">ธุรกิจบริการ</a> แล้วสอบถามรายละเอียดก่อนเริ่มใช้งาน</p><a class="editorial-button" href="/contact/">เริ่มใช้งาน <Icon name="arrow-right" /></a></aside>
     </div>
   </article>
-  <section aria-labelledby="related-title"><h2 id="related-title">อ่านต่อ</h2><div class="editorial-grid">{related.map(item => <article class="editorial-card"><span class="editorial-kicker">{item.data.category}</span><h3><a href={`/blog/${item.id}/`}>{item.data.title}</a></h3><p>{item.data.description}</p></article>)}</div></section>
+  <section class="bl-related" aria-labelledby="related-title"><h2 id="related-title">อ่านต่อ</h2><ul>{related.map(item => <li><h3><a href={`/blog/${item.id}/`}>{item.data.title}</a></h3><p>{item.data.description}</p></li>)}</ul></section>
 </ContentLayout>

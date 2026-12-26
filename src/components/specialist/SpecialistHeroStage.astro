@@ -1,0 +1,85 @@
+---
+import '../../styles/specialist-hero.css';
+import { freeMotion } from './scene-motion';
+import type { SpecialistCopy, SpecialistPhoto } from '../../data/specialist/types';
+interface Props { copy: SpecialistCopy['heroStage']; photo: SpecialistPhoto; labels: { pause: string; resume: string; replay: string; sampleLabel: string } }
+const { copy, photo, labels } = Astro.props;
+const { customer, shop, slip, line } = copy;
+const srcset = (format: 'avif' | 'webp') => photo.widths.map(width => `${photo.base}-${width}.${format} ${width}w`).join(', ');
+const newGuest = shop.guests.length - 1;
+const free = freeMotion({ time: '', from: shop.before, to: shop.after, capacity: shop.capacity }, { values: [shop.before, shop.after], at: 0, gap: 0 }, { available: '', full: '', ...shop.free });
+const logo = '/assets/showcase/logo.webp';
+const check = 'M5 12.5l4.5 4.5L19 7.5';
+const qr = 'M0 0.5h7M9 0.5h1M12 0.5h3M18 0.5h7M0 1.5h1M6 1.5h1M12 1.5h4M18 1.5h1M24 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M8 2.5h2M11 2.5h1M13 2.5h2M16 2.5h1M18 2.5h1M20 2.5h3M24 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M13 3.5h2M18 3.5h1M20 3.5h3M24 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h3M13 4.5h2M16 4.5h1M18 4.5h1M20 4.5h3M24 4.5h1M0 5.5h1M6 5.5h1M8 5.5h1M11 5.5h1M16 5.5h1M18 5.5h1M24 5.5h1M0 6.5h7M8 6.5h4M14 6.5h1M18 6.5h7M11 7.5h1M13 7.5h2M16 7.5h1M1 8.5h1M3 8.5h2M8 8.5h2M17 8.5h2M21 8.5h1M0 9.5h2M5 9.5h1M7 9.5h1M11 9.5h2M15 9.5h3M20 9.5h1M22 9.5h2M0 10.5h4M6 10.5h4M18 10.5h2M22 10.5h3M1 11.5h1M4 11.5h2M10 11.5h1M13 11.5h2M17 11.5h1M19 11.5h1M22 11.5h1M24 11.5h1M6 12.5h1M8 12.5h1M11 12.5h1M17 12.5h3M23 12.5h1M2 13.5h2M7 13.5h2M14 13.5h1M16 13.5h1M19 13.5h1M21 13.5h2M1 14.5h2M4 14.5h1M7 14.5h6M14 14.5h4M20 14.5h2M24 14.5h1M0 15.5h1M2 15.5h2M5 15.5h1M7 15.5h1M10 15.5h1M15 15.5h2M20 15.5h1M22 15.5h2M0 16.5h1M3 16.5h1M6 16.5h1M8 16.5h1M10 16.5h2M14 16.5h1M16 16.5h3M21 16.5h2M24 16.5h1M10 17.5h1M12 17.5h3M16 17.5h1M18 17.5h2M22 17.5h1M0 18.5h7M8 18.5h3M13 18.5h1M15 18.5h3M19 18.5h2M22 18.5h1M0 19.5h1M6 19.5h1M11 19.5h2M14 19.5h3M18 19.5h2M21 19.5h1M23 19.5h1M0 20.5h1M2 20.5h3M6 20.5h1M8 20.5h2M11 20.5h2M15 20.5h3M22 20.5h1M0 21.5h1M2 21.5h3M6 21.5h1M8 21.5h3M12 21.5h4M19 21.5h1M22 21.5h3M0 22.5h1M2 22.5h3M6 22.5h1M10 22.5h2M13 22.5h2M16 22.5h4M21 22.5h4M0 23.5h1M6 23.5h1M8 23.5h2M12 23.5h3M16 23.5h1M18 23.5h1M20 23.5h1M22 23.5h1M0 24.5h7M8 24.5h1M11 24.5h1M15 24.5h1M17 24.5h1M19 24.5h1';
+---
+<figure class="hx-figure">
+  <script is:inline>(f=>{if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){f.classList.add('is-wait');f.dataset.timer=setTimeout(()=>f.classList.remove('is-wait'),3e3)}})(document.currentScript.parentNode)</script>
+  <p class="sx-sr">{copy.srText}</p>
+  <div class="hx-visual" aria-hidden="true">
+    <div class="hx-stage">
+      <div class="hx-frame">
+        <div class="hx-screen">
+          <div class="hx-panels">
+            <div class="hx-panel hx-customer">
+              <div class="hx-photo">
+                <picture>
+                  <source type="image/avif" srcset={srcset('avif')} sizes="300px" />
+                  <img src={`${photo.base}-${photo.widths[0]}.webp`} srcset={srcset('webp')} sizes="300px" width={photo.width} height={photo.height} alt="" style={`object-position:${photo.position}`} decoding="async" fetchpriority="high" />
+                </picture>
+                <div class="hx-status"><span>9:41</span><i></i></div>
+              </div>
+              <div class="hx-body">
+                <div class="hx-layer hx-pick">
+                  <div class="hx-content">
+                    <div class="hx-heading">{customer.shop}</div>
+                    <div class="hx-round"><i class="hx-selected"></i><div class="hx-large">{customer.time}</div><div class="hx-muted">{customer.date}</div></div>
+                    <div class="hx-guests"><span>{customer.guestsLabel}</span><span class="hx-stepper"><i><svg viewBox="0 0 24 24"><path d="M6 12h12" /></svg></i><b>{customer.guests}</b><i><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" /></svg></i></span></div>
+                    <div class="hx-extra"><span class="hx-muted">{customer.extraLabel}</span><span class="hx-input"><span class="hx-typed">{customer.extraValue}</span></span></div>
+                  </div>
+                  <div class="hx-foot"><div class="hx-button hx-confirm">{customer.confirm}</div></div>
+                </div>
+                <div class="hx-layer hx-pay">
+                  <div class="hx-content">
+                    <div class="hx-heading">{customer.payTitle}</div>
+                    <div class="hx-muted hx-pay-line">{customer.payLine}</div>
+                    <div class="hx-large">{customer.amount}</div>
+                    <div class="hx-code">
+                      <div class="hx-qr"><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path d={qr} /></svg></div>
+                      <div class="hx-paid"><span class="hx-check"><svg viewBox="0 0 24 24"><path d={check} /></svg></span><b>{customer.paid}</b></div>
+                    </div>
+                  </div>
+                  <div class="hx-foot"><div class="hx-result"><div class="hx-button hx-submit">{customer.payButton}</div><div class="hx-confirmed">{customer.confirmed}</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="hx-panel hx-shop">
+              <div class="hx-side"><img src={logo} width="26" height="26" alt="" /><i></i><i></i><i></i><i></i></div>
+              <div class="hx-main">
+                <div class="hx-bar"><b>{shop.title}</b><span class="hx-tag">{shop.day}</span></div>
+                <div class="hx-seating">
+                  <div class="hx-heading">{shop.round}</div>
+                  <div class="hx-total"><span class="hx-count"><span class="hx-roll"><span><b>{shop.before}</b><b>{shop.after}</b></span></span>/{shop.capacity}</span><span class="hx-unit">{shop.unit}</span><span class="hx-tag hx-free">{free.before}<span class="hx-roll"><span>{free.motion.values.map(value => <b>{value}</b>)}</span></span>{free.after}</span></div>
+                  {shop.guests.map((guest, index) => <div class:list={['hx-guest', { 'hx-new': index === newGuest }]}><span class="hx-name"><b>{guest.name}</b><span class="hx-muted">{guest.phone}</span></span><span class="hx-party">{guest.count}</span></div>)}
+                  <div class="hx-lines"><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hx-slip"><span class="hx-check"><svg viewBox="0 0 24 24"><path d={check} /></svg></span>{slip.title} <span class="hx-muted">· {slip.detail}</span></div>
+      <div class="hx-message"><img src="/assets/line-mark-72.png" width="40" height="40" alt="" /><div class="hx-message-text"><div class="hx-message-top"><span>{line.app}</span><span>{line.now}</span></div><b>{line.sender}</b><span>{line.message}</span></div></div>
+    </div>
+  </div>
+  <figcaption class="hx-caption">
+    <ol aria-hidden="true">{copy.steps.map(step => <li><span>{step}</span></li>)}</ol>
+    <span class="sx-label">{labels.sampleLabel}</span>
+    <button class="hx-replay" type="button" hidden>
+      <svg class="hx-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h1.6a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7.5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM14.9 5h1.6a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-1.6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" /></svg>
+      <svg class="hx-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+      <svg class="hx-icon-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" /><path d="M4.5 4.5v3.8h3.8" /></svg>
+      <span class="hx-replay-label" data-pause={labels.pause} data-resume={labels.resume} data-replay={labels.replay}>{labels.pause}</span>
+    </button>
+  </figcaption>
+</figure>
+<script>import '../../scripts/specialist-hero.ts';</script>

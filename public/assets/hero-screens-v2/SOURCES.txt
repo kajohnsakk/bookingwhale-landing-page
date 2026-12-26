@@ -5,3 +5,5 @@ Merchant viewport: 1600 x 900 at 1x. Phone viewports: 390 x 844 at 2x.
 Optimized WebP screenshots retain the existing device-frame animation. Small versions are embedded through src/data/hero-placeholders.json for first-paint and network-failure fallback.
 
 Responsive derivatives: merchant-800.webp (800 × 450) and booking/success-390.webp (390 × 844), generated from the original captures at WebP quality 90 by scripts/optimize-delivery-assets.mjs. The capture script regenerates these automatically. Desktop retains the original files; mobile selects by viewport and device pixel ratio.
+
+Merchant screens edited 2026-12-26: the customer column shows how each booking was made instead of sample person names and photos.

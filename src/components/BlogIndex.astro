@@ -13,14 +13,13 @@ const description = `แนวทางจัดการการจองโ�
 const breadcrumb = [{ name: 'บทความ', path: '/blog/' }, ...(page > 1 ? [{ name: `หน้า ${page}`, path: pagePath(page) }] : [])];
 ---
 <ContentLayout {title} {description} {breadcrumb}>
-  <header class="editorial-intro editorial-blog-intro"><span class="editorial-kicker">แนวทางสำหรับธุรกิจ</span><h1>บทความ<span class="editorial-accent">ระบบจองออนไลน์</span>{page > 1 && <span> · หน้า {page}</span>}</h1><p>อ่านแนวทางสำหรับร้านอาหาร คลาส และธุรกิจบริการ เพื่อวางรูปแบบการจองให้เหมาะกับร้านคุณ</p></header>
-  <div class="editorial-grid">
-    {visible.map(post => <article class="editorial-card editorial-article-card">
-      {post.data.heroImage && <img src={post.data.heroImage} {...images[post.data.heroImage as keyof typeof images]} alt="" loading="lazy" decoding="async" />}
-      <span class="editorial-kicker">{post.data.category}</span>
-      <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+  <header class="editorial-intro bl-intro"><h1>บทความระบบจองออนไลน์{page > 1 && <span> · หน้า {page}</span>}</h1><p>อ่านแนวทางสำหรับร้านอาหาร คลาส และธุรกิจบริการ เพื่อวางรูปแบบการจองให้เหมาะกับร้านคุณ</p></header>
+  <div class:list={["bl-list", page === 1 && "bl-first"]}>
+    {visible.map((post, index) => <article class="bl-item">
+      {post.data.heroImage && <img src={post.data.heroImage} {...images[post.data.heroImage as keyof typeof images]} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />}
+      <div><h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
       <p>{post.data.description}</p>
-      <time class="editorial-date" datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('th-TH', {dateStyle:'long', timeZone:'UTC'})}</time>
+      <p class="editorial-date">{post.data.category} · <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('th-TH', {dateStyle:'long', timeZone:'UTC'})}</time></p></div>
     </article>)}
   </div>
   <nav class="editorial-pagination" aria-label="หน้ารวมบทความ">

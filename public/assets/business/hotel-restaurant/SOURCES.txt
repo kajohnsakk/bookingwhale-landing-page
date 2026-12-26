@@ -1,0 +1,54 @@
+Hotel restaurant page photography, added 2026-12-26.
+Illustrative stock photographs, not Booking Whale customer endorsements.
+License for every photo: https://www.pexels.com/license/
+Each source page links to the Pexels License.
+
+coffee-service-800 / coffee-service-1280 / coffee-service-1920 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Person Pouring Coffee on White Ceramic Cup
+Source: https://www.pexels.com/photo/person-pouring-coffee-on-white-ceramic-cup-6466304/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2700x2133 at 500,0 of the 3200x2133 download
+
+breakfast-640 / breakfast-1200 (.avif, .webp)
+Photographer: Novkov Visuals
+Title: Luxurious Breakfast Buffet with Fresh Croissants and Bread
+Source: https://www.pexels.com/photo/luxurious-breakfast-buffet-with-fresh-croissants-and-bread-34307858/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1330x1850 at 0,250 of the 3200x2136 download
+
+lunch-640 / lunch-1200 (.avif, .webp)
+Photographer: Western Skyline Hotel
+Title: A Buffet with Fruit Snacks
+Source: https://www.pexels.com/photo/a-buffet-with-fruit-snacks-4873365/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1500x2087 at 1150,0 of the 3200x2136 download
+
+dinner-640 / dinner-1200 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Person Removing the Cloche
+Source: https://www.pexels.com/photo/person-removing-the-cloche-6466301/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1600x2133 at 850,0 of the 3200x2133 download
+
+sunday-brunch-800 / sunday-brunch-1600 (.avif, .webp)
+Photographer: Jakub Zerdzicki
+Title: Breakfast table.
+Source: https://www.pexels.com/photo/breakfast-table-27846221/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2500x1800 at 0,200 of the 3000x2001 download
+
+hotel-guest-640 / hotel-guest-1200 (.avif, .webp)
+Photographer: Andrea Musto
+Title: Elegant Breakfast Setting with Woman in Hotel Room
+Source: https://www.pexels.com/photo/elegant-breakfast-setting-with-woman-in-hotel-room-32166845/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1290x1385 at 1060,60 of the 3200x2136 download
+
+Resized derivatives without metadata: AVIF at quality 62, WebP at quality 80.

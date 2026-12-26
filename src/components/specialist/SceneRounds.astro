@@ -1,0 +1,23 @@
+---
+import SceneCount from './SceneCount.astro';
+import SceneCustomer from './SceneCustomer.astro';
+import SceneRoundCards from './SceneRoundCards.astro';
+import SceneStaff from './SceneStaff.astro';
+import { freeMotion, roundMotions } from './scene-motion';
+import type { Scene, SpecialistPhoto } from '../../data/specialist/types';
+interface Props { scene: Extract<Scene, { kind: 'rounds' }>; photo: SpecialistPhoto }
+const { scene, photo } = Astro.props;
+const motions = roundMotions(scene);
+const slots = scene.rounds.map((round, index) => ({ time: round.time, free: freeMotion(round, motions[index], scene.free) }));
+---
+<SceneCustomer {photo} title={scene.screenTitle} button={scene.button}>
+  <span class="sf-day">{scene.day}</span>
+  {slots.map(({ time, free }, index) => (
+    <span class="sf-slot sf-enter" style={`--sf-at:${index ? '.2s' : '.1s'}`}>
+      {time}<span class="sf-free">{free.before}<SceneCount motion={free.motion} />{free.after}</span>
+    </span>
+  ))}
+  <span class="sf-line sf-line-more"></span>
+  <span class="sf-line sf-line-last"></span>
+</SceneCustomer>
+<SceneStaff title={scene.day} tag={scene.count}><SceneRoundCards rounds={scene.rounds} {motions} unit={scene.unit} /></SceneStaff>

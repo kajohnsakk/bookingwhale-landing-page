@@ -1,0 +1,14 @@
+---
+import Icon from '../Icon.astro';
+import SpecialistText from '../specialist/SpecialistText.astro';
+import type { Moment } from '../../data/evening/types';
+interface Props { moment: Moment; locale: 'th' | 'en' | 'zh' }
+const { moment, locale } = Astro.props;
+---
+<div class="ev-text">
+  <p class="ev-when">{moment.when}</p>
+  <h3><SpecialistText line={moment.title} /></h3>
+  <p class="ev-body"><SpecialistText line={moment.body} /></p>
+  <ul class="ev-points">{moment.points.map(([title, body]) => <li><Icon name="check" /><div><strong>{title}</strong><span>{body}</span></div></li>)}</ul>
+  {moment.link && <a class="sx-link" href={moment.link.href} hreflang="th" lang={locale === 'th' ? 'th' : undefined}>{moment.link.label}<Icon name="arrow-right" /></a>}
+</div>

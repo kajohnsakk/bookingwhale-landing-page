@@ -1,0 +1,63 @@
+---
+import '../../styles/specialist-base.css';
+import '../../styles/core-business.css';
+import '../../styles/core-studio.css';
+import Icon from '../Icon.astro';
+import SpecialistText from '../specialist/SpecialistText.astro';
+import CoreTail from './CoreTail.astro';
+import { coreShared, phrases, spotsLeft, studioCopy, type CoreLocale } from '../../data/core-pages';
+interface Props { locale: CoreLocale }
+const { locale } = Astro.props;
+const copy = studioCopy[locale];
+const { week, roster } = copy;
+const prefix = locale === 'th' ? '' : `/${locale}`;
+const photos = [
+  { src: '/assets/business/fitness.webp', width: 960, height: 640 },
+  { src: '/assets/business/scenarios/boxing-coaching.webp', width: 960, height: 640 },
+  { src: '/assets/business/fitness-sports/training-1000.webp', width: 1000, height: 667 },
+];
+const rows: [string, ([0 | 1 | 2, number] | null)[]][] = [
+  ['09:00', [[1, 0], null, [1, 3], null, [1, 2]]],
+  ['14:00', [[2, 1], [2, 0], null, [2, 1], [2, 1]]],
+  ['18:00', [[0, 0], [0, 4], [0, 2], [0, 6], [0, 0]]],
+];
+---
+<div class="sx-page cb-page st-page">
+  <header class="st-hero">
+    <h1>{copy.title}<span>{copy.accent}</span></h1>
+    <p class="cb-lead">{copy.lead}</p>
+    <div class="cb-actions"><a class="editorial-button cb-button" href={`${prefix}/contact/?business=fitness-sports`}>{copy.cta}<Icon name="arrow-right" /></a><a class="cb-call" href="tel:0970166045">{coreShared[locale].call} 097-016-6045</a></div>
+  </header>
+  <section class="st-classes" id="business-scenarios">
+    {copy.classes.map((item, index) => <article><img {...photos[index]} alt={item.alt} fetchpriority={index === 0 ? 'high' : undefined} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /><div><h2>{item.name}</h2><strong>{item.booked}</strong><p>{item.time}</p></div></article>)}
+  </section>
+
+  <section class="cb-band st-week">
+    <div class="cb-head"><h2><SpecialistText line={phrases(week.title, locale)} /></h2><p class="cb-lead">{week.body}</p></div>
+    <p class="sx-sr">{week.sr}</p>
+    <div class="st-board" aria-hidden="true">
+      <div class="st-grid">
+        <span></span>{week.days.map((day, index) => <b class:list={[index === 2 && 'is-day']}>{day}</b>)}
+        {rows.map(([time, cells]) => <><span class:list={['st-time', !cells[2] && 'is-empty']}>{time}</span>{cells.map((cell, index) => cell ? <span class:list={['st-cell', index === 2 && 'is-day', !cell[1] && 'is-full', time === '18:00' && index === 2 && 'is-picked']}><strong>{week.labels[cell[0]]}</strong><span>{cell[1] ? spotsLeft[locale](cell[1]) : week.labels[3]}</span></span> : <i class:list={[index === 2 && 'is-day']}></i>)}</>)}
+      </div>
+      <div class="st-pick"><strong>{week.pick.title}</strong><span>{week.pick.time}</span><span>{week.pick.left}</span><b class="cb-confirm">{week.pick.button}</b></div>
+    </div>
+  </section>
+
+  <section class="st-roster" id="business-value">
+    <div>
+      <h2><SpecialistText line={phrases(roster.title, locale)} /></h2><p class="cb-lead">{roster.body}</p>
+      <dl class="cb-points">{roster.points.map(([title, body]) => <div><dt>{title}</dt><dd>{body}</dd></div>)}</dl>
+    </div>
+    <p class="sx-sr">{roster.sr}</p>
+    <div class="cb-card st-list" aria-hidden="true" data-sx-reveal>
+      <div class="cb-between"><strong>{roster.card}</strong><b>{roster.count}</b></div>
+      <span class="st-fill"><i></i></span>
+      <ul>{roster.people.map(([name, status], index) => <li><span class="st-tick">{index < 3 && <Icon name="check" />}</span><strong>{name}</strong><span>{status}</span></li>)}</ul>
+      <p>{roster.more}</p>
+    </div>
+  </section>
+
+  <CoreTail slug="fitness-sports" {locale} cta={copy.cta} cost={copy.cost} faqTitle={copy.faq} closing={copy.closing} photo={{ src: '/assets/showcase/pilates.webp', width: 520, height: 780 }} />
+</div>
+<script>import '../../scripts/specialist-reveal';</script>

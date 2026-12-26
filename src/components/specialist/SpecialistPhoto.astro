@@ -1,0 +1,10 @@
+---
+import type { SpecialistPhoto } from '../../data/specialist/types';
+interface Props { photo: SpecialistPhoto; sizes: string; alt?: string; eager?: boolean }
+const { photo, sizes, alt = '', eager = false } = Astro.props;
+const srcset = (format: 'avif' | 'webp') => photo.widths.map(width => `${photo.base}-${width}.${format} ${width}w`).join(', ');
+---
+<picture>
+  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+  <img src={`${photo.base}-${photo.widths[photo.widths.length - 1]}.webp`} srcset={srcset('webp')} sizes={sizes} width={photo.width} height={photo.height} alt={alt} style={`--sx-position:${photo.position};--sx-position-phone:${photo.positionPhone ?? photo.position}`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+</picture>

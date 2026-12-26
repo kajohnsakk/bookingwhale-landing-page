@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parse} from 'parse5';
+import {businessSlugs} from '../src/data/business-slugs.mjs';
 const read=path=>readFileSync(new URL('../dist/'+path,import.meta.url),'utf8');
 function copy(html){const result=[];function walk(n){if(['style','script'].includes(n.tagName))return;if(n.nodeName==='#text')result.push(n.value);for(const a of n.attrs||[])if(['alt','title','aria-label','placeholder'].includes(a.name))result.push(a.value);for(const c of n.childNodes||[])walk(c);}walk(parse(html));return result.filter(t=>t.trim()!=='ไทย'&&!t.includes('Language /'));}
 for(const [locale,path,lang,cta] of [['en','en/index.html','en','Get started'],['th','index.html','th','เริ่มใช้งาน'],['zh','zh/index.html','zh-Hans','开始使用']]){
@@ -30,19 +31,19 @@ test('sitemap contains locale pages but not decorative previews',()=>{
  assert.ok(!sitemap.includes('/previews/'));
 });
 
-for (const path of ['businesses/', 'businesses/food-beverage/', 'businesses/fitness-sports/', 'businesses/services/', 'contact/']) {
+for (const path of ['businesses/', ...businessSlugs.map(item => `businesses/${item.slug}/`), 'contact/']) {
  test(`Chinese ${path} is translated and retains localized navigation`, () => {
   const html = read(`zh/${path}index.html`);
   assert.match(html, /<html[^>]+lang="zh-Hans"/);
-  assert.equal(copy(html).some(text => /[ก-๛]/.test(text)), false);
+  assert.equal(copy(html).some(text => /[ก-๛]/.test(text.replaceAll('฿', ''))), false);
   assert.ok(html.includes(`href="/en/${path}"`));
   assert.ok(html.includes(`href="/zh/${path}"`));
   const schema = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
   assert.ok(schema);
-  assert.doesNotMatch(schema, /[ก-๛]/);
+  assert.doesNotMatch(schema.replaceAll('฿', ''), /[ก-๛]/);
   assert.ok(read('sitemap-0.xml').includes(`<loc>https://bookingwhale.co/zh/${path}</loc>`));
   if (path.startsWith('businesses/')) {
-   for (const slug of ['food-beverage', 'fitness-sports', 'services']) {
+   for (const {slug} of businessSlugs) {
     assert.ok(html.includes(`href="/zh/businesses/${slug}/"`));
    }
   }

@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { localeFromPath } from '../i18n';
+const locale = localeFromPath(Astro.url.pathname);
+---
+{locale !== 'zh' && <a class="booking-deposit-link" href={`${locale === 'en' ? '/en' : ''}/features/booking-deposit/`}>ดูวิธีเก็บมัดจำตอนจอง <Icon name="arrow-right" class="bw-action-icon" /></a>}
+<style>
+  .booking-deposit-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#0747ff;font-size:16px;font-weight:600;text-underline-offset:4px}
+</style>

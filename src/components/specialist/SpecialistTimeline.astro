@@ -1,0 +1,38 @@
+---
+import SpecialistText from './SpecialistText.astro';
+import type { SpecialistCopy } from '../../data/specialist/types';
+interface Props { copy: SpecialistCopy['timeline']; readMore: string }
+const { copy, readMore } = Astro.props;
+const { phone } = copy;
+---
+<section class="sx-section sx-timeline">
+  <h2>{copy.title}</h2>
+  <p class="sx-timeline-body">{copy.body}</p>
+  <div class="sx-timeline-grid">
+    <div class="sx-timeline-visual">
+      <p class="sx-sr">{phone.srText}</p>
+      <div class="sx-lock" aria-hidden="true" data-sx-reveal>
+        <div class="sx-lock-phone">
+          <div class="sx-lock-date">{phone.date}</div>
+          <div class="sx-lock-time">{phone.time}</div>
+          <div class="sx-lock-notice">
+            <div class="sx-lock-app"><img src="/assets/line-mark-72.png" width="28" height="28" alt="" loading="lazy" decoding="async" /><span class="sx-lock-app-name">{phone.app}</span><span class="sx-lock-now">{phone.now}</span></div>
+            <div class="sx-lock-sender">{phone.sender}</div>
+            <div>{phone.message}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ol class="sx-timeline-list" role="list" aria-label={copy.listLabel}>{copy.stops.map((stop, index) => (
+      <li class:list={['sx-timeline-stop', index === copy.active && 'sx-timeline-active']}>
+        <span class="sx-timeline-when">{stop.when}</span>
+        <span class="sx-sr">{stop.step}</span>
+        <h3>{stop.title}</h3>
+        <p class="sx-timeline-line"><SpecialistText line={stop.line} /></p>
+        {stop.more && <details><summary aria-label={`${readMore}: ${stop.title}`}>{readMore}<span class="sx-timeline-toggle" aria-hidden="true"></span></summary><div class="sx-timeline-more"><p>{stop.more.intro}</p><h4>{stop.more.heading}</h4><p>{stop.more.body}</p></div></details>}
+      </li>
+    ))}</ol>
+  </div>
+  <p class="sx-note sx-timeline-plan">{copy.planNote}</p>
+  <p class="sx-label sx-timeline-mock">{copy.mockNote}</p>
+</section>

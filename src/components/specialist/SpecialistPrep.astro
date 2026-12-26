@@ -1,0 +1,10 @@
+---
+import SpecialistText from './SpecialistText.astro';
+import type { SpecialistCopy } from '../../data/specialist/types';
+interface Props { copy: SpecialistCopy['prep'] }
+const { copy } = Astro.props;
+---
+<section class="sx-section sx-prep">
+  <h2>{copy.title}</h2>
+  <ol class="sx-prep-list" role="list">{copy.items.map(([title, body]) => <li><svg class="sx-prep-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><h3>{title}</h3><p><SpecialistText line={body} /></p></li>)}</ol>
+</section>

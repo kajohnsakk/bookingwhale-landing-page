@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import ContentLayout from '../layouts/ContentLayout.astro';
+import Icon from './Icon.astro';
+import { bookingDeposit } from '../data/booking-deposit';
+import '../styles/restaurant-business.css';
+import '../styles/business-layouts.css';
+import '../styles/booking-deposit.css';
+interface Props { locale: 'th' | 'en' }
+const { locale } = Astro.props;
+const text = bookingDeposit[locale];
+const ui = text.ui;
+const prefix = locale === 'th' ? '' : '/en';
+const path = `${prefix}/features/booking-deposit/`;
+const guests = (value: number) => `${value} ${locale === 'th' ? 'คน' : 'guests'}`;
+const money = (value: number) => `${locale === 'th' ? '฿' : 'THB '}${value.toLocaleString('en-US')}`;
+const methods = [
+  { id: 'dep-fixed', view: 'dep-view-fixed', copy: text.amounts.fixed, value: '500', unit: ui.perBooking, now: 500 },
+  { id: 'dep-guest', view: 'dep-view-guest', copy: text.amounts.guest, value: '500', unit: ui.perGuest, now: 2000 },
+  { id: 'dep-percent', view: 'dep-view-percent', copy: text.amounts.percent, value: '30%', unit: ui.ofPrice, now: 900 },
+  { id: 'dep-full', view: 'dep-view-full', copy: text.amounts.full, value: '100%', unit: ui.ofPrice, now: 3000 },
+];
+const week = [[2], [3], [1, 4], [2], [1, 3], [1, 2, 4], [2, 3]];
+const slugs = ['reduce-no-show-80-percent', 'deposit-policy-booking-business', 'cancellation-policy-best-practices'];
+const posts = locale === 'th' ? await getCollection('blog') : [];
+const articles = slugs.flatMap(slug => posts.filter(post => post.id === slug));
+const size = 21;
+let seed = 0x2f6e2ab1;
+const cells = Array.from({ length: size * size }, () => {
+  seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+  return (seed >>> 0) / 4294967296 < .48;
+});
+for (const [left, top] of [[0, 0], [size - 7, 0], [0, size - 7]]) {
+  for (let y = -1; y < 8; y++) for (let x = -1; x < 8; x++) {
+    const column = left + x, row = top + y;
+    if (column < 0 || row < 0 || column >= size || row >= size) continue;
+    const ring = Math.max(Math.abs(x - 3), Math.abs(y - 3));
+    cells[row * size + column] = ring === 3 || ring < 2;
+  }
+}
+const qr = cells.map((on, i) => on ? `M${i % size} ${Math.floor(i / size)}h1v1h-1z` : '').join('');
+---
+<ContentLayout title={`${text.title} | Booking Whale`} description={text.description} {locale} breadcrumb={[{ name: text.title, path }]}>
+  <div class="restaurant-page dep-page">
+    <header class="dep-hero">
+      <div class="dep-hero-copy">
+        <h1>{text.heading[0]} <span>{text.heading[1]}</span></h1>
+        <p>{text.intro}</p>
+        <a class="editorial-button" href={`${prefix}/contact/`}>{text.cta}<Icon name="arrow-right" /></a>
+      </div>
+      <div class="dep-hero-stage" data-dep-stage="3" data-dep-step="900">
+        <img class="dep-hero-photo" src="/assets/business/food-beverage/dining-1200.webp" srcset="/assets/business/food-beverage/dining-640.webp 640w, /assets/business/food-beverage/dining-1200.webp 1200w" sizes="(max-width: 767px) 760px, 780px" width="1200" height="799" alt={text.photoAlt} fetchpriority="high" />
+        <div class="dep-screen dep-hero-phone" aria-hidden="true">
+          <div class="dep-bar"><Icon name="chevron-left" /><b>{ui.pay}</b></div>
+          <div class="dep-pay">
+            <span>{ui.visit}</span>
+            <strong>{money(2000)}</strong>
+            <div class="dep-qr"><svg viewBox={`0 0 ${size} ${size}`} shape-rendering="crispEdges"><path d={qr} fill="currentColor" /></svg><b>{ui.promptpay}</b></div>
+          </div>
+          <div class="dep-action dep-hero-pay">{ui.pay}</div>
+        </div>
+        <div class="dep-float dep-hero-list" aria-hidden="true">
+          <div class="dep-row"><b class="dep-list-title">{ui.bookings}</b><small>{ui.deposit}</small></div>
+          <div class="dep-booking"><time>18:00</time><span><b>{guests(2)}</b><small>{money(1000)}</small></span><em class="dep-paid">{ui.paid}</em></div>
+          <div class="dep-booking dep-booking-new"><time>19:00</time><span><b>{guests(4)}</b><small>{money(2000)}</small></span><span class="dep-swap"><em class="dep-paid">{ui.paid}</em><em class="dep-wait">{ui.waiting}</em></span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="dep-section dep-split" aria-labelledby="dep-amounts">
+      <fieldset class="dep-methods">
+        <legend><h2 id="dep-amounts">{text.amountsTitle}</h2></legend>
+        {methods.map((item, i) => <div class="dep-method"><input type="radio" name="dep-method" id={item.id} checked={i === 0} autocomplete="off" /><label for={item.id}><b>{item.copy[0]}<span class="dep-sr">: </span></b><span>{item.copy[1]}</span></label></div>)}
+        <p class="dep-note">{text.amountsNote}</p>
+      </fieldset>
+      <div class="dep-frame dep-amount-stage" data-dep-methods aria-hidden="true">
+        <div class="dep-screen dep-setting">
+          <div class="dep-bar"><b>{ui.settings}</b><i class="dep-switch"></i></div>
+          <div class="dep-views">{methods.map(item => <div class:list={['dep-view', item.view]}>
+            <span>{ui.method}</span><div class="dep-field">{item.copy[0]}<Icon name="chevron-down" /></div>
+            <span>{ui.amount}</span><div class="dep-field"><b>{item.value}</b><small>{item.unit}</small></div>
+          </div>)}</div>
+          <div class="dep-lines"><i></i><i></i></div>
+        </div>
+        <div class="dep-float dep-receipt">
+          <b class="dep-list-title">{ui.summary}</b>
+          <div class="dep-row"><span>{ui.visit}</span></div>
+          <div class="dep-row"><span>{ui.price}</span><b>{money(3000)}</b></div>
+          <div class="dep-meter"><i></i></div>
+          <div class="dep-views">{methods.map(item => <div class:list={['dep-view', item.view]}>
+            <span>{ui.now}</span><strong>{money(item.now)}</strong>
+            <div class="dep-row"><span>{ui.later}</span><b>{money(3000 - item.now)}</b></div>
+          </div>)}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dep-section dep-split dep-split-reverse" aria-labelledby="dep-rules">
+      <div class="dep-copy"><h2 id="dep-rules">{text.rulesTitle}</h2><p>{text.rules}</p></div>
+      <div class="dep-frame dep-rule-stage" data-dep-stage="3" data-dep-step="700" aria-hidden="true">
+        <div class="dep-screen dep-week">
+          <div class="dep-bar"><b>{ui.week}</b><i class="dep-switch"></i></div>
+          <div class="dep-days">{ui.days.map((day, i) => <div class:list={['dep-day', i > 3 && 'dep-day-on']}><b>{day}</b><div>{[1, 2, 3, 4].map(slot => <i class:list={[week[i].includes(slot) && 'dep-slot']}></i>)}</div></div>)}</div>
+        </div>
+        <div class="dep-float dep-group">
+          <div class="dep-people">{Array.from({ length: 6 }, () => <Icon name="user-round" />)}</div>
+          <div class="dep-row"><span><b>{ui.group}</b><small>{ui.collect}</small></span><i class="dep-switch"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dep-section" aria-labelledby="dep-steps">
+      <h2 id="dep-steps">{text.stepsTitle}</h2>
+      <ol class="dep-steps" data-dep-stage="4" data-dep-step="900">
+        <li>
+          <div class="dep-shot" aria-hidden="true"><div class="dep-screen">
+            <div class="dep-bar"><b>{ui.pick}</b></div>
+            <div class="dep-body"><div class="dep-dates">{[24, 25, 26, 27].map(day => <span class:list={[day === 26 && 'dep-on']}>{day}</span>)}</div><div class="dep-times">{['17:00', '18:00', '19:00', '20:00'].map(time => <span class:list={[time === '19:00' && 'dep-on']}>{time}</span>)}</div></div>
+            <div class="dep-action">{ui.confirm}</div>
+          </div></div>
+          <p>{text.steps[0]}</p>
+        </li>
+        <li>
+          <div class="dep-shot" aria-hidden="true"><div class="dep-screen">
+            <div class="dep-bar"><b>{ui.pay}</b></div>
+            <div class="dep-body dep-timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="72 100" /></svg><div><strong>10:48</strong><span>{ui.left}</span></div></div>
+            <div class="dep-action">{money(2000)}</div>
+          </div></div>
+          <p>{text.steps[1]}</p>
+        </li>
+        <li>
+          <div class="dep-shot" aria-hidden="true"><div class="dep-screen dep-lock">
+            <img src="/assets/showcase/restaurant.webp" width="600" height="900" loading="lazy" decoding="async" alt="" />
+            <b class="dep-clock">17:00</b>
+            <div class="dep-notice"><div><img src="/assets/line-mark-72.png" width="72" height="72" loading="lazy" decoding="async" alt="" /><b>LINE</b><small>{ui.now2}</small></div><b>{ui.reminder}</b><span>{ui.reminderBody}</span></div>
+          </div></div>
+          <p>{text.steps[2]}</p>
+        </li>
+        <li>
+          <div class="dep-shot" aria-hidden="true"><div class="dep-screen">
+            <div class="dep-bar"><b>{ui.today}</b></div>
+            <div class="dep-body dep-visits">
+              <div><time>18:00</time><span>{guests(2)}</span><em class="dep-paid"><Icon name="check" />{ui.came}</em></div>
+              <div><time>19:00</time><span>{guests(4)}</span><em class="dep-paid"><Icon name="check" />{ui.came}</em></div>
+              <div><time>19:00</time><span>{guests(2)}</span><em class="dep-wait">{ui.missed}</em></div>
+            </div>
+          </div></div>
+          <p>{text.steps[3]}</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="dep-section" aria-labelledby="dep-examples">
+      <h2 id="dep-examples">{text.examplesTitle}</h2>
+      <div class="dep-examples">
+        {[
+          { href: 'omakase', name: text.examples.omakase, unit: ui.perHead, value: 500 },
+          { href: 'fitness-sports', name: text.examples.group, unit: ui.paidFull, value: 450 },
+          { href: 'fitness-sports', name: text.examples.court, unit: ui.perCourt, value: 300 },
+        ].map(item => <a href={`${prefix}/businesses/${item.href}/`}><span>{item.unit}</span><strong>{money(item.value)}</strong><h3>{item.name}<Icon name="arrow-right" /></h3></a>)}
+      </div>
+    </section>
+
+    <section class="dep-section dep-faq" aria-labelledby="dep-faq">
+      <h2 id="dep-faq">{text.faqTitle}</h2>
+      <div class="restaurant-faq dep-faq-list"><div>{text.faqs.map(([question, answer], i) => <details open={i === 0}><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div></div>
+      <a class="editorial-button" href={`${prefix}/contact/`}>{text.cta}<Icon name="arrow-right" /></a>
+    </section>
+    {articles.length > 0 && <nav class="dep-reading" aria-label={text.reading}>{articles.map(post => <a href={`/blog/${post.id}/`}>{post.data.title}<Icon name="arrow-right" /></a>)}</nav>}
+    <p class="dep-note dep-end-note">{text.note}</p>
+  </div>
+  <script>import '../scripts/booking-deposit-motion';</script>
+</ContentLayout>

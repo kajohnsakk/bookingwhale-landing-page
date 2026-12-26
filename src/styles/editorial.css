@@ -1,7 +1,7 @@
 :root{color-scheme:light}
-.bw-editorial-page{margin:0;background:#fff;color:#18212f;font:16px/1.8 'Noto Sans Thai',sans-serif}
+.bw-editorial-page{margin:0;background:#fff;color:#18212f;font:16px/1.8 'IBM Plex Sans Thai',sans-serif}
 .bw-editorial-page *{box-sizing:border-box}
-.bw-editorial-page :is(h1,h2,h3){font-family:'Anuphan','Plus Jakarta Sans',sans-serif;line-height:1.3;letter-spacing:-.025em;text-wrap:pretty}
+.bw-editorial-page :is(h1,h2,h3){font-family:'IBM Plex Sans Thai',sans-serif;line-height:1.3;letter-spacing:-.025em;text-wrap:pretty}
 .bw-editorial-page h1{font-size:clamp(34px,4.6vw,62px);margin:20px 0 24px;font-weight:700}
 .bw-editorial-page h2{font-size:clamp(24px,3vw,32px);margin:40px 0 16px}
 .bw-editorial-page h3{font-size:22px;margin:28px 0 12px}

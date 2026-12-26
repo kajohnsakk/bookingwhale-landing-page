@@ -40,7 +40,7 @@
 #bookingwhale .bw-line-richmenu .bw-line-book{background:#d8eee2;color:#164e3b}
 #bookingwhale .bw-line-options{color:#606a79}
 #bookingwhale .bw-how{padding-top:36px;padding-bottom:72px}
-#bookingwhale .bw-how .bw-step-number{font-family:'Plus Jakarta Sans',sans-serif;font-size:46px;letter-spacing:-2px;color:#18212f}
+#bookingwhale .bw-how .bw-step-number{font-family:'IBM Plex Sans Thai',sans-serif;font-size:46px;letter-spacing:-2px;color:#18212f}
 #bookingwhale .bw-how h3{font-weight:600}
 #bookingwhale .bw-how .bw-step-scene{background:#f4f6f9;border:0;border-radius:10px;height:174px}
 #bookingwhale .bw-faq{display:grid;gap:24px 72px;align-items:start;padding-block:72px;border:0;border-top:1px solid var(--bw-line);border-bottom:1px solid var(--bw-line)}
