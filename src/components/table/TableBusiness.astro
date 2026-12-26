@@ -12,7 +12,7 @@ import type { TablePageData } from '../../data/table/types';
 interface Props { slug: BusinessSlug; locale: 'th' | 'en' | 'zh'; data: TablePageData }
 const { slug, locale, data } = Astro.props;
 const copy = data.copy[locale];
-const { amount, guest, photos } = data;
+const { amount, photos } = data;
 const { booking, kitchen, payment } = copy;
 const ui = specialistUi[locale];
 const prefix = locale === 'th' ? '' : `/${locale}`;
@@ -68,7 +68,7 @@ const tileSizes = '(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 50
           <span class="ct-photo-label">{ui.photoLabel}</span>
           <p class="sx-sr">{kitchen.dietary.srText}</p>
           <div class="ct-card ct-tile-card" aria-hidden="true" data-sx-reveal>
-            <div class="ct-person"><img src={guest.avatar} width="44" height="44" alt="" loading="lazy" decoding="async" /><div><strong>{guest.name}</strong><span class="ct-small">{kitchen.dietary.card.occasion}</span></div></div>
+            <span class="ct-small">{kitchen.dietary.card.occasion}</span>
             <strong class="ct-need">{kitchen.dietary.card.need}</strong>
           </div>
         </div>
