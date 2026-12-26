@@ -1,0 +1,42 @@
+---
+import SpecialistText from './SpecialistText.astro';
+import type { SpecialistCopy, SpecialistPhoto } from '../../data/specialist/types';
+interface Props { copy: SpecialistCopy['proof']; photo: SpecialistPhoto; avatar: string; photoLabel: string; sampleLabel: string }
+const { copy, photo, avatar, photoLabel, sampleLabel } = Astro.props;
+const { card } = copy;
+const srcset = (format: 'avif' | 'webp') => photo.widths.map(width => `${photo.base}-${width}.${format} ${width}w`).join(', ');
+const sizes = '(max-width: 600px) calc(100vw - 42px), 346px';
+---
+<section class="sx-section sx-proof" id="business-value">
+  <div class="sx-proof-grid">
+    <div class="sx-proof-copy">
+      <h2><SpecialistText line={copy.title} /></h2>
+      <p class="sx-proof-body">{copy.body}</p>
+      <p class="sx-label sx-proof-sample">{sampleLabel}</p>
+    </div>
+    <div class="sx-proof-visual">
+      <p class="sx-sr">{copy.srText}</p>
+      <div class="sx-proof-frame" aria-hidden="true">
+        <div class="sx-proof-photo">
+          <picture>
+            <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+            <img src={`${photo.base}-${photo.widths[photo.widths.length - 1]}.webp`} srcset={srcset('webp')} sizes={sizes} width={photo.width} height={photo.height} alt="" style={`--sx-proof-position:${photo.position};--sx-proof-position-phone:${photo.positionPhone ?? photo.position}`} loading="lazy" decoding="async" />
+          </picture>
+          <span class="sx-proof-photo-label">{photoLabel}</span>
+        </div>
+        <div class="sx-proof-card" data-sx-reveal>
+          <div class="sx-proof-card-head">{card.heading}</div>
+          <div class="sx-proof-card-body">
+            <div class="sx-proof-guest"><img src={avatar} width="56" height="56" alt="" loading="lazy" decoding="async" /><span>{card.name}</span></div>
+            <dl class="sx-proof-rows">{card.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+            <div class="sx-proof-extra">
+              <p class="sx-proof-extra-heading">{card.extraHeading}</p>
+              <p class="sx-proof-extra-label">{card.extraLabel}</p>
+              <p class="sx-proof-extra-value">{card.extraValue}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

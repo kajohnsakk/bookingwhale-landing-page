@@ -1,0 +1,33 @@
+---
+import '../../styles/specialist-base.css';
+import '../../styles/specialist-sections.css';
+import '../../styles/specialist-proof.css';
+import SpecialistHeroCopy from './SpecialistHeroCopy.astro';
+import SpecialistProof from './SpecialistProof.astro';
+import SpecialistTimeline from './SpecialistTimeline.astro';
+import SpecialistCost from './SpecialistCost.astro';
+import SpecialistPrep from './SpecialistPrep.astro';
+import SpecialistFaq from './SpecialistFaq.astro';
+import SpecialistClosing from './SpecialistClosing.astro';
+import SpecialistLinks from './SpecialistLinks.astro';
+import type { BusinessSlug } from '../../data/business-pages';
+import { specialistUi } from '../../data/specialist';
+import type { SpecialistPageData } from '../../data/specialist/types';
+interface Props { slug: BusinessSlug; locale: 'th' | 'en' | 'zh'; data: SpecialistPageData }
+const { slug, locale, data } = Astro.props;
+const copy = data.copy[locale];
+const ui = specialistUi[locale];
+const prefix = locale === 'th' ? '' : `/${locale}`;
+const contactHref = `${prefix}/contact/?business=${slug}`;
+---
+<div class="sx-page">
+  <SpecialistHeroCopy copy={copy.hero} {contactHref} />
+  <SpecialistProof copy={copy.proof} photo={data.photos.proof} avatar={data.avatar} photoLabel={ui.photoLabel} sampleLabel={ui.sampleLabel} />
+  <SpecialistTimeline copy={copy.timeline} readMore={ui.readMore} />
+  <SpecialistCost copy={copy.cost} cost={data.cost} {locale} cta={copy.hero.cta} {contactHref} />
+  <SpecialistPrep copy={copy.prep} />
+  <SpecialistFaq copy={copy.faq} />
+  <SpecialistClosing copy={copy.closing} photo={data.photos.closing} photoLabel={ui.photoLabel} cta={copy.hero.cta} {contactHref} />
+  <SpecialistLinks {slug} {locale} {prefix} title={ui.otherBusinesses} readingLabel={ui.furtherReading} reading={copy.reading} />
+</div>
+<script>import '../../scripts/specialist-reveal';</script>

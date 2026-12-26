@@ -1,5 +1,7 @@
 ---
 import analytics from '../scripts/analytics.js?raw';
+import { businessSlugs } from '../data/business-slugs.mjs';
 const enabled = import.meta.env.PROD && import.meta.env.PUBLIC_ANALYTICS_ENABLED !== 'false';
+const segments = `window.bwBusinessSegments=${JSON.stringify(businessSlugs.map(item => item.slug))};`;
 ---
-{enabled && <script is:inline set:html={analytics} />}
+{enabled && <script is:inline set:html={segments + analytics} />}

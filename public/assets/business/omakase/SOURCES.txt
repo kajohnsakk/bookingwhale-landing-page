@@ -1,0 +1,54 @@
+Omakase page photography, added 2026-12-25.
+Illustrative stock photographs, not Booking Whale customer endorsements.
+License for every photo: https://www.pexels.com/license/
+Each source page labels its photo "Free" and links to the Pexels License.
+
+counter-640 / counter-960 (.avif, .webp)
+Photographer: Airam Dato-on
+Title: Men Standing Near the Bar Counter
+Source: https://www.pexels.com/photo/men-standing-near-the-bar-counter-9424910/
+License: https://www.pexels.com/license/
+Added: 2026-12-25
+Crop: 1600x686 at 0,330 of the 1600x1067 download
+
+chef-640 / chef-960 (.avif, .webp)
+Photographer: Paolo Botio
+Title: Japanese Chef Preparing Sushi in Traditional Kitchen
+Source: https://www.pexels.com/photo/japanese-chef-preparing-sushi-in-traditional-kitchen-35333667/
+License: https://www.pexels.com/license/
+Added: 2026-12-25
+Crop: 1600x2000 at 0,400 of the 1600x2845 download
+
+brush-sushi-640 / brush-sushi-960 (.avif, .webp)
+Photographer: Airam Dato-on
+Title: Artistic Presentation of Nigiri Sushi at Omakase
+Source: https://www.pexels.com/photo/artistic-presentation-of-nigiri-sushi-at-omakase-30682753/
+License: https://www.pexels.com/license/
+Added: 2026-12-25
+Crop: 2400x1256 at 0,959 of the 2400x3600 download
+
+wagyu-640 / wagyu-960 (.avif, .webp)
+Photographer: Airam Dato-on
+Title: Sliced of Cooked Red Meat on Round Coaster
+Source: https://www.pexels.com/photo/sliced-of-cooked-red-meat-on-round-coaster-9424913/
+License: https://www.pexels.com/license/
+Added: 2026-12-25
+Crop: 2100x1099 at 150,1290 of the 2400x3600 download
+
+guest-photo-640 / guest-photo-960 (.avif, .webp)
+Photographer: Airam Dato-on
+Title: Person Taking a Photo of Food Using a Smartphone
+Source: https://www.pexels.com/photo/person-taking-a-photo-of-food-using-a-smartphone-9698229/
+License: https://www.pexels.com/license/
+Added: 2026-12-25
+Crop: 2048x1071 at 0,600 of the 2048x3072 download
+
+closing-640 / closing-960 (.avif, .webp)
+Photographer: Airam Dato-on
+Title: Man Hand over Food on Tray
+Source: https://www.pexels.com/photo/man-hand-over-food-on-tray-16388600/
+License: https://www.pexels.com/license/
+Added: 2026-12-25
+Crop: 1600x1008 at 0,800 of the 1600x2400 download
+
+Resized derivatives without metadata: AVIF at quality 62, WebP at quality 80.
