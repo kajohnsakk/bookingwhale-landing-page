@@ -1,11 +1,16 @@
-export const businessUseCases = {
+import type { BusinessSlug, CoreSlug } from './business-pages';
+
+export type BusinessUseCase = { title: string; context: string; setup: string; outcome: string; link?: { slug: BusinessSlug; label: string } };
+export type BusinessUseCaseCopy = { heading: string; intro: string; cases: BusinessUseCase[]; dayTitle: string; dayIntro: string; day: [string, string, string][] };
+
+export const businessUseCases: Record<CoreSlug, Record<'th' | 'en', BusinessUseCaseCopy>> = {
   'food-beverage': {
     th: {
       heading: 'มื้อเย็น คาเฟ่ หรือมื้อพิเศษ', intro: 'แต่ละร้านรับลูกค้าต่างกัน เลือกตัวอย่างที่ใกล้กับร้านคุณ แล้วดูว่าจะเปิดรับจองอย่างไร',
       cases: [
         {title:'ร้านอาหารมื้อเย็น', context:'กำลังจัดร้านสำหรับมื้อเย็น ลูกค้าก็ทักมาถามว่าเวลาไหนยังจองได้', setup:'เปิดรอบ 18:00 และ 19:30 ให้ลูกค้าเลือกเวลาและจำนวนคนผ่านหน้าจอง', outcome:'ก่อนเปิดมื้อ รู้ว่าลูกค้าจะมากี่คนและเวลาไหน จึงเตรียมที่นั่งได้ตรงรอบ'},
         {title:'คาเฟ่และ walk-in', context:'บางคนอยากนัดเพื่อนล่วงหน้า บางคนแวะเข้าร้านระหว่างวัน', setup:'ร้านมี 20 ที่นั่ง เปิดจอง 8 ที่ต่อรอบ แล้วเผื่อพื้นที่ที่เหลือสำหรับ walk-in', outcome:'ลูกค้านัดล่วงหน้าได้ และร้านยังมีพื้นที่ตามแผนสำหรับคนที่แวะมา'},
-        {title:'ร้านที่เสิร์ฟเป็นรอบ', context:'มื้อพิเศษเริ่มพร้อมกันทั้งร้าน ครัวจึงต้องรู้จำนวนก่อนเตรียมวัตถุดิบ', setup:'เปิดมื้อ 19:00 รับ 12 คน แล้วตรวจจำนวนผู้จองก่อนเริ่มเตรียม', outcome:'ใช้ยอดจองประกอบการเตรียมวัตถุดิบและทีมบริการ'},
+        {title:'ร้านที่เสิร์ฟเป็นรอบ', context:'มื้อพิเศษเริ่มพร้อมกันทั้งร้าน ครัวจึงต้องรู้จำนวนก่อนเตรียมวัตถุดิบ', setup:'เปิดมื้อ 19:00 รับ 12 คน แล้วตรวจจำนวนผู้จองก่อนเริ่มเตรียม', outcome:'ใช้ยอดจองประกอบการเตรียมวัตถุดิบและทีมบริการ', link:{slug:'omakase', label:'ดูรูปแบบสำหรับร้านโอมากาเสะ'}},
       ],
       dayTitle:'ก่อนเปิดมื้อเย็น ร้านเห็นอะไรบ้าง?', dayIntro:'ตัวอย่างการเตรียมบริการจากรายการจอง โดยร้านยังเป็นผู้จัดที่นั่งและกำลังทีมตามหน้างาน',
       day:[['ก่อนเปิดรับจอง','เลือกรอบและจำนวนคน','แบ่งจำนวนสำหรับจองล่วงหน้าและ walk-in ให้ชัด'],['ก่อนเริ่มมื้อ','ตรวจรายการของวันนี้','ดูเวลา จำนวนคน และสถานะการจอง'],['เมื่อลูกค้ามาถึง','เปิดรายการประกอบการต้อนรับ','ใช้รายละเอียดการจองเพื่อจัดบริการตามที่ร้านเตรียมไว้']],
@@ -15,7 +20,7 @@ export const businessUseCases = {
       cases:[
         {title:'Dinner reservations',context:'Your team is setting up for dinner when guests message to ask which times they can book.',setup:'Offer 18:00 and 19:30. Guests choose their time and party size on the booking page.',outcome:'See how many guests are booked and when they arrive, then prepare seating for each sitting.'},
         {title:'Cafés & walk-ins',context:'Some guests plan coffee with friends; others drop in during the day.',setup:'A 20-seat café could offer eight places per round and keep the rest for walk-ins.',outcome:'Guests can plan ahead while you keep the space you chose for people dropping in.'},
-        {title:'Dining in scheduled rounds',context:'A special menu starts at one sitting, so the kitchen needs a guest count before preparing.',setup:'Open a 19:00 service for 12 guests and check the booking count before preparation.',outcome:'Use the booked guest count to plan ingredients and service staff.'},
+        {title:'Dining in scheduled rounds',context:'A special menu starts at one sitting, so the kitchen needs a guest count before preparing.',setup:'Open a 19:00 service for 12 guests and check the booking count before preparation.',outcome:'Use the booked guest count to plan ingredients and service staff.',link:{slug:'omakase',label:'See the omakase setup'}},
       ],
       dayTitle:'What can you check before dinner?',dayIntro:'An example preparation workflow. Your team still manages seating and staffing on the day.',
       day:[['Before opening slots','Choose times and capacity','Allocate space for reservations and walk-ins.'],['Before service','Review today’s reservations','Check times, party sizes and booking status.'],['When guests arrive','Refer to their reservation','Use the booking details to support your service.']],

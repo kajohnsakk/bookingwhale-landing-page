@@ -1,0 +1,21 @@
+---
+import type { SpecialistPhoto } from '../../data/specialist/types';
+interface Props { photo: SpecialistPhoto; title: string; button: string }
+const { photo, title, button } = Astro.props;
+const srcset = (format: 'avif' | 'webp') => photo.widths.map(width => `${photo.base}-${width}.${format} ${width}w`).join(', ');
+---
+<div class="sf-customer">
+  <div class="sf-photo">
+    <picture>
+      <source type="image/avif" srcset={srcset('avif')} sizes="300px" />
+      <img src={`${photo.base}-${photo.widths[0]}.webp`} srcset={srcset('webp')} sizes="300px" width={photo.width} height={photo.height} alt="" style={`object-position:${photo.position}`} loading="lazy" decoding="async" />
+    </picture>
+    <span class="sf-status">9:41</span>
+  </div>
+  <div class="sf-customer-body">
+    <span class="sf-line sf-line-shop"></span>
+    <span class="sf-screen-title">{title}</span>
+    <slot />
+  </div>
+  <div class="sf-customer-foot"><span class="sf-confirm">{button}</span></div>
+</div>
