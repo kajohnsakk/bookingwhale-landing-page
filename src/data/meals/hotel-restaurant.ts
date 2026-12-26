@@ -28,13 +28,12 @@ const th: MealsCopy = {
     link: 'คู่มือเปิดรับจองผ่าน LINE OA',
   },
   guests: {
-    title: [{ nowrap: 'แขกที่พัก' }, ' ', { nowrap: 'หรือลูกค้าภายนอก' }, ' ', { nowrap: 'รู้ก่อนต้อนรับ' }],
-    body: ['เพิ่มช่องเลขห้องแบบไม่บังคับในหน้าจอง ', { nowrap: 'แขกที่พักใส่เลขห้อง' }, ' ', { nowrap: 'ลูกค้าภายนอกข้ามได้' }, ' ', { nowrap: 'ทีมหน้าห้องเห็นคำตอบ' }, { nowrap: 'ในการจองทุกครั้ง' }],
-    check: [{ nowrap: 'ลูกค้าเป็นคนกรอกเอง' }, ' ', { nowrap: 'พนักงานจึงควรทวนเลขห้อง' }, { nowrap: 'เมื่อมาถึง' }],
-    srText: 'ตัวอย่างการจองมื้อเย็น 18:30 สองรายการ: Daniel Carter 3 คน เลขห้อง 1208 และคุณวรินทร์ 3 คน ไม่ได้กรอกเลขห้อง',
-    label: 'เลขห้อง',
-    staying: { name: 'Daniel Carter', detail: 'มื้อเย็น 18:30 · 3 คน' },
-    visitor: { name: 'คุณวรินทร์', initial: 'ว', detail: 'มื้อเย็น 18:30 · 3 คน', empty: 'ไม่ได้กรอก' },
+    title: [{ nowrap: 'รู้ก่อนต้อนรับ' }, ' ', { nowrap: 'ว่าใครพักกับโรงแรม' }],
+    body: [{ nowrap: 'เพิ่มช่องเลขห้องในหน้าจองได้' }, ' ', { nowrap: 'แขกกรอกเองตอนจอง' }],
+    points: [['แขกที่พัก', 'ใส่เลขห้อง'], ['ลูกค้าภายนอก', 'ข้ามช่องนี้ได้'], ['ทีมหน้าห้อง', [{ nowrap: 'เห็นก่อนแขกมาถึง' }]]],
+    photoAlt: 'แขกโรงแรมถือแก้วน้ำส้มที่โต๊ะอาหารเช้า',
+    srText: 'ตัวอย่างการจองมื้อเช้าของ Emma Clark วันเสาร์ที่ 23 ม.ค. เวลา 07:00 จำนวน 1 คน พักห้อง 1208',
+    card: { name: 'Emma Clark', detail: [{ nowrap: 'มื้อเช้า ส. 23 ม.ค.' }, ' · ', { nowrap: '07:00 · 1 คน' }], room: 'พักห้อง 1208' },
   },
   brunch: {
     title: [{ nowrap: 'บรันช์วันอาทิตย์' }, ' ', { nowrap: 'แบ่งเป็นสองรอบ' }],
@@ -65,7 +64,6 @@ const th: MealsCopy = {
   closing: {
     title: [{ nowrap: 'เปิดมื้อถัดไป' }, ' ', { nowrap: 'ด้วยรายชื่อที่ครบ' }],
     body: ['บอกมื้อที่เปิด จำนวนที่รับ และข้อมูลที่ต้องถามแขก ', { nowrap: 'ทีมงานช่วยตั้งค่าให้' }, { nowrap: 'ก่อนเริ่มใช้' }],
-    photoAlt: 'ดอกไม้ ขนม และกาน้ำชาบนโต๊ะอาหารผ้าปูขาว',
   },
 };
 
@@ -98,12 +96,11 @@ const en: MealsCopy = {
   },
   guests: {
     title: 'Know who’s a hotel guest before they arrive',
-    body: 'Add an optional room number field to the booking page. Hotel guests fill it in, visitors skip it, and your front team sees the answer on every booking.',
-    check: 'Guests type it in themselves, so check the room number when they arrive.',
-    srText: 'Two sample bookings for dinner at 18:30: Daniel Carter, 3 guests, room number 1208, and Khun Warin, 3 guests, with no room number.',
-    label: 'Room number',
-    staying: { name: 'Daniel Carter', detail: 'Dinner 18:30 · 3 guests' },
-    visitor: { name: 'Khun Warin', initial: 'W', detail: 'Dinner 18:30 · 3 guests', empty: 'Left blank' },
+    body: 'Add a room number field to your booking page. Guests fill it in as they book.',
+    points: [['Hotel guests', 'enter their room number'], ['Visitors', 'can skip the field'], ['Your front team', 'sees it before guests arrive']],
+    photoAlt: 'A hotel guest holding a glass of orange juice at breakfast',
+    srText: 'Sample breakfast booking: Emma Clark, Saturday 23 Jan at 07:00, 1 guest, staying in room 1208.',
+    card: { name: 'Emma Clark', detail: [{ nowrap: 'Breakfast Sat 23 Jan' }, ' · ', { nowrap: '07:00 · 1 guest' }], room: 'Room 1208' },
   },
   brunch: {
     title: ['Sunday brunch ', { nowrap: 'in two rounds' }],
@@ -134,7 +131,6 @@ const en: MealsCopy = {
   closing: {
     title: 'Start the next meal with a complete list',
     body: 'Tell us which meals you serve, how many guests you take and what you need to ask. We’ll help set it up before you start.',
-    photoAlt: 'Flowers, pastries and a teapot on a table with a white cloth',
   },
 };
 
@@ -166,13 +162,12 @@ const zh: MealsCopy = {
     link: 'LINE OA 预订指南（泰语）',
   },
   guests: {
-    title: [{ nowrap: '是住客还是外来客人，' }, { nowrap: '迎客前就知道' }],
-    body: '在预订页面加入选填的房号栏。住客填写房号，外来客人可以跳过，前厅在每笔预订中都能看到答案。',
-    check: '房号由客人自行填写，到店时请再次核对。',
-    srText: '两笔 18:30 晚餐的预订示例：Daniel Carter，3 位，房号 1208；Khun Warin，3 位，未填写房号。',
-    label: '房号',
-    staying: { name: 'Daniel Carter', detail: '晚餐 18:30 · 3 位' },
-    visitor: { name: 'Khun Warin', initial: 'W', detail: '晚餐 18:30 · 3 位', empty: '未填写' },
+    title: [{ nowrap: '客人到店前，' }, { nowrap: '就知道谁是住客' }],
+    body: [{ nowrap: '可在预订页面加入房号栏，' }, { nowrap: '由客人预订时填写。' }],
+    points: [['住客', '填写房号'], ['外来客人', '可以跳过此栏'], ['前厅团队', '在客人到店前就能看到']],
+    photoAlt: '酒店住客在早餐桌旁拿着一杯橙汁',
+    srText: '早餐预订示例：Emma Clark，1月23日（周六）07:00，1 位，入住 1208 房。',
+    card: { name: 'Emma Clark', detail: [{ nowrap: '早餐 1月23日 周六' }, ' · ', { nowrap: '07:00 · 1 位' }], room: '入住 1208 房' },
   },
   brunch: {
     title: [{ nowrap: '周日早午餐' }, { nowrap: '分为两场' }],
@@ -203,7 +198,6 @@ const zh: MealsCopy = {
   closing: {
     title: [{ nowrap: '下一个餐段，' }, { nowrap: '从完整的名单开始' }],
     body: '告诉我们供应哪些餐段、接待多少人，以及需要向客人询问什么，我们会在开始使用前协助设置。',
-    photoAlt: '铺着白桌布的餐桌上摆着鲜花、点心和茶壶',
   },
 };
 
@@ -217,10 +211,9 @@ export const hotelRestaurant: MealsPageData = {
       { base: `${photos}/lunch`, widths: [640, 1200], width: 1200, height: 1670, position: '50% 70%' },
       { base: `${photos}/dinner`, widths: [640, 1200], width: 1200, height: 1600, position: '50% 36%' },
     ],
+    guest: { base: `${photos}/hotel-guest`, widths: [640, 1200], width: 1200, height: 1288, position: '50% 20%' },
     brunch: { base: `${photos}/sunday-brunch`, widths: [800, 1600], width: 1600, height: 1152, position: '40% 60%' },
-    closing: { base: `${photos}/closing`, widths: [640, 1120], width: 1120, height: 799, position: '40% 50%' },
   },
   room: '1208',
-  avatar: '/assets/showcase/daniel-carter-128.webp',
   copy: { th, en, zh },
 };
