@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from './Navbar.astro';
-import Hero from './Hero.astro';
+import HomeHero from './HomeHero.astro';
 import BrandIntro from './BrandIntro.astro';
 import Clients from './Clients.astro';
 import FeatureShowcase from './FeatureShowcase.astro';
@@ -11,6 +11,7 @@ import FAQ from './FAQ.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import SeasonalTheme from './SeasonalTheme.astro';
+import '../styles/home-identity.css';
 ---
 <BaseLayout>
   <SeasonalTheme />
@@ -19,7 +20,7 @@ import SeasonalTheme from './SeasonalTheme.astro';
       <Navbar />
       <main id="main-content">
         <BrandIntro />
-        <Hero />
+        <HomeHero />
         <FeatureShowcase />
         <Business />
         <Clients />

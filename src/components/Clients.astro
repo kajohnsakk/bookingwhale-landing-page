@@ -1,11 +1,10 @@
 ---
 import { clients } from "../data/clients";
-const stops = clients.flatMap(client => (client.locations ?? []).map(location => ({ client, ...location })));
+const stops = clients.flatMap(client => (client.locations ?? []).map((location, index) => ({ client, repeat: index > 0, ...location })));
 ---
 <section class="bwx-clients bwx-clients-apple" id="clients" aria-labelledby="clients-heading">
   <div class="bwx-clients-inner">
     <div class="bwx-clients-head bwx-reveal">
-      <p class="bwx-eyebrow">ลูกค้าของเรา</p>
       <h2 id="clients-heading">ร้านที่ไว้วางใจเรา</h2>
     </div>
     <div class="bwx-map-frame bwx-reveal">
@@ -13,15 +12,15 @@ const stops = clients.flatMap(client => (client.locations ?? []).map(location =>
         <svg class="bwx-map-art" viewBox="-300 0 1800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <image href="/images/clients-map.svg" x="-300" y="0" width="1800" height="700" preserveAspectRatio="none" decoding="async" />
           <g class="bwx-map-labels">
-            <text class="bwx-map-city" x="318" y="300">กรุงเทพฯ</text>
-            <text x="742" y="420">ชลบุรี</text>
+            <text class="bwx-map-city" x="215" y="290">กรุงเทพฯ</text>
+            <text x="800" y="420">ชลบุรี</text>
             <text class="bwx-map-sea" x="330" y="560">อ่าวไทย</text>
           </g>
         </svg>
         <div class="bwx-map-pins">
           {stops.map((stop, index) => (
-            <div class:list={["bwx-pin", stop.side === 'left' && "is-left"]} data-x={stop.x} data-y={stop.y} style={`--i:${index}`}>
-              <span class="bwx-pin-dot" aria-hidden="true"></span><span class="bwx-pin-logo"><img src={stop.client.avatar} alt="" width="96" height="96" decoding="async" /></span><span class="bwx-pin-name"><strong>{stop.client.name}</strong><span>{stop.label}</span></span>
+            <div class:list={["bwx-pin", stop.side === 'left' && "is-left", stop.repeat && "is-plain"]} data-x={stop.x} data-y={stop.y} style={`--i:${index}`}>
+              <span class="bwx-pin-dot" aria-hidden="true"></span>{!stop.repeat && <span class="bwx-pin-logo"><img src={stop.client.avatar} alt="" width="96" height="96" loading="lazy" decoding="async" /></span>}<span class="bwx-pin-name"><strong>{stop.client.name}</strong><span>{stop.label}</span></span>
             </div>
           ))}
         </div>
