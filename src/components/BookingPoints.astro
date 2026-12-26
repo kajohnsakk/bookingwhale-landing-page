@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { points: readonly (readonly [string, string])[]; }
+const { points } = Astro.props;
+---
+<ul class="hb-points">{points.map(([lead, text]) => <li><i><Icon name="check" /></i><p><b>{lead}</b> <span>{text}</span></p></li>)}</ul>

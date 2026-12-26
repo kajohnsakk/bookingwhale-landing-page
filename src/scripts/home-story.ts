@@ -29,7 +29,7 @@ const players = scenes.map(scene => {
 const settle = () => players.forEach(player => { if (paused || reduced.matches) player.finish(); else player.play(); });
 if ('IntersectionObserver' in window) {
   players.forEach(player => {
-    const target = player.scene.querySelector('.hs-stage, .hs-media')!;
+    const target = player.scene.querySelector('.hb-media')!;
     new IntersectionObserver(entries => player.see(entries[entries.length - 1].isIntersecting), { rootMargin: '-18% 0px -18% 0px' }).observe(target);
   });
   if (button) {

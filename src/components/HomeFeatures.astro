@@ -1,5 +1,4 @@
 ---
-import HomePhone from './HomePhone.astro';
 import Icon from './Icon.astro';
 const items = [
   ['calendar', 'ปฏิทินการจอง', 'เห็นการจองทั้งวันในปฏิทินเดียว'],
@@ -9,32 +8,15 @@ const items = [
   ['star', 'รีวิวบน Google', 'ชวนลูกค้าให้คะแนนหลังใช้บริการ'],
   ['chart-column', 'รายงานและใบเสร็จ', 'ดูรายงานการจองและยอดของร้าน'],
 ] as const;
-const days = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
 const week = [['จ', 34], ['อ', 48], ['พ', 40], ['พฤ', 56], ['ศ', 78], ['ส', 100], ['อา', 88]] as const;
-const dates = Array.from({ length: 35 }, (_, index) => ({ date: index < 4 ? 28 + index : index - 3, off: index < 17 }));
 const star = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z';
 const stars = Array.from({ length: 5 });
 ---
 <section id="bfs-showcase" class="hp-section hp-features" aria-labelledby="hp-features-title">
-  <h2 id="hp-features-title"><span class="hs-brand">ระบบจองออนไลน์</span><span>ที่ร้านใช้ได้ครบ</span></h2>
-  <div class="hf-stage">
-    <div class="hf-scene" aria-hidden="true">
-      <HomePhone label="" class="hf-a">
-        <div class="hf-view is-on"><div class="hs-nav"><Icon name="arrow-left" /><b>เลือกวันที่</b></div><div class="hf-body"><strong>คลาสพิลาทิส</strong><small>ม.ค. 2570</small><div class="hs-cal">{days.map(day => <small>{day}</small>)}{dates.map(({ date, off }, index) => <b class:list={[off && 'is-off', index === 19 && 'is-on']}>{date}</b>)}</div><div class="hs-cta"><span>เลือกเวลา</span></div></div></div>
-        <div class="hf-view"><div class="hs-nav"><Icon name="arrow-left" /><b>เลือกรอบ</b></div><div class="hf-body"><strong>คลาสพิลาทิส</strong><small>เสาร์ 16 ม.ค.</small><div class="hf-row"><b>10:00</b><small>เหลือ 2 ที่</small></div><div class="hf-row is-pick"><b>13:00</b><small>เหลือ 5 ที่</small></div><div class="hf-row is-full"><b>18:30</b><small>เต็ม</small></div><div class="hs-cta"><span>ยืนยันการจอง</span></div></div></div>
-        <div class="hf-view"><div class="hs-nav"><Icon name="arrow-left" /><b>ซื้อแพ็กเกจ</b></div><div class="hf-body"><strong>เลือกแพ็กเกจ</strong><small>Whale Studio</small><div class="hf-row"><b>5 ครั้ง</b><small>฿2,250</small></div><div class="hf-row is-pick"><b>10 ครั้ง</b><small>฿4,000</small></div><div class="hf-row"><b>20 ครั้ง</b><small>฿7,200</small></div><div class="hs-cta"><span>ซื้อแพ็กเกจ</span></div></div></div>
-        <div class="hf-view"><div class="hs-nav"><Icon name="arrow-left" /><b>เช็กอิน</b></div><div class="hf-body hf-mid"><strong>แสดง QR ให้ร้าน</strong><small>เสาร์ 16 ม.ค. · 18:30</small><img src="/assets/home-story/qr.svg" width="200" height="200" alt="" loading="lazy" /><b>คุณแพรว</b><small>2 คน</small></div></div>
-        <div class="hf-view"><div class="hs-nav"><Icon name="arrow-left" /><b>รีวิว</b></div><div class="hf-body hf-mid"><strong>ให้คะแนนการใช้บริการ</strong><small>Whale Studio</small><div class="hf-stars">{stars.map(() => <svg viewBox="0 0 24 24" fill="currentColor"><path d={star} /></svg>)}</div><div class="hf-field">เขียนรีวิว (ไม่บังคับ)</div><div class="hs-cta"><span>ส่งรีวิว</span></div></div></div>
-        <div class="hf-view"><div class="hs-nav"><Icon name="arrow-left" /><b>ใบเสร็จรับเงิน</b></div><div class="hf-body"><strong>฿500.00</strong><small>Whale Studio</small><dl><div><dt>บริการ</dt><dd>คลาสพิลาทิส</dd></div><div><dt>วันที่</dt><dd>ส. 16 ม.ค.</dd></div><div><dt>ผู้จอง</dt><dd>คุณแพรว</dd></div><div><dt>สถานะ</dt><dd class="hs-ok">ชำระแล้ว</dd></div></dl><div class="hs-cta"><span>ดาวน์โหลด</span></div></div></div>
-      </HomePhone>
-      <HomePhone label="" class="hf-b">
-        <div class="hf-view is-on"><div class="hs-nav"><b>การจองของฉัน</b></div><div class="hf-body"><div class="hf-row"><b>คลาสพิลาทิส</b><small>ส. 16 ม.ค. · 13:00</small></div><div class="hf-row"><b>นวดอโรม่า</b><small>อา. 17 ม.ค. · 15:00</small></div><div class="hf-row"><b>โต๊ะมื้อค่ำ</b><small>ศ. 22 ม.ค. · 18:30</small></div></div></div>
-        <div class="hf-view"><div class="hs-nav"><b>สรุปการจอง</b></div><div class="hf-body"><strong>คลาสพิลาทิส</strong><small>Whale Studio</small><dl><div><dt>วันที่</dt><dd>ส. 16 ม.ค.</dd></div><div><dt>เวลา</dt><dd>13:00</dd></div><div><dt>จำนวนคน</dt><dd>2 คน</dd></div><div><dt>สถานะ</dt><dd class="hs-ok">ยืนยันแล้ว</dd></div></dl></div></div>
-        <div class="hf-view"><div class="hs-nav"><b>แพ็กเกจของฉัน</b></div><div class="hf-body"><strong>เหลือ 7 ครั้ง</strong><small>แพ็กเกจ 10 ครั้ง</small><div class="hp-dots">{Array.from({ length: 10 }, (_, index) => <i class:list={[index < 3 && 'is-used']}></i>)}</div><div class="hf-row"><b>ใช้แล้ว</b><small>ส. 9 ม.ค.</small></div><div class="hf-row"><b>ใช้แล้ว</b><small>พ. 6 ม.ค.</small></div><div class="hf-row"><b>ใช้แล้ว</b><small>ส. 2 ม.ค.</small></div></div></div>
-        <div class="hf-view"><div class="hf-body hf-mid hf-end"><span class="hs-tick"><Icon name="check" /></span><strong>เช็กอินสำเร็จ</strong><small>เสาร์ 16 ม.ค. · 18:24</small></div></div>
-        <div class="hf-view"><div class="hf-body hf-mid hf-end"><span class="hs-tick"><Icon name="check" /></span><strong>ส่งรีวิวแล้ว</strong><small>Whale Studio</small><div class="hs-cta"><span>รีวิวบน Google</span></div></div></div>
-        <div class="hf-view"><div class="hs-nav"><b>ประวัติการชำระ</b></div><div class="hf-body"><div class="hf-row"><b>฿500</b><small>ส. 16 ม.ค.</small></div><div class="hf-row"><b>฿1,200</b><small>ส. 9 ม.ค.</small></div><div class="hf-row"><b>฿800</b><small>พ. 6 ม.ค.</small></div></div></div>
-      </HomePhone>
+  <div class="hb-in hb-features">
+    <div class="hb-copy"><h2 id="hp-features-title"><span class="hb-blue">ระบบจองออนไลน์</span><span>ที่ร้านใช้ได้ครบ</span></h2>
+      <div class="hb-list">{items.map(([icon, title, text], index) => <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}><Icon name={icon} /><span><b>{title}</b><small>{text}</small></span></button>)}</div></div>
+    <div class="hb-media" aria-hidden="true">
       <div class="hp-stack">
         <div class="hp-card is-on"><div class="hp-card-top"><b>เสาร์ 16 ม.ค.</b><small>12 การจอง</small></div><p><b>10:00</b><span>คุณนัท</span></p><p><b>13:00</b><span>คุณแพรว</span></p><p><b>18:30</b><span>คุณมินท์</span></p></div>
         <div class="hp-card"><div class="hp-card-top"><b>รอบวันเสาร์</b><small>รับ 10 คนต่อรอบ</small></div><p><b>10:00</b><i class="hp-meter"><i style="width:80%"></i></i><span>8/10</span></p><p><b>13:00</b><i class="hp-meter"><i style="width:50%"></i></i><span>5/10</span></p><p><b>18:30</b><i class="hp-meter"><i style="width:100%"></i></i><span>เต็ม</span></p></div>
@@ -44,24 +26,20 @@ const stars = Array.from({ length: 5 });
         <div class="hp-card"><div class="hp-card-top"><b>การจองสัปดาห์นี้</b></div><div class="hp-bars">{week.map(([day, value]) => <span><i style={`height:${value}px`}></i><small>{day}</small></span>)}</div></div>
       </div>
     </div>
-    <div class="hf-panel">
-      <div class="hf-tiles">{items.map(([icon, title], index) => <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}><Icon name={icon} /><b>{title}</b></button>)}</div>
-      <div class="hf-desc">{items.map(([, , text], index) => <p class:list={[index === 0 && 'is-on']}>{text}</p>)}</div>
-    </div>
   </div>
   <p class="hs-note">ชื่อ เวลา และยอดเงินในภาพเป็นข้อมูลตัวอย่าง</p>
 </section>
 <script>
   const section = document.querySelector<HTMLElement>('.hp-features');
   if (section) {
-    const buttons = [...section.querySelectorAll<HTMLButtonElement>('.hf-tiles button')];
-    const groups = ['.hf-a .hf-view', '.hf-b .hf-view', '.hp-card', '.hf-desc p'].map(name => [...section.querySelectorAll<HTMLElement>(name)]);
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>('.hb-list button')];
+    const cards = [...section.querySelectorAll<HTMLElement>('.hp-card')];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0, timer = 0, chosen = false, visible = false;
     const show = (index: number) => {
       current = index;
       buttons.forEach((button, at) => button.setAttribute('aria-pressed', String(at === index)));
-      groups.forEach(group => group.forEach((item, at) => item.classList.toggle('is-on', at === index)));
+      cards.forEach((card, at) => card.classList.toggle('is-on', at === index));
     };
     const run = () => {
       clearInterval(timer);

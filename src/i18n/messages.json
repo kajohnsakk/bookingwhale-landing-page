@@ -3598,5 +3598,81 @@
   "5 ครั้ง": {
     "en": "5 visits",
     "zh": "5 次"
+  },
+  "เห็นเฉพาะเวลาว่าง": {
+    "en": "Only open times",
+    "zh": "仅显示可预约时间"
+  },
+  "รอบที่เต็มแล้วเลือกไม่ได้": {
+    "en": "Full rounds cannot be selected",
+    "zh": "已满的场次无法选择"
+  },
+  "เปิดจากเมนูใน LINE OA ของร้าน": {
+    "en": "Opens from the menu in your LINE OA",
+    "zh": "从店家 LINE OA 的菜单打开"
+  },
+  "เตือนก่อนถึงวันจอง": {
+    "en": "Reminders before the booking",
+    "zh": "预约前提醒"
+  },
+  "ระบบส่งข้อความใน LINE อัตโนมัติ": {
+    "en": "LINE messages are sent automatically",
+    "zh": "系统自动发送 LINE 消息"
+  },
+  "ตั้งยอดเอง": {
+    "en": "Set your own amount",
+    "zh": "自行设定金额"
+  },
+  "กำหนดมัดจำแยกตามบริการ": {
+    "en": "A separate deposit for each service",
+    "zh": "按服务分别设定订金"
+  },
+  "ตรวจสลิปอัตโนมัติ": {
+    "en": "Automatic slip checks",
+    "zh": "自动核对转账凭证"
+  },
+  "ยืนยันการจองเมื่อยอดตรงกัน": {
+    "en": "Bookings are confirmed when the amount matches",
+    "zh": "金额一致后确认预约"
+  },
+  "ติดตามได้ทุกรายการ": {
+    "en": "Follow every payment",
+    "zh": "跟踪每笔付款"
+  },
+  "ดูตามรอบ": {
+    "en": "See each round",
+    "zh": "按场次查看"
+  },
+  "เห็นจำนวนที่จองแล้วและที่ยังว่าง": {
+    "en": "Booked and open places at a glance",
+    "zh": "清楚显示已预约和剩余名额"
+  },
+  "รู้คำขอล่วงหน้า": {
+    "en": "Know requests in advance",
+    "zh": "提前了解需求"
+  },
+  "อ่านหมายเหตุของลูกค้าก่อนวันนัด": {
+    "en": "Read customer notes before the visit",
+    "zh": "在到店前查看客户备注"
+  },
+  "รู้จักลูกค้าประจำ": {
+    "en": "Recognise regular customers",
+    "zh": "认识常客"
+  },
+  "แนบสลิปแล้ว": {
+    "en": "Slip attached",
+    "zh": "已上传凭证"
+  },
+  "ยอดตรงกัน": {
+    "en": "Amount matches",
+    "zh": "金额一致"
+  },
+  "มาครั้งแรก": {
+    "en": "First visit",
+    "zh": "首次到店"
+  },
+  "ข้อความยืนยันการจองเวิร์กช็อปใน LINE": {
+    "en": "Workshop booking confirmation in LINE",
+    "zh": "LINE 中的工作坊预约确认"
   }
 }
