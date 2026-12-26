@@ -1,0 +1,14 @@
+---
+import Icon from '../Icon.astro';
+import SpecialistText from './SpecialistText.astro';
+import type { SpecialistCopy } from '../../data/specialist/types';
+interface Props { copy: SpecialistCopy['hero']; contactHref: string }
+const { copy, contactHref } = Astro.props;
+---
+<header class="sx-hero-copy">
+  <p class="sx-hero-kicker">{copy.kicker}</p>
+  <h1><SpecialistText line={copy.title} /> <span class="sx-hero-accent"><SpecialistText line={copy.accent} /></span></h1>
+  <p class="sx-hero-sub">{copy.sub.map((item, index) => <>{index > 0 && <span class="sx-hero-separator"> · </span>}<span class="sx-hero-point">{item}</span></>)}</p>
+  <div class="sx-hero-setup"><span>{copy.setupLabel}</span><ul>{copy.setup.map(item => <li>{item}</li>)}</ul></div>
+  <div class="sx-hero-actions"><a class="editorial-button sx-button" href={contactHref}>{copy.cta}<Icon name="arrow-right" /></a><a class="sx-hero-secondary" href="#business-scenarios">{copy.secondary}<Icon name="arrow-down" /></a></div>
+</header>
