@@ -230,7 +230,7 @@ const th: SpecialistCopy = {
     title: 'เปิดโต๊ะหน้าครัวให้จองอย่างเป็นระบบ',
     body: ['บอกขนาดโต๊ะ เมนูชิม วันที่เปิด และวิธีเก็บเงิน ทีมงานช่วยวางรอบและคำถามถึงกลุ่ม', { nowrap: 'ก่อนเริ่มใช้' }],
     note: ['ดูตัวอย่างรอบหนึ่งกลุ่ม ', { nowrap: 'พร้อมสอบถามราคา' }],
-    photoAlt: 'เชฟเสิร์ฟจานแรกให้กลุ่มลูกค้าที่นั่งโต๊ะเดียวกันหน้าครัว',
+    photoAlt: 'เชฟและทีมครัวก้มดูอาหารที่กำลังเตรียมด้วยกัน',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'คู่มือเริ่มรับจองผ่าน LINE OA' },
@@ -468,7 +468,7 @@ const en: SpecialistCopy = {
     title: 'A clear way to book your kitchen table',
     body: 'Share your table size, tasting menus, open nights and payment rules. We’ll help you plan the seatings and the questions to ask each group.',
     note: 'See a one-party seating and ask about pricing.',
-    photoAlt: 'A chef serving the first course to a group at one table by the kitchen',
+    photoAlt: 'A chef and kitchen team looking over a dish together',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'LINE OA booking guide (Thai)' },
@@ -706,7 +706,7 @@ const zh: SpecialistCopy = {
     title: '让厨房前餐桌的预订更有条理',
     body: '告诉我们餐桌大小、品鉴菜单、开放日期和收款方式，我们会协助规划场次，以及需要向客人询问的内容。',
     note: '了解每场一组的设置方式，并咨询价格。',
-    photoAlt: '主厨为厨房旁同桌的一组客人端上第一道菜',
+    photoAlt: '主厨和厨房团队一起查看正在准备的菜品',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'LINE OA 预订指南（泰语）' },
