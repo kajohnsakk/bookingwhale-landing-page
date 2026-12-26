@@ -1,0 +1,7 @@
+---
+import TablePage from '../../../components/table/TablePage.astro';
+import { businessPageList, type BusinessSlug } from '../../../data/business-pages';
+export function getStaticPaths() { return businessPageList.filter(item => item.layout === 'table').map(item => ({ params: { table: item.slug } })); }
+const slug = Astro.params.table as BusinessSlug;
+---
+<TablePage slug={slug} locale="en" />
