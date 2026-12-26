@@ -16,7 +16,7 @@ interface Props { slug: 'fitness-sports' | 'services'; locale: 'th' | 'en' | 'zh
 const {slug,locale}=Astro.props;
 const detail=businessDetails[slug];
 const text=detail[locale === 'zh' ? 'th' : locale];
-const page=businessPages.find(item=>item.slug===slug)!;
+const page=businessPages[slug];
 const copy=page[locale === 'zh' ? 'th' : locale];
 const th=locale!=='en';
 const prefix=locale==='th'?'':`/${locale}`;

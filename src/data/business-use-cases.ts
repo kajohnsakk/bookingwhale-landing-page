@@ -1,4 +1,9 @@
-export const businessUseCases = {
+import type { BusinessSlug, CoreSlug } from './business-pages';
+
+export type BusinessUseCase = { title: string; context: string; setup: string; outcome: string; link?: { slug: BusinessSlug; label: string } };
+export type BusinessUseCaseCopy = { heading: string; intro: string; cases: BusinessUseCase[]; dayTitle: string; dayIntro: string; day: [string, string, string][] };
+
+export const businessUseCases: Record<CoreSlug, Record<'th' | 'en', BusinessUseCaseCopy>> = {
   'food-beverage': {
     th: {
       heading: 'มื้อเย็น คาเฟ่ หรือมื้อพิเศษ', intro: 'แต่ละร้านรับลูกค้าต่างกัน เลือกตัวอย่างที่ใกล้กับร้านคุณ แล้วดูว่าจะเปิดรับจองอย่างไร',
