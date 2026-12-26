@@ -21,3 +21,11 @@
 @media(prefers-reduced-motion:reduce){.business-index-card img{transition:none}.business-index-image:hover img{transform:none}}
 @media(min-width:768px) and (max-width:1023px){.business-index-intro{gap:36px;margin:24px 0 48px;grid-template-columns:1.1fr 1fr}.business-index-intro h1{font-size:38px}.business-index-intro p{font-size:16px}.business-index-grid{gap:24px}.business-index-card img{height:240px}.business-index-card h2{font-size:22px}.business-index-card p{font-size:15px}.business-index-examples{font-size:11px}.business-index-card .business-index-link{font-size:14px;gap:10px}}
 @media(max-width:767px){.business-index-intro{grid-template-columns:1fr;gap:22px;margin:18px 0 40px}.business-index-intro h1{font-size:clamp(32px,7.7vw,44px)}.business-index-intro p{font-size:16px;margin-bottom:20px}.business-index-grid{grid-template-columns:1fr;gap:40px;margin-bottom:56px}.business-index-card img{height:280px}.business-index-card-copy{padding-top:22px}.business-index-card h2{font-size:25px}.business-index-card p{margin-bottom:12px}.business-index-examples{margin-bottom:10px}.business-index-card .business-index-link{margin-top:0}}
+.business-specialists{border-top:1px solid #d8dde3;padding-top:40px;margin:0 0 72px}
+.restaurant-page .business-specialists h2{margin:0 0 24px;color:#18212f;font-size:25px;line-height:1.4}
+.business-specialists-group+.business-specialists-group{margin-top:24px}
+.business-specialists-group>.business-index-unit{display:block;margin-bottom:4px}
+.business-specialists ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 24px}
+.business-specialists a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#0747ff;font-size:15px;font-weight:600;text-decoration:none}
+.business-specialists a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:767px){.business-specialists{padding-top:32px;margin-bottom:56px}.restaurant-page .business-specialists h2{font-size:22px}.business-specialists ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}}

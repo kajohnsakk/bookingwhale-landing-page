@@ -1,0 +1,11 @@
+---
+import Icon from '../Icon.astro';
+import { otherBusinessPages, type BusinessSlug } from '../../data/business-pages';
+import type { SpecialistCopy } from '../../data/specialist/types';
+interface Props { slug: BusinessSlug; locale: 'th' | 'en' | 'zh'; prefix: string; title: string; readingLabel: string; reading: SpecialistCopy['reading'] }
+const { slug, locale, prefix, title, readingLabel, reading } = Astro.props;
+---
+<div class="sx-section sx-links">
+  <aside><h2>{title}</h2><ul class="sx-links-list">{otherBusinessPages(slug).map(page => <li><a class="sx-link" href={`${prefix}/businesses/${page.slug}/`}>{page[locale === 'zh' ? 'th' : locale].name} <Icon name="arrow-right" /></a></li>)}</ul></aside>
+  <nav class="sx-links-list" aria-label={readingLabel}>{reading.map(link => <a class="sx-link" href={link.href} hreflang="th" lang={locale === 'th' ? 'th' : undefined}>{link.label} <Icon name="arrow-right" /></a>)}</nav>
+</div>

@@ -1,0 +1,7 @@
+---
+import type { Line } from '../../data/specialist/types';
+interface Props { line: Line }
+const { line } = Astro.props;
+const parts = typeof line === 'string' ? [line] : line;
+---
+{parts.map(part => typeof part === 'string' ? part : <span class="sx-nowrap">{part.nowrap}</span>)}

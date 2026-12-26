@@ -3026,5 +3026,21 @@
   "ดูรูปแบบการจอง": {
     "en": "Explore booking options",
     "zh": "探索预订场景"
+  },
+  "เชฟเทเบิล": {
+    "en": "Chef's Table",
+    "zh": "主厨餐桌"
+  },
+  "ไฟน์ไดนิ่ง": {
+    "en": "Fine Dining",
+    "zh": "高级餐厅"
+  },
+  "ห้องอาหารโรงแรม": {
+    "en": "Hotel Restaurants",
+    "zh": "酒店餐厅"
+  },
+  "ผับและร้านเหล้า": {
+    "en": "Nightclubs & Pubs",
+    "zh": "夜店与酒吧"
   }
 }
