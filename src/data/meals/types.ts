@@ -6,7 +6,7 @@ export type MealsCopy = {
   booking: { shop: string; date: string; meals: [string, string, string][]; guests: [string, string]; room: string; confirm: string };
   clients: { title: string; places: Record<string, string> };
   meals: Titled & { items: { name: string; time: string; booked: string; photoAlt: string }[]; channels: string; channelsBody: string; link: string };
-  guests: Titled & { points: [string, Line][]; photoAlt: string; srText: string; card: { name: string; detail: Line; room: string } };
+  guests: Titled & { points: [string, Line][]; photoAlt: string; srText: string; card: { title: string; detail: Line; room: string } };
   brunch: { title: Line; points: [string, Line][]; photoAlt: string; srText: string; card: { title: string; date: string; rounds: [string, string][] }; link: string };
   note: string;
   faq: { title: Line; items: [string, string][] };

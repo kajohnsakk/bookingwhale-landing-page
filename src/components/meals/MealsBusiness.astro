@@ -64,7 +64,7 @@ const faqColumns = [copy.faq.items.slice(0, half), copy.faq.items.slice(half)];
       <div class="hm-guest-photo"><SpecialistPhoto photo={photos.guest} sizes="(max-width: 767px) calc(100vw - 40px), 540px" alt={guests.photoAlt} /><span class="hm-photo-label">{ui.photoLabel}</span></div>
       <p class="sx-sr">{guests.srText}</p>
       <div class="hm-card hm-guest-card" aria-hidden="true">
-        <strong class="hm-guest-name">{guests.card.name}</strong>
+        <strong class="hm-guest-title">{guests.card.title}</strong>
         <span class="hm-guest-detail"><SpecialistText line={guests.card.detail} /></span>
         <span class="hm-guest-room">{guests.card.room}</span>
       </div>
