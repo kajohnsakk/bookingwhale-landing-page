@@ -3,6 +3,6 @@ export const businessSlugs = /** @type {const} */ ([
   { slug: 'fitness-sports', layout: 'studio', tier: 'main', listed: true },
   { slug: 'services', layout: 'appointment', tier: 'main', listed: true },
   { slug: 'omakase', layout: 'specialist', tier: 'specialist', listed: false },
-  { slug: 'chefs-table', layout: 'specialist', tier: 'specialist', listed: false },
+  { slug: 'chefs-table', layout: 'evening', tier: 'specialist', listed: false },
   { slug: 'fine-dining', layout: 'evening', tier: 'specialist', listed: false },
 ]);

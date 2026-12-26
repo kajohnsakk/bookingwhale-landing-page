@@ -22,6 +22,14 @@ const locales = [['th', ''], ['en', 'en/'], ['zh', 'zh/']];
 
 for (const { slug } of businessSlugs.filter(item => item.layout === 'evening')) {
   test(`${slug} has evening page data`, () => assert.ok(eveningPages[slug]));
+  test(`${slug} calendar opens the days under Friday and Saturday`, () => {
+    for (const [locale] of locales) {
+      const card = eveningPages[slug].copy[locale].returning.card;
+      if (!('month' in card)) continue;
+      assert.equal(card.weekdays.length, 7);
+      assert.deepEqual(card.open.filter(day => day > card.days || ![5, 6].includes(day % 7)), []);
+    }
+  });
   for (const [locale, prefix] of locales) {
     const load = () => parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8'));
 
