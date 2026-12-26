@@ -7,14 +7,14 @@ test('home photos have accurate width descriptors and the hero preload matches',
   for(const locale of ['en','th','zh']){
     const page=readFileSync(new URL(`../dist/${locale==='th'?'':locale+'/'}index.html`,import.meta.url),'utf8');
     const sources=[...page.matchAll(/<(?:source|img)\b[^>]*srcset="(\/assets\/(?:home-story|contact)\/[^"]+)"[^>]*>/g)];
-    assert.equal(sources.length,10);
+    assert.equal(sources.length,11);
     for(const [,srcset] of sources)for(const candidate of srcset.split(',')){
       const [asset,descriptor]=candidate.trim().split(/\s+/);
       const metadata=await sharp(new URL('../dist'+asset,import.meta.url).pathname).metadata();
       assert.equal(metadata.width,Number(descriptor.slice(0,-1)),asset);
     }
     const preload=page.match(/<link\b[^>]*as="image"[^>]*>/)[0];
-    const hero=sources.find(([tag])=>tag.startsWith('<source')&&tag.includes('/home-story/evening'))[0];
+    const hero=sources.find(([tag])=>tag.startsWith('<source')&&tag.includes('/home-story/kitchen'))[0];
     assert.equal(preload.match(/imagesrcset="([^"]+)"/)[1],hero.match(/srcset="([^"]+)"/)[1]);
     assert.equal(preload.match(/imagesizes="([^"]+)"/)[1],hero.match(/sizes="([^"]+)"/)[1]);
   }

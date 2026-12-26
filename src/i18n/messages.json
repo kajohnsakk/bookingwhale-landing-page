@@ -3266,5 +3266,137 @@
   "ระบบจองคิว": {
     "en": "Booking system",
     "zh": "预订系统"
+  },
+  "1.5 ชม.": {
+    "en": "1.5 hr",
+    "zh": "1.5 小时"
+  },
+  "การจองของคุณแพรวเข้าร้านทันที": {
+    "en": "Praew’s booking reaches the shop right away",
+    "zh": "Praew 的预订即时到达店铺"
+  },
+  "การ์ดลูกค้า คุณแพรว 2 คน แพ้กุ้ง ฉลองวันครบรอบ": {
+    "en": "Guest card: Praew, 2 guests, shrimp allergy, anniversary",
+    "zh": "顾客卡片：Praew，2 位，对虾过敏，庆祝纪念日"
+  },
+  "กำลังตรวจสอบ...": {
+    "en": "Checking...",
+    "zh": "正在核对..."
+  },
+  "กุ้ง": {
+    "en": "Shrimp",
+    "zh": "虾"
+  },
+  "ครัวต้นมะขาม · 90 นาที": {
+    "en": "Tamarind Kitchen · 90 min",
+    "zh": "Tamarind Kitchen · 90 分钟"
+  },
+  "ชำระภายใน": {
+    "en": "Pay within",
+    "zh": "请在时限内付款"
+  },
+  "ชำระเงิน": {
+    "en": "Payment",
+    "zh": "付款"
+  },
+  "ชำระเงินสำเร็จ": {
+    "en": "Payment complete",
+    "zh": "付款成功"
+  },
+  "ช่วงเวลาว่าง · ส. 16 ม.ค.": {
+    "en": "Available times · Sat 16 Jan",
+    "zh": "可选时间 · 1月16日 周六"
+  },
+  "ดูการจองของฉัน": {
+    "en": "View my booking",
+    "zh": "查看我的预订"
+  },
+  "ต้น": {
+    "en": "Tama",
+    "zh": "Tama"
+  },
+  "มะขาม": {
+    "en": "rind",
+    "zh": "rind"
+  },
+  "ม.ค. 2570": {
+    "en": "Jan 2027",
+    "zh": "2027年1月"
+  },
+  "มัดจำโต๊ะมื้อค่ำ": {
+    "en": "Dinner table deposit",
+    "zh": "晚餐订座订金"
+  },
+  "ยอดชำระตอนนี้": {
+    "en": "Amount due now",
+    "zh": "当前应付"
+  },
+  "ระบบยืนยันการจองของคุณแล้ว": {
+    "en": "Your booking is confirmed",
+    "zh": "您的预订已确认"
+  },
+  "ลูกค้าแนบสลิปมัดจำ 500 บาท ระบบตรวจแล้วยืนยันการจอง": {
+    "en": "A customer attaches a 500 baht deposit slip, the system checks it and confirms the booking",
+    "zh": "顾客上传 500 泰铢订金转账单，系统核对后确认预订"
+  },
+  "วันนี้ 18:30 · 2 คน": {
+    "en": "Today 18:30 · 2 guests",
+    "zh": "今天 18:30 · 2 位"
+  },
+  "ว่าง 6": {
+    "en": "6 left",
+    "zh": "余 6 位"
+  },
+  "ส. 16 ม.ค.": {
+    "en": "Sat 16 Jan",
+    "zh": "1月16日 周六"
+  },
+  "ส. 16 ม.ค. · 18:30": {
+    "en": "Sat 16 Jan · 18:30",
+    "zh": "1月16日 周六 · 18:30"
+  },
+  "หน้าจอลูกค้า เลือกเวลา 18:30 แล้วจองสำเร็จ": {
+    "en": "Customer screen: 18:30 is chosen and the booking is complete",
+    "zh": "顾客界面：选择 18:30 并完成预订"
+  },
+  "เสาร์ 16 ม.ค.": {
+    "en": "Sat 16 Jan",
+    "zh": "1月16日 周六"
+  },
+  "เสาร์ 16 ม.ค. 2570": {
+    "en": "Sat 16 Jan 2027",
+    "zh": "2027年1月16日 周六"
+  },
+  "แจ้งชำระเงิน ฿500": {
+    "en": "Submit payment ฿500",
+    "zh": "提交付款 ฿500"
+  },
+  "แจ้งเตือนการจอง": {
+    "en": "Booking notice",
+    "zh": "预订通知"
+  },
+  "แพ้อาหาร": {
+    "en": "Allergy",
+    "zh": "过敏"
+  },
+  "แล้วพบกันตามวันและเวลาที่จองไว้": {
+    "en": "See you at your booked time",
+    "zh": "期待您如约光临"
+  },
+  "โต๊ะมื้อค่ำ": {
+    "en": "Dinner table",
+    "zh": "晚餐订座"
+  },
+  "โอนผ่านพร้อมเพย์": {
+    "en": "Pay with PromptPay",
+    "zh": "PromptPay 转账"
+  },
+  "ใกล้ถึงเวลาจองของคุณ": {
+    "en": "Your booking is coming up",
+    "zh": "您的预订时间快到了"
+  },
+  "พร": {
+    "en": "P",
+    "zh": "P"
   }
 }
