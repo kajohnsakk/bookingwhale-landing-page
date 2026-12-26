@@ -2,7 +2,8 @@
 import { seasons } from '../data/seasons';
 import '../styles/seasons/base.css';
 import '../styles/seasons/christmas.css';
-const ranges = seasons.map(({ id, start, end, countdown }) => ({ id, start, end, to: countdown?.to }));
+import '../styles/seasons/new-year.css';
+const ranges = seasons.map(({ id, start, end, from, until, countdown }) => ({ id, start, end, from, until, to: countdown?.to, at: countdown?.at }));
 ---
-<script is:inline define:vars={{ ranges }}>(function(){var root=document.documentElement;var requested=new URLSearchParams(location.search).get('theme');var now=new Date();var today=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');var active=ranges.find(function(r){if(requested)return r.id===requested;return r.start<=r.end?today>=r.start&&today<=r.end:today>=r.start||today<=r.end;});if(!active)return;root.dataset.season=active.id;if(active.to&&today>=active.start&&today<active.to)root.dataset.seasonPhase='countdown';})();</script>
+<script is:inline define:vars={{ ranges }}>(function(){var root=document.documentElement;var requested=new URLSearchParams(location.search).get('theme');var now=new Date();var today=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');var active=ranges.find(function(r){if(requested)return r.id===requested;if(r.from)return now>=new Date(r.from)&&now<new Date(r.until);return r.start<=r.end?today>=r.start&&today<=r.end:today>=r.start||today<=r.end;});if(!active)return;root.dataset.season=active.id;if(active.at?now<new Date(active.at):active.to&&today>=active.start&&today<active.to)root.dataset.seasonPhase='countdown';var left=active.at?new Date(active.at)-now:0;root.classList.toggle('bwx-final-day',left>0&&left<=86399000);})();</script>
 <script>import { initSeason } from "../scripts/seasons"; initSeason();</script>

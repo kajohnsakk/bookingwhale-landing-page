@@ -2,6 +2,7 @@ type SeasonEffect = { start: () => void };
 
 const effects: Record<string, () => Promise<SeasonEffect>> = {
   christmas: () => import('./christmas'),
+  'new-year': () => import('./new-year'),
 };
 
 export function initSeason() {

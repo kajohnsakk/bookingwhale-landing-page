@@ -12,7 +12,8 @@ const logos = clients.filter(client => client.avatar).slice(0, 4);
   <div class="bwx-intro-inner">
     {seasons.map(season => (
       <p class="bwx-intro-eyebrow bwx-season-greeting" data-season-greeting={season.id}>
-        <Icon name={season.icon} /><span class="bwx-season-text">{season.greeting}</span>
+        <Icon name={season.icon} /><span class="bwx-season-text">{typeof season.greeting === 'string' ? season.greeting : season.greeting[locale]}{season.year && <span class="bw-visually-hidden"> {season.year}</span>}</span>
+        {season.year && <span class="bwx-season-year" aria-hidden="true">{season.year.slice(0, -1)}<span data-digit><span>{season.year.slice(-1)}</span></span></span>}
         {season.countdown && (
           <>
             <span class="bwx-cd" aria-hidden="true">

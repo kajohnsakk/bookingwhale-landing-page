@@ -1,3 +1,4 @@
+import { language, startCountdown } from './countdown';
 import { snow } from './snow';
 
 type Copy = { summary: (days: number) => string; christmas: string; newYear: string };
@@ -8,38 +9,9 @@ const copy: Record<'th' | 'en' | 'zh', Copy> = {
   zh: { summary: days => `距离圣诞节还有 ${days} 天`, christmas: '圣诞快乐', newYear: '新年快乐' },
 };
 
-const pad = (value: number) => String(value).padStart(2, '0');
-
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const language = () => {
-  const lang = document.documentElement.lang;
-  return lang.startsWith('zh') ? 'zh' : lang.startsWith('en') ? 'en' : 'th';
-};
-
 const christmasAt = () => new Date(new Date().getFullYear(), 11, 25).getTime();
-
-const remaining = () => {
-  const total = Math.max(0, Math.floor((christmasAt() - Date.now()) / 1000));
-  return { total, days: Math.floor(total / 86400), hours: Math.floor(total / 3600) % 24, minutes: Math.floor(total / 60) % 60, seconds: total % 60 };
-};
-
-const roll = (digit: HTMLElement, value: string, animate: boolean) => {
-  const current = digit.lastElementChild as HTMLElement | null;
-  if (current?.textContent === value) return false;
-  const next = document.createElement('span');
-  next.textContent = value;
-  if (!current || !animate || reduced.matches) {
-    digit.replaceChildren(next);
-    return true;
-  }
-  next.className = 'is-entering';
-  digit.append(next);
-  const timing = { duration: 380, easing: 'cubic-bezier(.65,0,.35,1)' };
-  current.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(100%)', opacity: .3 }], timing).finished.then(() => current.remove());
-  next.animate([{ transform: 'translateY(-100%)', opacity: .3 }, { transform: 'translateY(0)', opacity: 1 }], timing).finished.then(() => next.classList.remove('is-entering'));
-  return true;
-};
 
 const sparkle = (host: HTMLElement, from: HTMLElement) => {
   if (reduced.matches) return;
@@ -61,79 +33,18 @@ const sparkle = (host: HTMLElement, from: HTMLElement) => {
 };
 
 
-const countUp = (element: HTMLElement, total: number) => {
-  if (reduced.matches) {
-    element.textContent = String(total);
-    return;
-  }
-  element.textContent = '0';
-  const run = () => {
-    const begin = performance.now();
-    const step = (time: number) => {
-      const progress = Math.min(1, (time - begin) / 1600);
-      element.textContent = String(Math.round(total * (1 - (1 - progress) ** 3)));
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  const observer = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    observer.disconnect();
-    window.setTimeout(run, 300);
-  }, { threshold: .5 });
-  observer.observe(element);
-};
-
 const setupGreeting = () => {
-  const root = document.documentElement;
-  const greeting = document.querySelector<HTMLElement>('.bwx-season-greeting[data-season-greeting=christmas]');
-  const label = greeting?.querySelector<HTMLElement>('.bwx-season-text');
-  if (!greeting || !label) return;
+  const label = document.querySelector<HTMLElement>('.bwx-season-greeting[data-season-greeting=christmas] .bwx-season-text');
+  if (!label) return;
   const text = copy[language()];
   if (new Date().getMonth() === 0) label.textContent = text.newYear;
-  const board = greeting.querySelector<HTMLElement>('.bwx-cd');
-  const row = board?.querySelector<HTMLElement>('.bwx-cd-row');
-  const days = board?.querySelector<HTMLElement>('[data-cd=days]');
-  const minutes = board?.querySelector<HTMLElement>('[data-cd=minutes]');
-  const summary = greeting.querySelector<HTMLElement>('.bwx-cd-summary');
-  if (root.dataset.seasonPhase !== 'countdown' || !board || !row || !days || !minutes) return;
-  const digits = (['hours', 'minutes', 'seconds'] as const).flatMap(part => [...board.querySelectorAll<HTMLElement>(`[data-cd=${part}] [data-digit]`)]);
-  const finish = () => {
-    delete root.dataset.seasonPhase;
-    label.textContent = text.christmas;
-  };
-  const left = remaining();
-  if (left.total === 0) {
-    finish();
-    return;
-  }
-  if (summary) summary.textContent = text.summary(Math.ceil(left.total / 86400));
-  days.style.minWidth = `${String(left.days).length}ch`;
-  let first = true;
-  const render = () => {
-    const now = remaining();
-    if (now.total === 0) {
-      finish();
-      return false;
-    }
-    const changed = [...`${pad(now.hours)}${pad(now.minutes)}${pad(now.seconds)}`].map((value, index) => roll(digits[index], value, !first));
-    if (!first && changed[3]) sparkle(row, minutes);
-    first = false;
-    return true;
-  };
-  render();
-  countUp(days, left.days);
-  board.classList.add('is-live');
-  window.setTimeout(() => burstAt(row), 900);
-  let timer = 0;
-  const schedule = () => {
-    timer = window.setTimeout(() => { if (render()) schedule(); }, 1000 - (Date.now() % 1000) + 5);
-  };
-  schedule();
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible') return;
-    window.clearTimeout(timer);
-    if (render()) schedule();
+  startCountdown({
+    season: 'christmas',
+    at: christmasAt(),
+    summary: text.summary,
+    onStart: row => { window.setTimeout(() => burstAt(row), 900); },
+    onMinute: sparkle,
+    onFinish: () => { label.textContent = text.christmas; },
   });
 };
 
