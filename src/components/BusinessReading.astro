@@ -1,0 +1,17 @@
+---
+import ReadingCard from './ReadingCard.astro';
+import { businessReading } from '../data/reading';
+interface Props { slug: keyof typeof businessReading }
+const { slug } = Astro.props;
+---
+<section class="restaurant-section business-reading" aria-labelledby="business-reading-title">
+  <h2 id="business-reading-title">บทความที่เกี่ยวข้อง</h2>
+  <ul>{businessReading[slug].map(article => <li><ReadingCard slug={article} wide /></li>)}</ul>
+</section>
+<style>
+:global(.restaurant-page) .business-reading{display:block}
+:global(.restaurant-page) .business-reading h2{margin:0 0 32px}
+ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+li{margin:0;padding:0;border:0}
+@media(max-width:767px){ul{grid-template-columns:minmax(0,1fr);gap:32px}:global(.restaurant-page) .business-reading h2{margin-bottom:24px}}
+</style>

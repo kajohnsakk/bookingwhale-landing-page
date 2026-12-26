@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { reading, type ReadingSlug } from '../data/reading';
+interface Props { slug: ReadingSlug; wide?: boolean }
+const { slug, wide = false } = Astro.props;
+const item = reading[slug];
+const scene = slug === 'line-oa-booking-guide';
+---
+<a class:list={['reading-card', { 'reading-card-wide': wide }]} href={`/blog/${slug}/`}>
+  <span class="reading-visual" aria-hidden="true">
+    {scene
+      ? <span class="reading-phone">
+          <span class="reading-bar"><b>9:41</b><i></i></span>
+          <span class="reading-shop"><img src="/assets/line-mark-72.png" width="72" height="72" loading="lazy" alt="" />LINE OA ของร้าน</span>
+          <span class="reading-pick">เลือกเวลา</span>
+          <span class="reading-times"><span>18:00</span><span class="is-on">19:00</span><span>20:00</span></span>
+        </span>
+      : <img class="reading-photo" src={wide ? `/images/blog/${slug}.webp` : `/images/blog/cards/${slug}.webp`} width={wide ? 1200 : 700} height="630" loading="lazy" decoding="async" alt="" />}
+    <span class="reading-ticket"><Icon name={item.icon} /><span><strong>{item.label}</strong><small>{item.note}</small></span><b>{item.badge}</b></span>
+  </span>
+  <span class="reading-topic">{item.topic}</span>
+  <span class="reading-title">{item.title}</span>
+  <span class="reading-summary">{item.summary}</span>
+</a>
+<style>
+:global(:is(#bookingwhale,html)) .reading-card{--ink:#1d1d1f;--muted:#6e6e73;display:flex;flex-direction:column;width:100%;margin:0;padding:0;color:var(--ink);text-decoration:none}
+.reading-visual{position:relative;display:flex;justify-content:center;height:300px;margin-bottom:24px;overflow:hidden;border-radius:28px;background:#f5f5f7;transition:translate .3s cubic-bezier(.25,.1,.25,1)}
+.reading-card:hover .reading-visual{translate:0 -2px}
+.reading-photo{display:block;width:100%;height:100%;object-fit:cover}
+.reading-ticket{position:absolute;left:50%;bottom:20px;translate:-50% 0;display:flex;align-items:center;gap:12px;box-sizing:border-box;width:min(280px,calc(100% - 40px));padding:12px 16px;border-radius:16px;background:#fff;box-shadow:0 16px 36px -14px rgba(0,0,0,.28);color:#1d1d1f;font-size:14px}
+.reading-ticket :global(svg){flex:none;width:18px;height:18px;color:#6e6e73}
+.reading-ticket>span{display:flex;flex-direction:column;min-width:0;line-height:1.4;white-space:nowrap}
+.reading-ticket strong{font-weight:600}
+.reading-ticket small{font-size:12px;color:#6e6e73}
+.reading-ticket b{flex:none;margin-left:auto;padding:6px 12px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:13px;line-height:1.4;font-weight:600;white-space:nowrap}
+.reading-phone{align-self:flex-end;display:flex;flex-direction:column;box-sizing:border-box;width:216px;height:272px;padding:14px 16px 0;border-radius:30px 30px 0 0;background:#fff;box-shadow:0 0 0 1px #e8e8ed}
+.reading-bar{display:flex;align-items:center;justify-content:space-between;padding:0 4px;font-size:11px;line-height:1.4}
+.reading-bar i{width:24px;height:6px;border-radius:2px;background:#1d1d1f}
+.reading-shop{display:flex;align-items:center;gap:8px;margin-top:12px;padding-bottom:12px;border-bottom:1px solid #e8e8ed;font-size:13px;line-height:1.4;font-weight:600;white-space:nowrap}
+.reading-shop img{width:26px;height:26px}
+.reading-pick{margin-top:14px;font-size:13px;line-height:1.4;font-weight:600}
+.reading-times{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.reading-times span{padding:9px 0;border-radius:10px;background:#f5f5f7;font-size:13px;line-height:1.4;text-align:center}
+.reading-times .is-on{background:#1d1d1f;color:#fff;font-weight:600}
+.reading-topic{font-size:14px;line-height:1.5;color:var(--muted)}
+.reading-title{margin-top:8px;font-size:19px;line-height:1.4;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.reading-summary{margin-top:6px;font-size:16px;line-height:1.65;color:var(--muted);text-wrap:pretty}
+.reading-card:hover .reading-title{color:#0747ff}
+:global(:is(#bookingwhale,html)) .reading-card:focus-visible{outline:2px solid #0747ff;outline-offset:4px;border-radius:28px}
+:global(:is(#bookingwhale,html)) .reading-card-wide{--ink:#18212f;--muted:#56647a}
+.reading-card-wide .reading-visual{height:320px;border-radius:24px}
+.reading-card-wide .reading-title{font-family:Anuphan,sans-serif;font-size:21px;line-height:1.5;font-weight:700;letter-spacing:-.025em}
+@media(max-width:767px){.reading-visual,.reading-card-wide .reading-visual{height:250px;margin-bottom:20px;border-radius:24px}.reading-phone{height:228px}.reading-shop{margin-top:8px;padding-bottom:8px}.reading-pick{margin-top:10px}.reading-times{margin-top:8px}.reading-title{margin-top:4px;font-size:21px}.reading-ticket{bottom:16px}}
+@media(max-width:379px){.reading-ticket{width:calc(100% - 24px);padding:10px 12px;gap:8px}.reading-ticket b{padding:5px 10px;font-size:12px}.reading-phone{width:200px;padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.reading-visual{transition:none}.reading-card:hover .reading-visual{translate:none}}
+</style>
