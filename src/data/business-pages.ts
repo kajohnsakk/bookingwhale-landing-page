@@ -1,98 +1,148 @@
-export const businessPages = [
-  {
-    slug: 'food-beverage',
+import type icons from '../components/icons.json';
+import { businessSlugs } from './business-slugs.mjs';
+
+export type BusinessSlug = (typeof businessSlugs)[number]['slug'];
+export type BusinessLayout = 'restaurant' | 'studio' | 'appointment' | 'specialist';
+export type SpecialistSlug = Extract<(typeof businessSlugs)[number], { layout: 'specialist' }>['slug'];
+export type CoreSlug = Exclude<BusinessSlug, SpecialistSlug>;
+export type BusinessCategory = 'dining' | 'nightlife' | 'cafe';
+export type BusinessPageCopy = { name: string; title: string; description: string; related: string };
+export type BusinessCardCopy = { title: string; unit: string; body: string; examples: string; alt: string };
+export type BusinessCard = { photo: string; width: number; height: number; responsive: boolean; th: BusinessCardCopy; en: BusinessCardCopy };
+export type BusinessReadingLink = { slug: BusinessSlug; th: string; en: string };
+export type BusinessPageData = {
+  slug: BusinessSlug;
+  layout: BusinessLayout;
+  tier: 'main' | 'specialist';
+  listed: boolean;
+  category?: BusinessCategory;
+  article: string;
+  nav: { icon: keyof typeof icons; label: string };
+  card?: BusinessCard;
+  nearby?: BusinessSlug[];
+  readingLinks?: BusinessReadingLink[];
+  th: BusinessPageCopy;
+  en: BusinessPageCopy;
+};
+
+const pageContent: Record<BusinessSlug, Omit<BusinessPageData, 'slug' | 'layout' | 'tier' | 'listed'>> = {
+  'food-beverage': {
     article: 'restaurant-queue-management',
+    nav: { icon: 'utensils', label: 'ร้านอาหารและเครื่องดื่ม' },
+    card: {
+      photo: '/assets/business/food-beverage/cafe',
+      width: 1200,
+      height: 1603,
+      responsive: true,
+      th: {
+        title: 'ร้านอาหารและคาเฟ่',
+        unit: 'จองโต๊ะ',
+        body: 'รู้จำนวนคนก่อนเปิดมื้อ วางรอบจองพร้อมเผื่อที่สำหรับ walk-in',
+        examples: 'มื้อเย็น · คาเฟ่ · โต๊ะกลุ่ม',
+        alt: 'พื้นที่นั่งภายในร้านอาหาร',
+      },
+      en: {
+        title: 'Restaurants & cafés',
+        unit: 'Table reservations',
+        body: 'Know your guest count before service. Plan reservation slots with room for walk-ins.',
+        examples: 'Dinner service · Cafés · Groups',
+        alt: 'Restaurant dining area',
+      },
+    },
     th: {
+      name: 'ระบบจองโต๊ะร้านอาหารผ่าน LINE OA',
       title: 'ระบบจองโต๊ะร้านอาหารผ่าน LINE OA',
       description: 'รู้ยอดจองก่อนเปิดมื้อ ให้ลูกค้าเลือกวัน เวลา และจำนวนคนจาก LINE OA ร้านกำหนดจำนวนที่รับและเตรียมบริการด้วย Booking Whale',
-      intro: 'ช่วงเตรียมร้านก็มีคนถามโต๊ะว่าง ให้ลูกค้าเลือกวัน เวลา และจำนวนคนจากหน้าจอง แล้วใช้รายการเตรียมที่นั่งก่อนเปิดมื้อ',
-      sections: [
-        { title: 'กำหนดรอบให้ตรงกับการบริการของร้าน', body: 'เริ่มจากช่วงเวลาที่ร้านพร้อมรับจอง เช่น มื้อกลางวันและมื้อเย็น แล้วกำหนดจำนวนที่รับในแต่ละรอบให้สอดคล้องกับพื้นที่และกำลังของทีม หากยังรับลูกค้า walk-in ด้วย ควรแบ่งจำนวนสำหรับการจองล่วงหน้าให้ชัดเจนก่อนเปิดรอบ' },
-        { title: 'ลูกค้าเลือกวัน เวลา และจำนวนคน', body: 'เชื่อมหน้าจองกับ LINE OA ของร้านเพื่อให้ลูกค้าเข้ามาเลือกรอบที่สะดวก เมื่อลูกค้าจองแล้ว ร้านดูรายการและสถานะการจองจากหน้าจัดการได้ โดยไม่ต้องไล่หาข้อมูลจากหลายข้อความในแชท' },
-        { title: 'ดูรายการก่อนเริ่มแต่ละมื้อ', body: 'ใช้รายการจองของวันนั้นเป็นจุดเริ่มต้นในการเตรียมร้าน ตรวจสอบเวลาและจำนวนคนของแต่ละรายการ พร้อมดูประวัติลูกค้าเมื่อต้องติดตามรายละเอียดการจอง' },
-      ],
-      example: 'ตัวอย่างการจัดรอบ: เปิดรับจองมื้อเย็นเวลา 18:00, 19:00 และ 20:30 โดยกำหนดจำนวนที่รับแต่ละรอบตามการบริการจริงของร้าน ตัวเลขนี้เป็นเพียงตัวอย่าง ไม่ใช่ข้อจำกัดของระบบ',
-      prepare: ['LINE OA ที่ร้านต้องการใช้เป็นช่องทางรับจอง', 'วันเปิดบริการและรอบเวลาที่รับจอง', 'จำนวนลูกค้าที่รับได้และกติกาที่ต้องแจ้งก่อนจอง'],
-      note: 'เตรียมจำนวนที่รับต่อรอบและแผนแบ่งที่นั่งสำหรับ walk-in หากต้องจัดผังโต๊ะหรือรวมโต๊ะ ให้ทีมงานตรวจสอบรูปแบบก่อนเปิดจอง',
       related: 'อ่านแนวทางจัดการการจองสำหรับร้านอาหาร',
     },
     en: {
+      name: 'Restaurant table bookings through LINE OA',
       title: 'Restaurant table bookings through LINE OA',
       description: 'Know the guest count before service. Let guests book from LINE OA, set capacity and prepare from your reservation list with Booking Whale.',
-      intro: 'Guests ask about tables while your team prepares for dinner. Let them choose a date, time and party size, then use the booking list to prepare seating.',
-      sections: [
-        { title: 'Plan booking times around your service', body: 'Start with the dining times you can accept, such as lunch and dinner, and set capacity around your space and team. If you also serve walk-in guests, decide how much capacity to make available for advance bookings before opening your slots.' },
-        { title: 'Guests choose a date, time and party size', body: 'Connect your booking page to your restaurant’s LINE OA so guests can choose a suitable slot. Once a guest books, you can view the reservation and its status in your booking list without searching through separate chat messages.' },
-        { title: 'Review reservations before each service', body: 'Use the day’s booking list to prepare for service. Check the arrival time and party size for each reservation, and refer to customer history when following up on booking details.' },
-      ],
-      example: 'Example: offer dinner bookings at 18:00, 19:00 and 20:30, with capacity set around your restaurant’s service. These times illustrate a booking setup; they are not system limits.',
-      prepare: ['The LINE OA you want guests to book through', 'Opening days and available dining times', 'Capacity and the booking rules guests need to know'],
-      note: 'Prepare capacity for each sitting and an allocation for walk-ins. If you need table plans or combined tables, ask us to review the workflow before opening bookings.',
       related: 'Read our restaurant booking guide (Thai)',
     },
   },
-  {
-    slug: 'fitness-sports',
+  'fitness-sports': {
     article: 'line-oa-booking-guide',
+    nav: { icon: 'dumbbell', label: 'ฟิตเนส & กีฬา' },
+    card: {
+      photo: '/assets/business/fitness',
+      width: 960,
+      height: 640,
+      responsive: false,
+      th: {
+        title: 'ฟิตเนส & กีฬา',
+        unit: 'จองคลาส',
+        body: 'กำหนดจำนวนที่รับตามพื้นที่และอุปกรณ์ ดูรายชื่อก่อนเริ่มสอน',
+        examples: 'คลาสกลุ่ม · ฝึกกีฬา · เทรนส่วนตัว',
+        alt: 'ผู้เข้าร่วมคลาสโยคะกำลังฝึกด้วยกันในสตูดิโอ',
+      },
+      en: {
+        title: 'Fitness & sports',
+        unit: 'Class bookings',
+        body: 'Set capacity around your space and equipment. See who is booked before class.',
+        examples: 'Group classes · Sports coaching · Personal training',
+        alt: 'Participants practising together in a group yoga class',
+      },
+    },
     th: {
+      name: 'ระบบจองคลาสฟิตเนสและกีฬาผ่าน LINE OA',
       title: 'ระบบจองคลาสฟิตเนสและกีฬาผ่าน LINE OA',
       description: 'รู้จำนวนก่อนเริ่มคลาสฟิตเนส การฝึกกีฬา และเทรนส่วนตัว ให้ลูกค้าเลือกรอบจาก LINE OA พร้อมดูรายชื่อและสถานะด้วย Booking Whale',
-      intro: 'ก่อนเริ่มสอน คุณต้องรู้ว่าใครจะมา ให้ผู้เรียนเลือกรอบจากหน้าจอง แล้วตรวจรายชื่อเพื่อจัดอุปกรณ์และพื้นที่ให้พร้อม',
-      sections: [
-        { title: 'จัดรอบคลาสและจำนวนที่รับ', body: 'แยกชื่อคลาสและเวลาเริ่มให้ชัดเจน เช่น คลาสฟิตเนสช่วงเย็น ฝึกมวยกลุ่มเล็ก หรือเทรนส่วนตัว กำหนดจำนวนผู้เข้าร่วมตามพื้นที่และอุปกรณ์ที่พร้อมใช้งาน เพื่อให้รอบที่ลูกค้าเห็นตรงกับรอบที่คุณพร้อมให้บริการ' },
-        { title: 'ให้ลูกค้าเลือกคลาสจาก LINE OA', body: 'ใช้ LINE OA ของธุรกิจเป็นทางเข้าหน้าจอง ลูกค้าเลือกวันและรอบเวลาที่สะดวกได้จากหน้าจอง ส่วนร้านดูรายการจองและสถานะของแต่ละรายการจากระบบเดียวกัน' },
-        { title: 'เตรียมคลาสจากรายการจอง', body: 'ก่อนเริ่มคลาส ตรวจรายการจองของรอบนั้นเพื่อเตรียมพื้นที่และอุปกรณ์ ดูประวัติลูกค้าเมื่อต้องตรวจสอบการจองที่ผ่านมา และใช้ข้อมูลการจองประกอบการจัดรอบครั้งถัดไป' },
-      ],
-      example: 'ตัวอย่างการจัดรอบ: คลาสฟิตเนสเวลา 18:00–19:00 รับผู้เข้าร่วม 10 คน โดยจำนวนที่เปิดรับควรยึดตามพื้นที่ อุปกรณ์ และผู้สอนที่พร้อมให้บริการจริง',
-      prepare: ['ชื่อคลาส ระยะเวลา และวันเปิดสอน', 'จำนวนผู้เข้าร่วมที่รับได้ในแต่ละรอบ', 'LINE OA และเงื่อนไขที่ผู้เรียนต้องทราบก่อนจอง'],
-      note: 'หากหลายคลาสใช้ผู้สอนหรืออุปกรณ์ร่วมกัน ส่งตารางตัวอย่างให้ทีมงานตรวจสอบก่อนเปิดรับจอง',
       related: 'อ่านคู่มือเริ่มรับจองผ่าน LINE OA',
     },
     en: {
+      name: 'Fitness & sports bookings through LINE OA',
       title: 'Fitness & sports bookings through LINE OA',
       description: 'Know who is coming before class. Take group fitness, sports coaching and personal training bookings from LINE OA and prepare from your booking list with Booking Whale.',
-      intro: 'Before teaching, you need to know who is coming. Let customers choose a session, then use the list to prepare equipment and training space.',
-      sections: [
-        { title: 'Define each class and its capacity', body: 'Give each class a clear name and start time, such as evening group fitness, small-group boxing or personal training. Base capacity on the space and equipment available so the slots customers see reflect the sessions your business is ready to run.' },
-        { title: 'Let customers book from LINE OA', body: 'Use your business’s LINE OA as the entry point to the booking page. Customers choose a date and time, while you view the booking list and each reservation’s status in the same business system.' },
-        { title: 'Prepare each session from the booking list', body: 'Review reservations before the session to prepare the space and equipment. Refer to customer history when checking earlier bookings and use booking information to help plan upcoming sessions.' },
-      ],
-      example: 'Example: a group fitness class from 18:00 to 19:00 for ten participants. Set the actual capacity around the equipment and instructors available for that session.',
-      prepare: ['Class names, durations and teaching days', 'Participant capacity for each session', 'Your LINE OA and the conditions customers need before booking'],
-      note: 'If classes share instructors or equipment, bring a sample schedule so we can review the workflow before you open bookings.',
       related: 'Read our LINE OA booking guide (Thai)',
     },
   },
-  {
-    slug: 'services',
+  services: {
     article: 'spa-thai-massage-booking-system',
+    nav: { icon: 'calendar-check', label: 'บริการและนัดหมาย' },
+    card: {
+      photo: '/assets/business/wellness',
+      width: 960,
+      height: 640,
+      responsive: false,
+      th: {
+        title: 'บริการและนัดหมาย',
+        unit: 'นัดหมายบริการ',
+        body: 'ให้ลูกค้าเลือกบริการและเวลานัด วางรอบให้มีเวลาเตรียมพร้อมก่อนรับคนถัดไป',
+        examples: 'นวดและสปา · ดูแลผิว · นัดปรึกษา',
+        alt: 'ผู้ให้บริการกำลังนวดเพื่อผ่อนคลายให้ลูกค้า',
+      },
+      en: {
+        title: 'Services & appointments',
+        unit: 'Service appointments',
+        body: 'Let customers choose a service and time. Plan slots with time to prepare for the next client.',
+        examples: 'Massage & spa · Skincare · Consultations',
+        alt: 'A therapist giving a relaxing massage',
+      },
+    },
     th: {
+      name: 'ระบบจองบริการและนัดหมายผ่าน LINE OA',
       title: 'ระบบจองบริการและนัดหมายผ่าน LINE OA',
       description: 'เห็นนัดหมายก่อนเริ่มวัน ให้ลูกค้าจองนวด ดูแลผิว หรือนัดปรึกษาจาก LINE OA พร้อมตรวจบริการ เวลา และประวัติการจองด้วย Booking Whale',
-      intro: 'นัดต่อไปจองบริการอะไร และต้องเตรียมอะไรบ้าง ให้ลูกค้าเลือกบริการและเวลา แล้วดูรายการก่อนเตรียมห้อง อุปกรณ์ หรืองานปรึกษา',
-      sections: [
-        { title: 'เริ่มจากบริการและระยะเวลาที่ชัดเจน', body: 'แยกบริการที่ลูกค้าเลือกจองและเวลาที่ต้องใช้ เช่น นวดอโรมา 60 นาที หรือปรึกษา 1 ชั่วโมง หากต้องเตรียมห้องหรืออุปกรณ์ระหว่างรอบ ควรนำเวลานั้นมาคิดก่อนกำหนดตารางที่เปิดรับจอง' },
-        { title: 'เปิดรอบที่ร้านพร้อมให้บริการ', body: 'กำหนดวัน เวลา และจำนวนที่รับในแต่ละรอบ แล้วเชื่อมหน้าจองจาก LINE OA ของร้าน ลูกค้าจึงเลือกรอบที่สะดวกได้ และร้านรวบรวมรายการจองไว้ในหน้าจัดการเดียว' },
-        { title: 'ติดตามการจองและประวัติลูกค้า', body: 'ตรวจรายการและสถานะการจองก่อนเริ่มบริการ พร้อมดูประวัติลูกค้าเมื่อต้องตรวจสอบรายละเอียดที่ผ่านมา ช่วยให้ข้อมูลการจองเป็นระเบียบและค้นหาได้จากระบบร้าน' },
-      ],
-      example: 'ตัวอย่างการจัดรอบ: บริการนวด 60 นาที เปิดเวลา 10:00, 13:00 และ 15:00 กำหนดจำนวนที่รับตามทีมงานและห้องที่พร้อมให้บริการจริง',
-      prepare: ['รายการบริการและระยะเวลาที่ใช้', 'วัน เวลา และจำนวนที่รับต่อรอบ', 'LINE OA ของร้านและเงื่อนไขการนัดหมาย'],
-      note: 'หากลูกค้าต้องเลือกพนักงาน ห้อง หรืออุปกรณ์เฉพาะ หรือมีหลายบริการใช้ทรัพยากรร่วมกัน ควรให้ทีมงานตรวจสอบก่อนว่าจัดรูปแบบนั้นได้อย่างไร',
       related: 'อ่านแนวทางจัดการการจองสำหรับสปาและนวด',
     },
     en: {
+      name: 'Service appointments through LINE OA',
       title: 'Service appointments through LINE OA',
       description: 'See the day ahead. Let customers choose a service and time from LINE OA, then prepare from your appointments and booking history with Booking Whale.',
-      intro: 'What is the next appointment for, and what needs preparing? Let customers choose a service and time, then review the list before setting up.',
-      sections: [
-        { title: 'Define the service and its duration', body: 'List the services customers can book and the time each one takes, such as a 60-minute aromatherapy massage or a one-hour consultation. Allow for any room or equipment preparation when planning the schedule you make available.' },
-        { title: 'Open slots you are ready to serve', body: 'Set available days, times and capacity for each slot, then link the booking page from your LINE OA. Customers can choose a suitable slot while you keep appointment details together in your booking list.' },
-        { title: 'Review bookings and customer history', body: 'Check the booking list and reservation status before each service. Refer to customer history when you need to check earlier appointments, keeping booking information organized and accessible from your business system.' },
-      ],
-      example: 'Example: a 60-minute massage with appointments at 10:00, 13:00 and 15:00. Set capacity based on the team and rooms actually available to provide the service.',
-      prepare: ['Your services and their durations', 'Available days, times and capacity per slot', 'Your LINE OA and appointment conditions'],
-      note: 'If customers need to choose a particular staff member, room or item of equipment, or several services share resources, ask us to review how that workflow can be supported first.',
       related: 'Read our spa and massage booking guide (Thai)',
     },
   },
-];
+};
+
+export const businessPageList: BusinessPageData[] = businessSlugs.map(item => ({ ...item, ...pageContent[item.slug] }));
+export const businessPages = Object.fromEntries(businessPageList.map(page => [page.slug, page])) as Record<BusinessSlug, BusinessPageData>;
+export const otherBusinessPages = (slug: BusinessSlug): BusinessPageData[] => {
+  const nearby = businessPages[slug].nearby ?? [];
+  const others = businessPageList.filter(page => page.slug !== slug);
+  return [
+    ...nearby.flatMap(near => others.filter(page => page.slug === near)),
+    ...others.filter(page => !nearby.includes(page.slug)),
+  ];
+};

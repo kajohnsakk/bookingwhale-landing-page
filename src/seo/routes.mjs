@@ -1,6 +1,8 @@
+import { businessSlugs } from '../data/business-slugs.mjs';
+
 const groups = [
   [{ language: 'en', path: '/en/' }, { language: 'th', path: '/' }, { language: 'zh-Hans', path: '/zh/' }, { language: 'x-default', path: '/' }],
-  ...['contact', 'businesses', 'businesses/food-beverage', 'businesses/fitness-sports', 'businesses/services'].map(path => [
+  ...['contact', 'businesses', ...businessSlugs.map(item => `businesses/${item.slug}`)].map(path => [
     { language: 'th', path: `/${path}/` },
     { language: 'en', path: `/en/${path}/` },
     { language: 'zh-Hans', path: `/zh/${path}/` },

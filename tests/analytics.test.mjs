@@ -2,8 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { businessSlugs } from '../src/data/business-slugs.mjs';
 const source = readFileSync(new URL('../src/scripts/analytics.js', import.meta.url), 'utf8');
-const bootstrap = (url, language = 'en', granted = true) => {
+const allowlist = businessSlugs.map(item => item.slug);
+const bootstrap = (url, language = 'en', granted = true, segments) => {
   const listeners = new Map();
   const scripts = [];
   class Element {
@@ -17,9 +19,10 @@ const bootstrap = (url, language = 'en', granted = true) => {
   let consent = granted;
   let reloads = 0;
   const window = { bwCookieConsent: { allowsAnalytics: () => consent } };
+  if (segments !== undefined) window.bwBusinessSegments = segments;
   const location = new URL(url);
   location.reload = () => reloads++;
-  const context = { window, location, URL, Element, document: {
+  const context = { window, location, URL, URLSearchParams, Element, document: {
     cookie: '',
     documentElement: { lang: language },
     getElementById: id => scripts.find(script => script.id === id),
@@ -76,10 +79,59 @@ test('contact events queue without Google loaded and do not interfere with links
   assert.equal(events[5][2].placement, 'footer');
 });
 
+const contactEvents = (url, segments) => {
+  const r = bootstrap(url, 'en', true, segments);
+  for (const href of ['https://bookingwhale.co/contact/', 'https://line.me/R/ti/p/%40337esngk', 'tel:0970166045', 'mailto:info@bookingwhale.co']) {
+    r.listeners.get('click')({ target: new r.Element(href), defaultPrevented: false });
+  }
+  const events = JSON.parse(JSON.stringify(r.window.dataLayer.slice(3).map(args => Array.from(args))));
+  assert.deepEqual(events.map(args => args[1]), ['contact_cta_click', 'contact_line_click', 'contact_phone_click', 'contact_email_click'], url);
+  assert.equal(events[2][2].contact_target, 'primary', url);
+  return events.map(args => args[2]);
+};
+
+test('contact events carry the business segment from the page path or the contact query', () => {
+  for (const [url, segment] of [
+    ['https://bookingwhale.co/businesses/food-beverage/', 'food-beverage'],
+    ['https://bookingwhale.co/en/businesses/services/', 'services'],
+    ['https://bookingwhale.co/zh/businesses/fitness-sports', 'fitness-sports'],
+    ['https://bookingwhale.co/contact/?business=fitness-sports', 'fitness-sports'],
+    ['https://bookingwhale.co/en/contact/?business=services', 'services'],
+    ['https://bookingwhale.co/zh/contact?business=food-beverage', 'food-beverage'],
+  ]) {
+    for (const details of contactEvents(url, allowlist)) assert.equal(details.business_segment, segment, url);
+  }
+});
+
+test('contact events omit the business segment unless the slug is on the allowlist', () => {
+  for (const url of [
+    'https://bookingwhale.co/contact/?business=unknown',
+    'https://bookingwhale.co/contact/?business=%3Cscript%3E',
+    'https://bookingwhale.co/contact/?business=',
+    'https://bookingwhale.co/contact/',
+    'https://bookingwhale.co/',
+    'https://bookingwhale.co/?business=services',
+    'https://bookingwhale.co/businesses/',
+    'https://bookingwhale.co/businesses/not-listed/',
+    'https://bookingwhale.co/businesses/not-listed/?business=services',
+  ]) {
+    for (const details of contactEvents(url, allowlist)) assert.equal('business_segment' in details, false, url);
+  }
+});
+
+test('contact events still fire without a valid segment allowlist', () => {
+  for (const segments of [undefined, null, 'services', { services: true }]) {
+    for (const url of ['https://bookingwhale.co/businesses/services/', 'https://bookingwhale.co/contact/?business=services']) {
+      for (const details of contactEvents(url, segments)) assert.equal('business_segment' in details, false, url);
+    }
+  }
+});
+
 test('production output includes analytics once per locale and verification is exact', () => {
   for (const path of ['index.html', 'en/index.html', 'zh/index.html']) {
     const html = readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
     assert.equal((html.match(/const measurementId = 'G-N2554HPN72'/g) || []).length, 1);
+    assert.ok(html.includes(`window.bwBusinessSegments=${JSON.stringify(allowlist)};`), path);
   }
   const file = 'googlee32eeeae4c95b322.html';
   assert.equal(readFileSync(new URL(`../dist/${file}`, import.meta.url), 'utf8'), `google-site-verification: ${file}`);
