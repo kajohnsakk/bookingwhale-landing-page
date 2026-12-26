@@ -4,14 +4,12 @@ import { localeFromPath, contactPath } from "../i18n";
 import "../styles/cta-apple.css";
 import { heroImageSources } from "../data/hero-images";
 const locale = localeFromPath(Astro.url.pathname);
-const booking = heroImageSources(locale, "booking");
 const success = heroImageSources(locale, "success");
 const phoneSizes = "(max-width: 600px) 42vw, 300px";
 ---
 <section id="contact" class="bw-container bw-contact bw-contact-showcase bw-contact-banner">
   <div class="bw-contact-copy"><span class="bw-eyebrow">BOOKING WHALE</span><h2>ให้ลูกค้าจองง่าย<br><em>ให้ร้านจัดการคล่อง</em></h2><p><span class="bw-copy-sentence">เล่ารูปแบบการจองของร้านคุณ</span> <span class="bw-copy-sentence">เราจะพาดูตัวอย่างและเช็กความเหมาะสมก่อนเริ่ม</span></p><div class="bw-contact-actions"><a class="bw-button bw-primary bw-start-button" href={contactPath(localeFromPath(Astro.url.pathname))}><span>เริ่มใช้งาน</span><span class="bw-start-arrow" aria-hidden="true"><Icon name="arrow-right" /></span></a></div></div>
   <div class="bw-contact-products bw-ctax-devices" role="img" aria-label="หน้าจองและบัตรยืนยันการจอง">
-    <div class="bw-ctax-phone bw-ctax-phone-a"><span class="bw-ctax-status" aria-hidden="true"><b>9:41</b><i class="bw-ctax-island"></i><span class="bw-ctax-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="18" height="7" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></span><img src={booking.src} srcset={booking.srcset} sizes={phoneSizes} width="780" height="1688" loading="lazy" decoding="async" alt="" /></div>
     <div class="bw-ctax-phone bw-ctax-phone-b"><span class="bw-ctax-status" aria-hidden="true"><b>9:41</b><i class="bw-ctax-island"></i><span class="bw-ctax-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.5" y="2.5" width="18" height="7" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></span><img src={success.src} srcset={success.srcset} sizes={phoneSizes} width="780" height="1688" loading="lazy" decoding="async" alt="" /></div>
     <div class="bw-ctax-note"><img src="/assets/line-mark-72.png" width="36" height="36" alt="" /><span><strong>ยืนยันผ่าน LINE แล้ว</strong><small>ส่งเตือนก่อนถึงเวลา 1 ชม.</small></span></div>
   </div>

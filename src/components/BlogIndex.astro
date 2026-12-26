@@ -13,7 +13,7 @@ const description = `แนวทางจัดการการจองโ�
 const breadcrumb = [{ name: 'บทความ', path: '/blog/' }, ...(page > 1 ? [{ name: `หน้า ${page}`, path: pagePath(page) }] : [])];
 ---
 <ContentLayout {title} {description} {breadcrumb}>
-  <header class="editorial-intro editorial-blog-intro"><span class="editorial-kicker">แนวทางสำหรับธุรกิจ</span><h1>ไอเดียจัดการ<span class="editorial-accent">การจอง</span>{page > 1 && <span> · หน้า {page}</span>}</h1><p>อ่านแนวทางสำหรับร้านอาหาร คลาส และธุรกิจบริการ เพื่อวางรูปแบบการจองให้เหมาะกับร้านคุณ</p></header>
+  <header class="editorial-intro editorial-blog-intro"><span class="editorial-kicker">แนวทางสำหรับธุรกิจ</span><h1>บทความ<span class="editorial-accent">ระบบจองออนไลน์</span>{page > 1 && <span> · หน้า {page}</span>}</h1><p>อ่านแนวทางสำหรับร้านอาหาร คลาส และธุรกิจบริการ เพื่อวางรูปแบบการจองให้เหมาะกับร้านคุณ</p></header>
   <div class="editorial-grid">
     {visible.map(post => <article class="editorial-card editorial-article-card">
       {post.data.heroImage && <img src={post.data.heroImage} {...images[post.data.heroImage as keyof typeof images]} alt="" loading="lazy" decoding="async" />}

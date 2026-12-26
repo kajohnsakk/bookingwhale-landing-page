@@ -5,7 +5,7 @@ import '../styles/contact-page.css';
 interface Props { locale?: 'th' | 'en' | 'zh' }
 const {locale='th'}=Astro.props;
 const th=locale!=='en';
-const title=th?'ติดต่อ Booking Whale | เริ่มรับจองผ่าน LINE OA':'Contact Booking Whale | Start taking bookings through LINE OA';
+const title=th?'สอบถามระบบจองออนไลน์ผ่าน LINE OA | Booking Whale':'Contact us about online booking with LINE OA | Booking Whale';
 const description=th?'สอบถามระบบจองออนไลน์ผ่าน LINE OA ติดต่อ Booking Whale ทาง LINE โทร 097-016-6045 หรือ 080-595-6458 และอีเมล info@bookingwhale.co':'Ask about online bookings through LINE OA. Contact Booking Whale on LINE, call +66 97 016 6045 or +66 80 595 6458, or email info@bookingwhale.co.';
 const prefix=locale==='th'?'':`/${locale}`;
 ---
@@ -16,7 +16,7 @@ const prefix=locale==='th'?'':`/${locale}`;
         <header class="cp-head">
         <span class="cp-eyebrow">ติดต่อเรา</span>
         <h1>คุยกับทีม Booking Whale</h1>
-        <p>เล่ารูปแบบร้านของคุณ แล้วนัดดูตัวอย่างระบบกับทีมงาน</p>
+        <p>เล่ารูปแบบร้านของคุณ แล้วนัดดูตัวอย่างระบบจองออนไลน์กับทีมงาน</p>
       </header>
       <section class="cp-list" id="contact-channels" aria-label="ช่องทางติดต่อ">
         <div class="cp-tile">

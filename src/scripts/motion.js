@@ -588,7 +588,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
     const viewport=q('.bw-industry-viewport');
     if(business&&!reduced){
       const revealTargets=Array.from(business.children);
-      gsap.fromTo(revealTargets,{autoAlpha:0,y:24*rise},{autoAlpha:1,y:0,duration:.8,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:business,start:'top 85%',once:true,fastScrollEnd:1800}});
+      gsap.fromTo(revealTargets,{y:24*rise},{y:0,duration:.8,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:business,start:'top 85%',once:true,fastScrollEnd:1800}});
     }
     if(rail&&viewport){
       let gallery=null;

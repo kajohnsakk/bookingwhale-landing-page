@@ -38,3 +38,30 @@
 #bookingwhale .bw-nav .bw-main-menu>a,#bookingwhale .bw-nav .bw-main-menu>.bw-business-nav>summary{font-size:16px;font-weight:600;line-height:1.5}
 #bookingwhale .bw-nav .bw-language-options{display:grid;gap:6px;padding:10px;min-width:164px}
 #bookingwhale .bw-nav .bw-language-options>a{display:flex;align-items:center;min-height:44px;padding:10px 14px;line-height:1.5;border-radius:10px}
+
+#bookingwhale .bw-business-nav-group{position:relative;min-width:0}
+#bookingwhale .bw-main-menu .bw-business-nav-group>.bw-business-nav-main{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px;box-sizing:border-box;border-radius:12px;color:#222;font-size:15px;font-weight:600;line-height:1.5;text-decoration:none;white-space:normal}
+#bookingwhale .bw-nav .bw-business-nav-main>svg{width:22px;height:22px;flex-shrink:0;color:#222}
+#bookingwhale .bw-nav .bw-business-nav-main>.bw-business-nav-indicator{width:16px;height:16px;margin-left:auto}
+#bookingwhale .bw-business-nav-sub{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+#bookingwhale .bw-nav .bw-business-nav-sub>li{display:block;margin:0;padding:0;border:0}
+#bookingwhale .bw-main-menu .bw-business-nav-sub a{display:flex;align-items:center;min-height:44px;padding:8px 12px 8px 46px;box-sizing:border-box;border-radius:10px;color:#4b5565;font-size:14px;font-weight:400;line-height:1.5;text-decoration:none;white-space:normal}
+#bookingwhale .bw-main-menu .bw-business-nav-group a:hover{background:#f7f7f7;color:#18212f}
+#bookingwhale .bw-main-menu .bw-business-nav-sub a[aria-current=page]{color:#18212f;font-weight:600}
+#bookingwhale .bw-business-nav-group :is(a,button):focus-visible{outline:2px solid #0747ff;outline-offset:-2px}
+#bookingwhale .bw-business-nav-toggle{display:none}
+@media(min-width:901px){
+#bookingwhale .bw-nav .bw-main-menu:has(.bw-business-nav-mega),#bookingwhale .bw-business-nav:has(>.bw-business-nav-mega){position:static}
+#bookingwhale .bw-business-nav-mega{left:50%;width:720px;margin-left:-360px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}
+#bookingwhale .bw-business-nav-mega>.bw-business-nav-overview{grid-column:1/-1}
+}
+@media(max-width:900px){
+.bw-editorial-page .bw-nav .bw-main-menu{max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+#bookingwhale .bw-main-menu .bw-business-nav-group>.bw-business-nav-main{padding-right:56px;font-size:14px}
+#bookingwhale .bw-nav .bw-business-nav-main>.bw-business-nav-indicator{display:none}
+#bookingwhale .bw-business-nav-toggle{position:absolute;top:4px;right:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:#4b5565;cursor:pointer}
+#bookingwhale .bw-nav .bw-business-nav-toggle>svg{width:18px;height:18px;transition:transform .2s ease}
+#bookingwhale .bw-business-nav-toggle[aria-expanded=true]>svg{transform:rotate(180deg)}
+#bookingwhale .bw-business-nav-toggle[aria-expanded=false]+.bw-business-nav-sub{display:none}
+}
+@media(prefers-reduced-motion:reduce){#bookingwhale .bw-business-nav-toggle>svg{transition:none}}

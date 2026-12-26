@@ -45,7 +45,7 @@ const seo = buildSeo(Astro.site, locale, Astro.props);
     {locale==='th'&&<><link rel="preload" as="font" type="font/woff2" href={thaiBodyFont} crossorigin="anonymous" /><link rel="preload" as="font" type="font/woff2" href={thaiHeadingFont} crossorigin="anonymous" /></>}
     {locale!=='zh'&&<><link rel="preload" as="font" type="font/woff2" href={latinBodyFont} crossorigin="anonymous" /><link rel="preload" as="font" type="font/woff2" href={latinHeadingFont} crossorigin="anonymous" /></>}
     <style is:inline>
-      #bookingwhale .bw-hero-scroll-track,#bookingwhale #top{min-height:100svh}
+      #bookingwhale .bw-hero-scroll-track{min-height:100svh}
     </style>
 
     <script is:inline>document.documentElement.classList.add('bw-js');if(window.matchMedia('(min-width:901px) and (min-height:720px) and (prefers-reduced-motion:no-preference)').matches)document.documentElement.classList.add('bw-desktop-motion');</script>
