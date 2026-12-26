@@ -32,8 +32,8 @@ const th: MealsCopy = {
     body: [{ nowrap: 'เพิ่มช่องเลขห้องในหน้าจองได้' }, ' ', { nowrap: 'แขกกรอกเองตอนจอง' }],
     points: [['แขกที่พัก', 'ใส่เลขห้อง'], ['ลูกค้าภายนอก', 'ข้ามช่องนี้ได้'], ['ทีมหน้าห้อง', [{ nowrap: 'เห็นก่อนแขกมาถึง' }]]],
     photoAlt: 'แขกโรงแรมถือแก้วน้ำส้มที่โต๊ะอาหารเช้า',
-    srText: 'ตัวอย่างการจองมื้อเช้าของ Emma Clark วันเสาร์ที่ 23 ม.ค. เวลา 07:00 จำนวน 1 คน พักห้อง 1208',
-    card: { name: 'Emma Clark', detail: [{ nowrap: 'มื้อเช้า ส. 23 ม.ค.' }, ' · ', { nowrap: '07:00 · 1 คน' }], room: 'พักห้อง 1208' },
+    srText: 'ตัวอย่างการจองมื้อเช้าของแขกที่พัก วันเสาร์ที่ 23 ม.ค. เวลา 07:00 จำนวน 1 คน พักห้อง 1208',
+    card: { title: 'มื้อเช้า', detail: [{ nowrap: 'ส. 23 ม.ค.' }, ' · ', { nowrap: '07:00 · 1 คน' }], room: 'พักห้อง 1208' },
   },
   brunch: {
     title: [{ nowrap: 'บรันช์วันอาทิตย์' }, ' ', { nowrap: 'แบ่งเป็นสองรอบ' }],
@@ -99,8 +99,8 @@ const en: MealsCopy = {
     body: 'Add a room number field to your booking page. Guests fill it in as they book.',
     points: [['Hotel guests', 'enter their room number'], ['Visitors', 'can skip the field'], ['Your front team', 'sees it before guests arrive']],
     photoAlt: 'A hotel guest holding a glass of orange juice at breakfast',
-    srText: 'Sample breakfast booking: Emma Clark, Saturday 23 Jan at 07:00, 1 guest, staying in room 1208.',
-    card: { name: 'Emma Clark', detail: [{ nowrap: 'Breakfast Sat 23 Jan' }, ' · ', { nowrap: '07:00 · 1 guest' }], room: 'Room 1208' },
+    srText: 'Sample breakfast booking from a hotel guest: Saturday 23 Jan at 07:00, 1 guest, staying in room 1208.',
+    card: { title: 'Breakfast', detail: [{ nowrap: 'Sat 23 Jan' }, ' · ', { nowrap: '07:00 · 1 guest' }], room: 'Room 1208' },
   },
   brunch: {
     title: ['Sunday brunch ', { nowrap: 'in two rounds' }],
@@ -166,8 +166,8 @@ const zh: MealsCopy = {
     body: [{ nowrap: '可在预订页面加入房号栏，' }, { nowrap: '由客人预订时填写。' }],
     points: [['住客', '填写房号'], ['外来客人', '可以跳过此栏'], ['前厅团队', '在客人到店前就能看到']],
     photoAlt: '酒店住客在早餐桌旁拿着一杯橙汁',
-    srText: '早餐预订示例：Emma Clark，1月23日（周六）07:00，1 位，入住 1208 房。',
-    card: { name: 'Emma Clark', detail: [{ nowrap: '早餐 1月23日 周六' }, ' · ', { nowrap: '07:00 · 1 位' }], room: '入住 1208 房' },
+    srText: '住客的早餐预订示例：1月23日（周六）07:00，1 位，入住 1208 房。',
+    card: { title: '早餐', detail: [{ nowrap: '1月23日 周六' }, ' · ', { nowrap: '07:00 · 1 位' }], room: '入住 1208 房' },
   },
   brunch: {
     title: [{ nowrap: '周日早午餐' }, { nowrap: '分为两场' }],
