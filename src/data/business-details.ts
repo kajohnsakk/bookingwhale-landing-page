@@ -3,7 +3,7 @@ export const businessDetails = {
     photo: '/assets/business/fitness-sports/training', height: 667,
     photographer: 'Andres Ayrton', source: 'https://www.pexels.com/photo/a-young-woman-training-at-the-gym-6551098/',
     th: {
-      label: 'ฟิตเนส & กีฬา', title: 'จองคลาส จองเวลาฝึก', accent: 'พร้อมทุกเซสชัน',
+      label: 'ฟิตเนส & กีฬา', title: 'ระบบจองคลาสฟิตเนส', accent: 'พร้อมทุกเซสชัน',
       intro: 'คลาสฟิตเนส ฝึกกีฬา หรือเทรนส่วนตัว ให้ลูกค้าเลือกวันและเวลาผ่าน LINE OA คุณกำหนดจำนวนที่รับและดูรายการจองก่อนเริ่มแต่ละรอบ',
       alt: 'เทรนเนอร์ดูแลลูกค้าระหว่างออกกำลังกายในฟิตเนส',
       benefitsTitle: 'จัดรอบชัด เตรียมคลาสง่าย',
@@ -15,7 +15,7 @@ export const businessDetails = {
       endTitle: 'ฟิตเนสหรือกีฬาของคุณ รับจองแบบไหนดี?', endBody: 'ส่งตัวอย่างคลาสหรือรอบฝึก เวลา และจำนวนที่รับได้ เราช่วยดูรูปแบบการจอง พร้อมคุยเรื่องราคาและการเริ่มใช้',
     },
     en: {
-      label: 'Fitness & sports', title: 'Book classes. Book training.', accent: 'Be ready for every session.',
+      label: 'Fitness & sports', title: 'Class booking system.', accent: 'Be ready for every session.',
       intro: 'Group fitness, sports coaching or personal training: let customers choose a date and time through LINE OA. Set capacity and check bookings before each session.',
       alt: 'A trainer supporting a customer during a gym workout',
       benefitsTitle: 'Clear sessions. Easier preparation.',
@@ -31,7 +31,7 @@ export const businessDetails = {
     photo: '/assets/business/services/hero', height: 800,
     photographer: 'Jakub Klucký', source: 'https://unsplash.com/photos/a-massage-room-is-clean-and-ready-for-a-session-oAvwAKFiU7Q',
     th: {
-      label: 'บริการและนัดหมาย', title: 'รู้เวลานัดก่อนเริ่มวัน', accent: 'เตรียมบริการได้พอดี',
+      label: 'บริการและนัดหมาย', title: 'ระบบนัดหมายลูกค้า', accent: 'เตรียมบริการได้พอดี',
       intro: 'ให้ลูกค้าเลือกบริการ วัน และเวลาจากลิงก์ใน LINE OA คุณเห็นว่าแต่ละนัดจองอะไรไว้ จึงเตรียมห้อง อุปกรณ์ และงานได้ก่อนลูกค้ามา',
       alt: 'ห้องบริการนวดพร้อมเตียงและผ้าขนหนูที่จัดเตรียมไว้',
       benefitsTitle: 'นัดหมายชัด บริการต่อเนื่อง',
@@ -43,7 +43,7 @@ export const businessDetails = {
       endTitle: 'ลองวางนัดจากบริการที่คุณมี', endBody: 'ส่งบริการที่ลูกค้าจองบ่อย พร้อมระยะเวลาและจำนวนที่รับ เราช่วยดูตารางนัด พร้อมคุยเรื่องราคาและการเริ่มใช้',
     },
     en: {
-      label: 'Services & appointments', title: 'See the day ahead.', accent: 'Prepare for each appointment.',
+      label: 'Services & appointments', title: 'Appointment booking system.', accent: 'Prepare for each appointment.',
       intro: 'Customers choose a service, date and time from your LINE OA booking link. See what each appointment needs and prepare the room, equipment or work before they arrive.',
       alt: 'A massage room with a prepared treatment bed and towels',
       benefitsTitle: 'Clear appointments. Time to prepare.',

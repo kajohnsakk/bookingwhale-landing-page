@@ -3,24 +3,20 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import sharp from 'sharp';
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
-test('responsive hero candidates have accurate width descriptors and matching preloads', async () => {
+test('home photos have accurate width descriptors and the hero preload matches', async () => {
   for(const locale of ['en','th','zh']){
     const page=readFileSync(new URL(`../dist/${locale==='th'?'':locale+'/'}index.html`,import.meta.url),'utf8');
-    const images=[...page.matchAll(/<img\b[^>]*src="(\/assets\/hero-screens-v2\/[^\"]+)"[^>]*>/g)];
-    const preload=page.match(/<link\b[^>]*as="image"[^>]*>/)[0];
-    for(const [tag,src] of images){
-      const srcset=tag.match(/srcset="([^"]+)"/)[1];
-      const sizes=tag.match(/sizes="([^"]+)"/)[1];
-      for(const candidate of srcset.split(',')){
-        const [asset,descriptor]=candidate.trim().split(/\s+/);
-        const metadata=await sharp(new URL('../dist'+asset,import.meta.url).pathname).metadata();
-        assert.equal(metadata.width,Number(descriptor.slice(0,-1)),asset);
-      }
-      if(src.includes('/merchant.')){
-        assert.equal(preload.match(/imagesrcset="([^"]+)"/)[1],srcset);
-        assert.equal(preload.match(/imagesizes="([^"]+)"/)[1],sizes);
-      }
+    const sources=[...page.matchAll(/<(?:source|img)\b[^>]*srcset="(\/assets\/(?:home-story|contact)\/[^"]+)"[^>]*>/g)];
+    assert.equal(sources.length,20);
+    for(const [,srcset] of sources)for(const candidate of srcset.split(',')){
+      const [asset,descriptor]=candidate.trim().split(/\s+/);
+      const metadata=await sharp(new URL('../dist'+asset,import.meta.url).pathname).metadata();
+      assert.equal(metadata.width,Number(descriptor.slice(0,-1)),asset);
     }
+    const preload=page.match(/<link\b[^>]*as="image"[^>]*>/)[0];
+    const hero=sources.find(([tag])=>tag.startsWith('<source')&&tag.includes('/home-story/massage'))[0];
+    assert.equal(preload.match(/imagesrcset="([^"]+)"/)[1],hero.match(/srcset="([^"]+)"/)[1]);
+    assert.equal(preload.match(/imagesizes="([^"]+)"/)[1],hero.match(/sizes="([^"]+)"/)[1]);
   }
 });
 test('content is static HTML without preview runtime', () => {
@@ -49,26 +45,17 @@ test('local assets used by the document exist', () => {
   }
   assert.doesNotMatch(html, /fonts\.googleapis|cdnjs/);
 });
-test('hero screens have eager images and embedded fallbacks without waiting for JavaScript', () => {
+test('home story shows its finished state without JavaScript and loads only the hero photo first', () => {
   for (const locale of ['en','th','zh']) {
     const page=readFileSync(new URL(`../dist/${locale==='th'?'':locale+'/'}index.html`,import.meta.url),'utf8');
-    const images=[...page.matchAll(/<img\b[^>]*src="(\/assets\/hero-screens-v2\/[^\"]+)"[^>]*>/g)];
-    const eager=images.filter(([tag])=>/loading="eager"/.test(tag));
-    assert.equal(eager.length,3);
-    for(const [tag] of images.filter(([tag])=>!/loading="eager"/.test(tag)))assert.match(tag,/loading="lazy"/);
-    for(const [tag,src] of images){
-      assert.ok(src.startsWith(`/assets/hero-screens-v2/${locale}/`));
-      assert.match(tag,/width="\d+" height="\d+"/);
-      assert.ok(existsSync(new URL('../dist'+src,import.meta.url)));
-    }
-    const fallbacks=[...page.matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g)];
-    assert.equal(fallbacks.length,3);
-    assert.ok(fallbacks.reduce((size,[,data])=>size+data.length,0)<15000);
-    for(const [,data] of fallbacks){
-      const bytes=Buffer.from(data,'base64');
-      assert.equal(bytes.toString('ascii',0,4),'RIFF');
-      assert.equal(bytes.toString('ascii',8,12),'WEBP');
-    }
+    const photos=[...page.matchAll(/<img\b[^>]*class="hs-photo"[^>]*>/g)].map(([tag])=>tag);
+    assert.equal(photos.length,10);
+    assert.equal(photos.filter(tag=>/loading="eager"/.test(tag)).length,1);
+    for(const tag of photos)assert.match(tag,/width="\d+" height="\d+"/);
+    assert.equal((page.match(/data-scene="/g)||[]).length,4);
+    assert.doesNotMatch(page,/class="[^"]*\bis-live\b/);
+    assert.match(page,/data-from="6" data-to="8">8</);
+    assert.match(page,/<button class="hs-pause"[^>]*hidden/);
   }
 });
 test('hero previews are prerendered and do not boot app runtimes', () => {

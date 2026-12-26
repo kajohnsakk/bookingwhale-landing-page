@@ -362,6 +362,7 @@ function boot(){
   }
   edges();
   root.addEventListener('focusin',function(){focusIn=true});root.addEventListener('focusout',function(){focusIn=false});
+  if(root.dataset.first)show(+root.dataset.first);
   var started=false;
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){var was=inView;inView=e.isIntersecting;if(inView&&!was){if(started)schedule();else{started=true;play(cur)}}if(!inView)clearTimeout(autoT)})},{rootMargin:'0px 0px 200px 0px'}).observe(root)}else{inView=true;started=true;play(cur)}
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&inView)schedule()});

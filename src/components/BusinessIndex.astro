@@ -10,7 +10,7 @@ interface Props { locale?: 'th' | 'en' | 'zh' }
 const {locale='th'}=Astro.props;
 const th=locale!=='en';
 const prefix=locale==='th'?'':`/${locale}`;
-const title=th?'ระบบจองผ่าน LINE OA สำหรับธุรกิจของคุณ':'LINE OA bookings for your business';
+const title=th?'ระบบจองออนไลน์ผ่าน LINE OA แยกตามประเภทธุรกิจ':'Online booking systems by business type with LINE OA';
 const description=th?'เลือกรูปแบบการจองสำหรับร้านอาหาร ฟิตเนส กีฬา และบริการนัดหมาย ดูตัวอย่าง วิธีเตรียมธุรกิจ และคำถามก่อนเริ่มใช้ Booking Whale':'Explore restaurant, fitness, sports and service appointment bookings through LINE OA. See examples, preparation steps and FAQs for your business.';
 const cards=[
   {slug:'food-beverage',photo:'/assets/business/food-beverage/cafe',height:1603,title:th?'ร้านอาหารและคาเฟ่':'Restaurants & cafés',unit:th?'จองโต๊ะ':'Table reservations',body:th?'รู้จำนวนคนก่อนเปิดมื้อ วางรอบจองพร้อมเผื่อที่สำหรับ walk-in':'Know your guest count before service. Plan reservation slots with room for walk-ins.',examples:th?'มื้อเย็น · คาเฟ่ · โต๊ะกลุ่ม':'Dinner service · Cafés · Groups',alt:th?'พื้นที่นั่งภายในร้านอาหาร':'Restaurant dining area'},
@@ -21,7 +21,7 @@ const cards=[
 <ContentLayout title={`${title} | Booking Whale`} {description} {locale} breadcrumb={[{name:th?'สำหรับธุรกิจ':'For businesses',path:prefix+'/businesses/'}]}>
   <div class="restaurant-page business-index-page">
     <header class="business-index-intro">
-      <div><span class="editorial-kicker">Booking Whale · LINE OA</span><h1>{th?'ให้ลูกค้าจองผ่าน LINE OA':'Let customers book on LINE OA.'}<span>{th?'คุณพร้อมดูแลธุรกิจ':'Prepare for the day ahead.'}</span></h1></div>
+      <div><span class="editorial-kicker">Booking Whale · LINE OA</span><h1>{th?'ระบบจองออนไลน์':'Online booking system.'}<span>{th?'ตามประเภทธุรกิจ':'Prepare for the day ahead.'}</span></h1></div>
       <div class="business-index-lead"><p>{th?'ร้านอาหาร ฟิตเนส หรืองานบริการ ลูกค้าเลือกเวลาจากรอบที่คุณเปิดรับ คุณเห็นรายการล่วงหน้าและเตรียมทีมได้ง่ายขึ้น':'Tables, classes and appointments. Customers choose from the times you offer, while you see bookings ahead and prepare your team.'}</p><a class="editorial-button" href="#business-options">{th?'เลือกรูปแบบของคุณ':'Find your booking setup'}<Icon name="arrow-down" /></a></div>
     </header>
     <div class="business-index-grid" id="business-options">{cards.map((card,i)=><article class="business-index-card">

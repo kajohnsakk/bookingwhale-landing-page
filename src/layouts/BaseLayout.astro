@@ -4,7 +4,6 @@ import thaiBodyFont from '../assets/fonts/ibm-plex-sans-thai-thai-400.woff2?url'
 import thaiHeadingFont from '../assets/fonts/ibm-plex-sans-thai-thai-700.woff2?url';
 import latinBodyFont from '../assets/fonts/ibm-plex-sans-thai-latin-core-400.woff2?url';
 import latinHeadingFont from '../assets/fonts/ibm-plex-sans-thai-latin-core-700.woff2?url';
-import { heroImageSources } from '../data/hero-images';
 import { localeFromPath } from "../i18n";
 import { buildSeo } from '../seo/metadata';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -30,7 +29,6 @@ import '../styles/section-spacing.css';
 import '../styles/site-refresh.css';
 import '../styles/photo-scenes.css';
 const locale=localeFromPath(Astro.url.pathname);
-const heroImage=heroImageSources(localeFromPath(Astro.url.pathname),'merchant');
 const isLandingPage=['/','/en/','/zh/'].includes(Astro.url.pathname);
 interface Props { title?: string; description?: string; }
 if (!Astro.site) throw new Error('A public site URL is required for SEO metadata.');
@@ -41,11 +39,11 @@ const seo = buildSeo(Astro.site, locale, Astro.props);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {isLandingPage&&<link rel="preload" as="image" href={heroImage.src} imagesrcset={heroImage.srcset} imagesizes={heroImage.sizes} media="(min-width: 768px)" fetchpriority="high" />}
+    {isLandingPage&&<link rel="preload" as="image" type="image/avif" href="/assets/home-story/massage-960.avif" imagesrcset="/assets/home-story/massage-640.avif 640w, /assets/home-story/massage-960.avif 960w" imagesizes="150px" fetchpriority="high" />}
     {locale==='th'&&<><link rel="preload" as="font" type="font/woff2" href={thaiBodyFont} crossorigin="anonymous" /><link rel="preload" as="font" type="font/woff2" href={thaiHeadingFont} crossorigin="anonymous" /></>}
     {locale!=='zh'&&<><link rel="preload" as="font" type="font/woff2" href={latinBodyFont} crossorigin="anonymous" /><link rel="preload" as="font" type="font/woff2" href={latinHeadingFont} crossorigin="anonymous" /></>}
     <style is:inline>
-      #bookingwhale .bw-hero-scroll-track,#bookingwhale #top{min-height:100svh}
+      #bookingwhale .bw-hero-scroll-track{min-height:100svh}
     </style>
 
     <script is:inline>document.documentElement.classList.add('bw-js');if(window.matchMedia('(min-width:901px) and (min-height:720px) and (prefers-reduced-motion:no-preference)').matches)document.documentElement.classList.add('bw-desktop-motion');</script>

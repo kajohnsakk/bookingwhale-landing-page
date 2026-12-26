@@ -263,3 +263,6 @@
 @media (max-width:599px){
 #bookingwhale #main-content #bfs-showcase .bfs-tiles{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,36px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,36px)),transparent 100%)}
 }
+
+#bookingwhale #main-content #bfs-showcase.is-continued .bfs-gridbg{display:none}
+#bookingwhale #main-content #bfs-showcase.is-continued .bfs-head h2 span{color:inherit}

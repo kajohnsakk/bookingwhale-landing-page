@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+const items = [
+  ['calendar', 'ปฏิทินการจอง', 'เห็นการจองทั้งวันในปฏิทินเดียว'],
+  ['clock', 'รอบและจำนวนที่รับ', 'กำหนดจำนวนที่รับแยกตามรอบ'],
+  ['tickets', 'แพ็กเกจและสมาชิก', 'ขายแพ็กเกจแบบเหมาครั้งล่วงหน้า'],
+  ['qr-code', 'เช็กอินด้วย QR', 'ลูกค้าแสดง QR ร้านสแกนเพื่อเช็กอิน'],
+  ['star', 'รีวิวบน Google', 'ชวนลูกค้าให้คะแนนหลังใช้บริการ'],
+  ['chart-column', 'รายงานและใบเสร็จ', 'ดูรายงานการจองและยอดของร้าน'],
+] as const;
+const week = [['จ', 34], ['อ', 48], ['พ', 40], ['พฤ', 56], ['ศ', 78], ['ส', 100], ['อา', 88]] as const;
+const star = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z';
+const stars = Array.from({ length: 5 });
+---
+<section id="bfs-showcase" class="hp-section hp-features" aria-labelledby="hp-features-title">
+  <div class="hb-in hb-features">
+    <div class="hb-copy"><h2 id="hp-features-title"><span class="hb-blue">ระบบจองออนไลน์</span><span>ที่ร้านใช้ได้ครบ</span></h2>
+      <div class="hb-list">{items.map(([icon, title, text], index) => <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}><Icon name={icon} /><span><b>{title}</b><small>{text}</small></span></button>)}</div></div>
+    <div class="hb-media" aria-hidden="true">
+      <div class="hp-stack">
+        <div class="hp-card is-on"><div class="hp-card-top"><b>เสาร์ 16 ม.ค.</b><small>12 การจอง</small></div><p><b>10:00</b><span>คุณนัท</span></p><p><b>13:00</b><span>คุณแพรว</span></p><p><b>18:30</b><span>คุณมินท์</span></p></div>
+        <div class="hp-card"><div class="hp-card-top"><b>รอบวันเสาร์</b><small>รับ 10 คนต่อรอบ</small></div><p><b>10:00</b><i class="hp-meter"><i style="width:80%"></i></i><span>8/10</span></p><p><b>13:00</b><i class="hp-meter"><i style="width:50%"></i></i><span>5/10</span></p><p><b>18:30</b><i class="hp-meter"><i style="width:100%"></i></i><span>เต็ม</span></p></div>
+        <div class="hp-card"><div class="hp-card-top"><b>แพ็กเกจ 10 ครั้ง</b><small>คุณแพรว</small></div><div class="hp-big">฿4,000</div><small>ชำระแล้ว</small></div>
+        <div class="hp-card"><div class="hp-card-top"><b>เช็กอินแล้ว</b><small>18:24</small></div><p><span>คุณแพรว</span></p></div>
+        <div class="hp-card"><div class="hp-card-top"><b>คุณแพรว</b><small>วันนี้</small></div><div class="hp-stars">{stars.map(() => <svg viewBox="0 0 24 24" fill="currentColor"><path d={star} /></svg>)}</div></div>
+        <div class="hp-card"><div class="hp-card-top"><b>การจองสัปดาห์นี้</b></div><div class="hp-bars">{week.map(([day, value]) => <span><i style={`height:${value}px`}></i><small>{day}</small></span>)}</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="hs-note">ชื่อ เวลา และยอดเงินในภาพเป็นข้อมูลตัวอย่าง</p>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>('.hp-features');
+  if (section) {
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>('.hb-list button')];
+    const cards = [...section.querySelectorAll<HTMLElement>('.hp-card')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0, timer = 0, chosen = false, visible = false;
+    const show = (index: number) => {
+      current = index;
+      buttons.forEach((button, at) => button.setAttribute('aria-pressed', String(at === index)));
+      cards.forEach((card, at) => card.classList.toggle('is-on', at === index));
+    };
+    const run = () => {
+      clearInterval(timer);
+      if (visible && !chosen && !reduced.matches) timer = window.setInterval(() => show((current + 1) % buttons.length), 3600);
+    };
+    buttons.forEach((button, index) => button.addEventListener('click', () => { chosen = true; show(index); run(); }));
+    new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; run(); }, { threshold: .3 }).observe(section);
+    document.querySelector('.hs-pause')?.addEventListener('click', event => { chosen = (event.currentTarget as HTMLElement).getAttribute('aria-pressed') === 'true'; run(); });
+    reduced.addEventListener('change', run);
+  }
+</script>

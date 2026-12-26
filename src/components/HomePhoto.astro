@@ -1,0 +1,7 @@
+---
+interface Props { name: string; sizes: number[]; width: number; height: number; at: string; eager?: boolean; view: string; }
+const { name, sizes, width, height, at, eager = false, view } = Astro.props;
+const set = (type: string) => sizes.map(size => `/assets/${name}-${size}.${type} ${size}w`).join(', ');
+const large = sizes[sizes.length - 1];
+---
+<picture><source type="image/avif" srcset={set('avif')} sizes={view} /><img class="hs-photo" src={`/assets/${name}-${large}.webp`} srcset={set('webp')} sizes={view} width={width} height={height} alt="" style={`object-position:${at}`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" /></picture>

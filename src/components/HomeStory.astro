@@ -1,0 +1,105 @@
+---
+import { contactPath, localeFromPath } from '../i18n';
+import { clients } from '../data/clients';
+import BookingPoints from './BookingPoints.astro';
+import HomePhoto from './HomePhoto.astro';
+import Icon from './Icon.astro';
+import SeasonGreeting from './SeasonGreeting.astro';
+import '../styles/home-story.css';
+import '../styles/home-booking.css';
+const contact = contactPath(localeFromPath(Astro.url.pathname));
+const times = ['13:00', '14:30', '16:00', '18:30', '20:00'];
+---
+<section id="top" class="hs-hero hb-hero" data-scene="900,2100,3000" aria-labelledby="hs-title">
+  <div class="hb-in">
+    <div class="hb-copy">
+      <SeasonGreeting />
+      <h1 id="hs-title"><span>ระบบจองคิว</span><span class="hb-blue">ผ่าน LINE OA</span></h1>
+      <p><span>ลูกค้าเลือกวันและเวลาเองใน LINE</span> <span>ร้านเห็นทุกการจองในที่เดียว</span></p>
+      <p class="hb-for">สำหรับร้านอาหาร สปา ฟิตเนส คลาสเรียน และธุรกิจให้เช่า</p>
+      <div class="hb-actions"><a class="hs-button bw-start-button" href={contact}>เริ่มใช้งาน</a><a class="hs-link" href="#features">ดูขั้นตอนการจอง</a></div>
+    </div>
+    <div class="hb-media">
+      <div class="hb-card" role="img" aria-label="หน้าจอลูกค้า เลือกเวลา 18:30 แล้วจองสำเร็จ">
+        <div class="hb-shop hb-shop-blue"><strong>Whale Spa</strong></div>
+        <div class="hb-body">
+          <p class="hb-date"><Icon name="calendar" /><span>เสาร์ 16 ม.ค. 2570</span></p>
+          <b class="hb-label">เลือกเวลา</b>
+          <div class="hb-times">{times.map(time => <span class:list={[time === '18:30' && 'is-pick']}>{time}</span>)}</div>
+          <b class="hb-label">บริการ</b>
+          <div class="hb-item"><HomePhoto name="home-story/massage" sizes={[640, 960]} width={960} height={640} at="34% 60%" view="150px" eager /><div><b>นวดอโรม่า</b><small>60 นาที</small><strong>฿1,200</strong></div></div>
+          <div class="hb-cta">ยืนยันการจอง</div>
+        </div>
+      </div>
+      <div class="hb-face"><HomePhoto name="home-story/person" sizes={[320]} width={320} height={320} at="50% 50%" view="160px" /></div>
+      <div class="hb-toast" aria-hidden="true"><img src="/assets/line-mark-72.png" width="40" height="40" alt="" /><div><b>Whale Spa</b><span>จองเรียบร้อยแล้ว</span></div></div>
+    </div>
+  </div>
+  <button class="hs-pause" type="button" aria-pressed="false" aria-label="หยุดภาพเคลื่อนไหว" hidden><i></i><i></i></button>
+</section>
+
+<section class="hs-clients" id="clients" aria-labelledby="hs-clients-title">
+  <h2 id="hs-clients-title">ร้านที่รับจองผ่าน Booking Whale</h2>
+  <ul>{clients.map(client => <li><img src={client.avatar} width="56" height="56" alt="" loading="lazy" decoding="async" /><div><b>{client.name}</b><span>{(client.locations ?? []).map((place, index) => <Fragment>{index > 0 && <i> · </i>}<span>{place.label}</span></Fragment>)}</span></div></li>)}</ul>
+</section>
+
+<slot />
+
+<div class="hs-story" id="features">
+  <section class="hb-part hb-soft" data-scene="500,1300,2100">
+    <div class="hb-in hb-flip">
+      <div class="hb-copy"><h2><span>ลูกค้าจองเอง</span><span>ไม่ต้องรอแชตตอบ</span></h2><p>เปิดจาก LINE OA ของร้าน เลือกวัน เวลา และจำนวนคน</p>
+        <BookingPoints points={[['เห็นเฉพาะเวลาว่าง', 'รอบที่เต็มแล้วเลือกไม่ได้'], ['ไม่ต้องติดตั้งแอป', 'เปิดจากเมนูใน LINE OA ของร้าน'], ['เตือนก่อนถึงวันจอง', 'ระบบส่งข้อความใน LINE อัตโนมัติ']]} /></div>
+      <div class="hb-media">
+        <div class="hb-card" role="img" aria-label="ข้อความยืนยันการจองเวิร์กช็อปใน LINE">
+          <div class="hb-shop"><strong>Whale Workshop</strong></div>
+          <div class="hb-body">
+            <p class="hb-date"><img src="/assets/line-mark-72.png" width="22" height="22" alt="" loading="lazy" /><span>แจ้งเตือนการจอง</span></p>
+            <div class="hb-big"><strong>18:30</strong><span>เสาร์ 16 ม.ค. 2570</span></div>
+            <dl><div class="hb-s1"><dt>เวิร์กช็อป</dt><dd>ปั้นเซรามิก</dd></div><div class="hb-s2"><dt>จำนวนคน</dt><dd>2 คน</dd></div><div class="hb-s3"><dt>สถานะ</dt><dd class="hb-ok">ยืนยันแล้ว</dd></div></dl>
+            <div class="hb-cta">ดูรายละเอียด</div>
+          </div>
+        </div>
+        <div class="hb-face"><HomePhoto name="home-story/maker" sizes={[320]} width={320} height={320} at="50% 50%" view="160px" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hb-part" data-scene="700,1800,2600">
+    <div class="hb-in">
+      <div class="hb-copy"><h2><span>ทุกคิวที่เก็บไว้</span><span>มีมัดจำรองรับ</span></h2><p>ร้านกำหนดยอดมัดจำ ระบบตรวจสลิปก่อนยืนยันการจอง</p>
+        <BookingPoints points={[['ตั้งยอดเอง', 'กำหนดมัดจำแยกตามบริการ'], ['ตรวจสลิปอัตโนมัติ', 'ยืนยันการจองเมื่อยอดตรงกัน'], ['ติดตามได้ทุกรายการ', 'ดูสถานะการชำระได้ทุกการจอง']]} /></div>
+      <div class="hb-media">
+        <div class="hb-card" role="img" aria-label="ลูกค้าแนบสลิปมัดจำ 500 บาท ระบบตรวจแล้วยืนยันการจอง">
+          <div class="hb-shop"><strong>Whale Bistro</strong></div>
+          <div class="hb-body">
+            <p class="hb-date"><Icon name="calendar" /><span>ส. 16 ม.ค. · 18:30</span></p>
+            <div class="hb-big"><strong>฿500</strong><span>มัดจำโต๊ะมื้อค่ำ</span></div>
+            <div class="hb-qr"><img src="/assets/home-story/qr.svg" width="112" height="112" alt="" loading="lazy" /><div><b>โอนผ่านพร้อมเพย์</b><p class="hb-s1"><i><Icon name="check" /></i>แนบสลิปแล้ว</p><p class="hb-s2"><i><Icon name="check" /></i>ยอดตรงกัน</p></div></div>
+            <div class="hb-cta hb-s3">ชำระเงินสำเร็จ</div>
+          </div>
+        </div>
+        <div class="hb-face"><HomePhoto name="home-story/waiter" sizes={[320]} width={320} height={320} at="50% 50%" view="160px" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hb-part hb-soft" data-scene="600,1300,2000">
+    <div class="hb-in hb-flip">
+      <div class="hb-copy"><h2><span>ทีมรู้ก่อนเปิดร้าน</span><span>ว่าวันนี้ใครจะมา</span></h2><p>รายการจองรวมอยู่หน้าเดียว พร้อมหมายเหตุจากลูกค้า</p>
+        <BookingPoints points={[['ดูตามรอบ', 'เห็นจำนวนที่จองแล้วและที่ยังว่าง'], ['รู้คำขอล่วงหน้า', 'อ่านหมายเหตุของลูกค้าก่อนวันนัด'], ['รู้จักลูกค้าประจำ', 'เปิดดูประวัติการจองของลูกค้า']]} /></div>
+      <div class="hb-media">
+        <div class="hb-card" role="img" aria-label="การ์ดลูกค้า คุณแพรว จองคลาสมวยเวลา 18:30 ขอยืมนวม 1 คู่">
+          <div class="hb-shop"><strong>Whale Boxing</strong></div>
+          <div class="hb-body">
+            <p class="hb-date"><Icon name="clock" /><span>วันนี้ 18:30 · คลาสมวย</span></p>
+            <div class="hb-count"><span>จองแล้ว <b data-from="6" data-to="8">8</b> จาก 10 ที่</span><i><i></i></i></div>
+            <ul class="hb-guests"><li class="hb-s1"><b>คุณนัท</b><span>มาแล้ว 4 ครั้ง</span></li><li class="hb-s2"><b>คุณมินท์</b><span>มาครั้งแรก</span></li><li class="hb-s3"><b>คุณแพรว</b><span>ขอยืมนวม 1 คู่</span></li></ul>
+          </div>
+        </div>
+        <div class="hb-face"><HomePhoto name="home-story/coach" sizes={[320]} width={320} height={320} at="50% 50%" view="160px" /></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>import '../scripts/home-story.ts';</script>

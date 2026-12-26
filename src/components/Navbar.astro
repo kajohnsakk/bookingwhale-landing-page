@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import "../styles/business-navigation.css";
+import { businessSubnav } from "../data/business-subnav";
 import { localeFromPath, localePath, locales, contactPath } from "../i18n";
 interface Props { sectionBase?: string; contentPage?: boolean }
 const { sectionBase = '', contentPage = false } = Astro.props;
@@ -11,6 +12,9 @@ const businessLinks=[
   {slug:'fitness-sports',icon:'dumbbell' as const,label:'ฟิตเนส & กีฬา'},
   {slug:'services',icon:'calendar-check' as const,label:'บริการและนัดหมาย'},
 ];
+const path=Astro.url.pathname;
+const subnav=locale==='th'?businessSubnav:{};
+const isMega=Object.keys(subnav).length>0;
 ---
 <header class="bw-nav">
       <a class="bw-brand" href={`${sectionBase}#top`} aria-label="BookingWhale หน้าแรก"><span class="bw-nav-mark"><img class="bw-nav-favicon" src="/assets/bookingwhale-logo-blue-160.webp" width="40" height="40" alt="" /></span><span class="bw-nav-wordmark">Booking Whale</span></a>
@@ -18,8 +22,19 @@ const businessLinks=[
         <a href={`${sectionBase}#features`} data-nav-section="bfs-showcase">จองยังไง<Icon name="chevron-right" class="bw-menu-arrow" /></a>
         <details class="bw-business-nav">
           <summary data-nav-section="business">สำหรับธุรกิจ<Icon name="chevron-down" /></summary>
-          <div class="bw-business-nav-links">
-            {businessLinks.map(item=><a href={`${businessBase}/businesses/${item.slug}/`} aria-current={Astro.url.pathname.includes(`/businesses/${item.slug}`)?'page':undefined}><Icon name={item.icon} class="bw-business-nav-icon" /><span>{item.label}</span>{Astro.url.pathname.includes(`/businesses/${item.slug}`)&&<Icon name="check" class="bw-business-nav-indicator" />}</a>)}
+          <div class:list={['bw-business-nav-links',isMega&&'bw-business-nav-mega']}>
+            {businessLinks.map(item=>{
+              const current=path.includes(`/businesses/${item.slug}`);
+              const link=<a class="bw-business-nav-main" href={`${businessBase}/businesses/${item.slug}/`} aria-current={current?'page':undefined}><Icon name={item.icon} class="bw-business-nav-icon" /><span>{item.label}</span>{current&&<Icon name="check" class="bw-business-nav-indicator" />}</a>;
+              const sub=subnav[item.slug];
+              if(!sub)return link;
+              const open=current||sub.some(entry=>path===`/blog/${entry.article}/`);
+              return <div class="bw-business-nav-group">
+                {link}
+                <button type="button" class="bw-business-nav-toggle" aria-expanded={open?'true':'false'} aria-controls={`bw-subnav-${item.slug}`} aria-label={`ประเภทย่อยของ${item.label}`}><Icon name="chevron-down" /></button>
+                <ul class="bw-business-nav-sub" id={`bw-subnav-${item.slug}`}>{sub.map(entry=><li><a href={`/blog/${entry.article}/`} aria-current={path===`/blog/${entry.article}/`?'page':undefined}>{entry.label}</a></li>)}</ul>
+              </div>;
+            })}
             <a class="bw-business-nav-overview" href={`${businessBase}/businesses/`} aria-current={Astro.url.pathname === `${businessBase}/businesses/` ? 'page' : undefined}>ดูธุรกิจทั้งหมด<Icon name="arrow-right" /></a>
           </div>
         </details>
@@ -46,6 +61,11 @@ const businessLinks=[
     },true);
     businessNav.addEventListener('click',event=>{
       if(event.target instanceof Element&&event.target.closest('a'))businessNav.open=false;
+    });
+    businessNav.querySelectorAll<HTMLButtonElement>('.bw-business-nav-toggle').forEach(toggle=>{
+      toggle.addEventListener('click',()=>{
+        toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+      });
     });
     document.querySelector('#bw-menu-toggle')?.addEventListener('click',()=>{businessNav.open=false;});
     matchMedia('(max-width:900px)').addEventListener('change',()=>{businessNav.open=false;});

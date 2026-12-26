@@ -9,7 +9,7 @@ export type SalesCopy = {
 export const businessSales: Record<'food-beverage' | 'fitness-sports' | 'services', Record<'th' | 'en', SalesCopy>> = {
   'food-beverage': {
     th: {
-      valueTitle: 'ช่วงเตรียมร้าน ให้รายการจองช่วยคุณ',
+      valueTitle: 'รับจองโต๊ะออนไลน์ เตรียมร้านได้ก่อนเปิดมื้อ',
       values: [
         ['ลูกค้าเลือกมื้อที่สะดวก', 'ส่งลิงก์จาก LINE OA ให้ลูกค้าเลือกวัน เวลา และจำนวนคน โดยไม่ต้องถามข้อมูลทีละข้อความ'],
         ['เหลือที่ให้ลูกค้าหน้าร้าน', 'คุณเลือกจำนวนที่เปิดรับจองแต่ละรอบ และวางแผนเผื่อที่นั่งสำหรับ walk-in'],
@@ -25,8 +25,9 @@ export const businessSales: Record<'food-beverage' | 'fitness-sports' | 'service
         ['ใช้ LINE OA เดิมได้ไหม?', 'ได้ ใช้ LINE OA ของร้านพาลูกค้าไปหน้าจอง เราช่วยดูวิธีวางลิงก์ให้เหมาะกับช่องทางที่ร้านใช้อยู่'],
         ['ยังรับลูกค้า walk-in ได้ไหม?', 'ได้ โดยร้านวางแผนแบ่งจำนวนที่เปิดรับจองกับที่นั่งสำหรับ walk-in ให้เหมาะกับพื้นที่และกำลังทีม'],
         ['ก่อนเปิดร้าน ดูข้อมูลอะไรได้บ้าง?', 'ดูวัน เวลา จำนวนคน และสถานะของแต่ละรายการจอง แล้วใช้ข้อมูลเตรียมที่นั่งและทีมก่อนเริ่มมื้อ'],
-        ['ถ้าลูกค้าขอเปลี่ยนหรือยกเลิกการจอง?', 'ให้ลูกค้าติดต่อร้านตามช่องทางที่กำหนด ก่อนเปิดใช้ เราจะพาดูวิธีจัดการรายการให้เข้ากับกติกาของร้าน'],
-        ['ราคาเท่าไร และทดลองใช้ได้ไหม?', 'ส่งเวลาเปิดร้านและจำนวนที่ต้องการรับจอง เพื่อขอราคาและเงื่อนไขทดลองใช้ พร้อมดูระบบก่อนตัดสินใจ']
+        ['ถ้าลูกค้าขอเปลี่ยนหรือยกเลิกการจอง?', 'ในแพ็กเกจที่มีฟีเจอร์นี้ ร้านเลือกเปิดหรือปิดให้ลูกค้ายกเลิกหรือเลื่อนเองได้ การคืนเงินเป็นไปตามกติกาของร้าน และร้านเป็นคนบันทึกการคืนเงิน'],
+        ['เก็บมัดจำตอนจองได้ไหม?', 'ได้ ตั้งเป็นจำนวนคงที่ ต่อคน เป็นเปอร์เซ็นต์ หรือเต็มจำนวน ลูกค้าแนบสลิปโอนในหน้าจอง การตรวจสลิปอัตโนมัติและการรับชำระออนไลน์ใช้ได้ตามแพ็กเกจ'],
+        ['ราคาเท่าไร?', 'ขึ้นกับแพ็กเกจและฟีเจอร์ที่ใช้ ส่งเวลาเปิดร้านและจำนวนที่ต้องการรับจอง เพื่อขอราคาและดูระบบก่อนตัดสินใจ']
       ]
     },
     en: {
@@ -46,14 +47,15 @@ export const businessSales: Record<'food-beverage' | 'fitness-sports' | 'service
         ['Can we use our existing LINE OA?', 'Yes. Link your booking page from your restaurant’s LINE OA. We can review where to place the link before you start.'],
         ['Can we still accept walk-ins?', 'Yes. Plan how much capacity to offer for advance bookings and how much to keep for walk-ins, based on your space and team.'],
         ['What can we check before service?', 'Review the date, time, party size and status of each reservation, then use the list to prepare seating and your team.'],
-        ['What if a guest changes or cancels a reservation?', 'Give guests a clear way to contact your restaurant. Before launch, we’ll walk through managing bookings around your restaurant’s rules.'],
-        ['How much does it cost? Is there a trial?', 'Share your opening times and booking capacity to request pricing and available trial terms. You can see the system before deciding.']
+        ['What if a guest changes or cancels a reservation?', 'On plans with this feature, you choose whether customers can cancel or reschedule on their own. Refunds follow your own rules, and you record them in the system.'],
+        ['Can we take a deposit when customers book?', 'Yes. Set a fixed amount, an amount per person, a percentage or the full price. Customers attach a transfer slip on the booking page. Automatic slip checks and online payments depend on your plan.'],
+        ['How much does it cost?', 'It depends on your plan and the features you use. Share your opening times and booking capacity to request pricing and see the system before deciding.']
       ]
     }
   },
   'fitness-sports': {
     th: {
-      valueTitle: 'ก่อนเริ่มสอน มีรายชื่อพร้อมให้ดู',
+      valueTitle: 'เปิดจองคลาสออนไลน์ รู้รายชื่อก่อนเริ่มสอน',
       values: [
         ['ให้ผู้เรียนเลือกรอบเอง', 'เชื่อมลิงก์จาก LINE OA ให้เลือกคลาส วัน และเวลา โดยไม่ต้องถามตารางทีละรอบ'],
         ['รับคนพอดีกับพื้นที่', 'คลาสกลุ่มหรือฝึกตัวต่อตัว กำหนดจำนวนให้เหมาะกับพื้นที่ อุปกรณ์ และการดูแลของผู้สอน'],
@@ -69,8 +71,9 @@ export const businessSales: Record<'food-beverage' | 'fitness-sports' | 'service
         ['ใช้ LINE OA เดิมได้ไหม?', 'ได้ ใช้ LINE OA เดิมพาลูกค้าไปหน้าจอง ให้ลูกค้าเลือกรอบจากคลาสที่คุณเปิดรับ'],
         ['คลาสกลุ่มกับคลาสส่วนตัวใช้ด้วยกันได้ไหม?', 'วางรอบตามประเภทคลาสและจำนวนผู้เรียนได้ หากใช้โค้ช พื้นที่ หรืออุปกรณ์ร่วมกัน ให้ส่งตารางตัวอย่างเพื่อตรวจสอบก่อนเริ่ม'],
         ['กำหนดจำนวนผู้เรียนต่อรอบอย่างไร?', 'ตั้งจำนวนตามพื้นที่ อุปกรณ์ และผู้สอนที่พร้อม เช่น คลาสฟิตเนส 10 คน ฝึกมวยกลุ่มเล็ก 6 คน หรือเทรนส่วนตัวครั้งละ 1 คน'],
-        ['ผู้เรียนขอเลื่อนหรือยกเลิกคลาสอย่างไร?', 'กำหนดช่องทางติดต่อและระยะเวลาแจ้งล่วงหน้าให้ชัด แล้วทดลองขั้นตอนเปลี่ยนรายการกับทีมงานก่อนเปิดรับจอง'],
-        ['ราคาเท่าไร และทดลองใช้ได้ไหม?', 'ส่งตารางคลาสและจำนวนที่รับต่อรอบ เพื่อดูระบบ สอบถามราคาและเงื่อนไขทดลองใช้ก่อนตัดสินใจ']
+        ['ผู้เรียนขอเลื่อนหรือยกเลิกคลาสอย่างไร?', 'ในแพ็กเกจที่มีฟีเจอร์นี้ ร้านเลือกเปิดหรือปิดให้ลูกค้ายกเลิกหรือเลื่อนเองได้ การคืนเงินเป็นไปตามกติกาของร้าน และร้านเป็นคนบันทึกการคืนเงิน'],
+        ['เก็บมัดจำตอนจองได้ไหม?', 'ได้ ตั้งเป็นจำนวนคงที่ ต่อคน เป็นเปอร์เซ็นต์ หรือเต็มจำนวน ลูกค้าแนบสลิปโอนในหน้าจอง การตรวจสลิปอัตโนมัติและการรับชำระออนไลน์ใช้ได้ตามแพ็กเกจ'],
+        ['ราคาเท่าไร?', 'ขึ้นกับแพ็กเกจและฟีเจอร์ที่ใช้ ส่งตารางคลาสและจำนวนที่รับต่อรอบ เพื่อขอราคาและดูระบบก่อนตัดสินใจ']
       ]
     },
     en: {
@@ -90,14 +93,15 @@ export const businessSales: Record<'food-beverage' | 'fitness-sports' | 'service
         ['Can we use our existing LINE OA?', 'Yes. Use it to link customers to the booking page. We can review the connection before launch.'],
         ['Can we offer group and private sessions?', 'Plan slots by class type and capacity. If sessions share an instructor or equipment, bring a sample schedule so we can review it first.'],
         ['How should we set session capacity?', 'Base capacity on the equipment, space and instructors available. For example, offer ten places for group fitness, six for small-group boxing or one for personal training.'],
-        ['How do students change or cancel a class?', 'Set a clear contact channel and notice period. Walk through the process for changing bookings with us before launch.'],
-        ['How much does it cost? Is there a trial?', 'Share your class schedule and capacity to request pricing and available trial terms. See the system before deciding.']
+        ['How do students change or cancel a class?', 'On plans with this feature, you choose whether customers can cancel or reschedule on their own. Refunds follow your own rules, and you record them in the system.'],
+        ['Can we take a deposit when customers book?', 'Yes. Set a fixed amount, an amount per person, a percentage or the full price. Customers attach a transfer slip on the booking page. Automatic slip checks and online payments depend on your plan.'],
+        ['How much does it cost?', 'It depends on your plan and the features you use. Share your class schedule and capacity to request pricing and see the system before deciding.']
       ]
     }
   },
   services: {
     th: {
-      valueTitle: 'รู้ว่าลูกค้าจองอะไร ก่อนเริ่มบริการ',
+      valueTitle: 'รับนัดหมายออนไลน์ รู้ว่าลูกค้าจองอะไร',
       values: [
         ['เลือกบริการและเวลาในครั้งเดียว', 'ลูกค้าเปิดลิงก์จาก LINE OA แล้วเลือกบริการ วัน และเวลาที่ร้านเปิดรับ'],
         ['วางนัดตามเวลาที่ใช้จริง', 'คุณกำหนดรอบให้ครอบคลุมเวลาบริการ และเผื่อช่วงเตรียมห้องก่อนนัดถัดไป'],
@@ -114,7 +118,8 @@ export const businessSales: Record<'food-beverage' | 'fitness-sports' | 'service
         ['ใช้ LINE OA เดิมได้ไหม?', 'ได้ ใช้เป็นช่องทางเปิดหน้าจอง และยังคุยรายละเอียดบริการกับลูกค้าผ่านแชทเดิมได้'],
         ['ลูกค้าเลือกพนักงานหรือห้องได้ไหม?', 'ส่งรูปแบบการเลือกพนักงาน ห้อง หรืออุปกรณ์ที่ต้องการ เราจะตรวจและยืนยันการรองรับก่อนเริ่มใช้'],
         ['ต้องเผื่อเวลาระหว่างนัดไหม?', 'ควรเผื่อในตารางตามงานจริง เช่น บริการ 60 นาทีและเตรียมห้อง 15 นาที ก่อนเปิดรอบถัดไป ให้ทีมงานช่วยตรวจรูปแบบการตั้งค่า'],
-        ['ราคาเท่าไร และทดลองใช้ได้ไหม?', 'ส่งตัวอย่างบริการ ระยะเวลา และจำนวนที่รับ เพื่อขอราคาและเงื่อนไขทดลองใช้ พร้อมดูเส้นทางจองก่อนตัดสินใจ']
+        ['เก็บมัดจำตอนจองได้ไหม?', 'ได้ ตั้งเป็นจำนวนคงที่ ต่อคน เป็นเปอร์เซ็นต์ หรือเต็มจำนวน ลูกค้าแนบสลิปโอนในหน้าจอง การตรวจสลิปอัตโนมัติและการรับชำระออนไลน์ใช้ได้ตามแพ็กเกจ'],
+        ['ราคาเท่าไร?', 'ขึ้นกับแพ็กเกจและฟีเจอร์ที่ใช้ ส่งตัวอย่างบริการ ระยะเวลา และจำนวนที่รับ เพื่อขอราคาและดูระบบก่อนตัดสินใจ']
       ]
     },
     en: {
@@ -135,7 +140,8 @@ export const businessSales: Record<'food-beverage' | 'fitness-sports' | 'service
         ['Can we use our existing LINE OA?', 'Yes. Link to your booking page and keep your existing chat for questions about services.'],
         ['Can customers select a person or room?', 'Tell us how customers need to choose staff, rooms or equipment. We’ll review the workflow and confirm support before you start.'],
         ['Should we allow time between appointments?', 'Plan preparation time around your work, such as a 60-minute service followed by 15 minutes to prepare the room. We can review the setup with you.'],
-        ['How much does it cost? Is there a trial?', 'Share sample services, durations and capacity to request pricing and available trial terms. See the booking process before deciding.']
+        ['Can we take a deposit when customers book?', 'Yes. Set a fixed amount, an amount per person, a percentage or the full price. Customers attach a transfer slip on the booking page. Automatic slip checks and online payments depend on your plan.'],
+        ['How much does it cost?', 'It depends on your plan and the features you use. Share sample services, durations and capacity to request pricing and see the system before deciding.']
       ]
     }
   }

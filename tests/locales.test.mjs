@@ -11,12 +11,11 @@ for(const [locale,path,lang,cta] of [['en','en/index.html','en','Get started'],[
   assert.ok(html.includes(cta));
   for(const code of ['en','th','zh'])assert.ok(html.includes(`data-language="${code}"`));
   for(const code of ['en','th','zh-Hans','x-default'])assert.ok(html.includes(`hreflang="${code}"`));
-  if(locale!=='th')assert.equal(copy(html).some(text=>/[ก-๛]/.test(text)),false);
+  if(locale!=='th')assert.equal(copy(html).some(text=>/[ก-๛]/.test(text.replaceAll('฿',''))),false);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);
   for(const [,id]of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id));
   for(const name of ['booking','merchant','success']){
-   assert.ok(html.includes(`/assets/hero-screens-v2/${locale}/${name}.webp`));
    const preview=read(`previews/${locale}/${name}.html`);
    assert.doesNotMatch(preview,/<script\b/);
    if(locale!=='th')assert.equal(copy(preview).some(text=>/[ก-๛]/.test(text.replaceAll('฿',''))),false);

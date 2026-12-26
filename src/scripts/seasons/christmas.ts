@@ -463,10 +463,14 @@ const headingSweep = () => {
 };
 
 export function start() {
+  if (document.querySelector('[data-season-quiet]')) {
+    setupGreeting();
+    return;
+  }
   fairyLights();
   shakeButtons();
   snowCaps();
-  if (!document.querySelector('.bw-hero-live')) return;
+  if (!document.querySelector('.bw-hero-live, .hs-hero')) return;
   setupGreeting();
   restOffscreen();
   headingSweep();
@@ -476,7 +480,7 @@ export function start() {
   pageSnow();
   bandStars();
   const main = document.querySelector<HTMLElement>('#main-content');
-  const hero = document.querySelector<HTMLElement>('.bw-hero-live');
+  const hero = document.querySelector<HTMLElement>('.bw-hero-live, .hs-hero');
   if (main && hero) snow(main, { color: '#8ea8dc', density: 7000, className: 'bwx-snow-top', watch: [hero], height: () => hero.getBoundingClientRect().bottom - main.getBoundingClientRect().top, avoid: () => [...document.querySelectorAll('.bwx-intro-title, .bwx-season-greeting, #top .bw-hero-copy :is(h1, .bw-lead, .bw-hero-description, .bw-actions)')] });
   const contact = document.querySelector<HTMLElement>('#contact');
   if (contact) snow(contact, { color: '#ffffff', density: 4500, className: 'bwx-snow-contact', avoid: () => [...contact.querySelectorAll('.bw-contact-copy > *')] });

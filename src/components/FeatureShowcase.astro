@@ -2,14 +2,16 @@
 import '../styles/feature-showcase.css';
 import keys from '../data/feature-showcase-keys.json';
 import { localeFromPath, translate } from '../i18n';
+interface Props { continued?: boolean; }
+const { continued = false } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const dict = locale === 'th' ? {} : Object.fromEntries((keys as string[]).map(key => [key, translate(key, locale)]).filter(([key, value]) => value !== key));
 ---
-<span id="features" class="bfs-anchor" aria-hidden="true"></span>
-<section class="bfs" id="bfs-showcase" aria-labelledby="bfs-heading">
+{!continued && <span id="features" class="bfs-anchor" aria-hidden="true"></span>}
+<section class:list={['bfs', continued && 'is-continued']} id="bfs-showcase" data-first={continued ? 3 : undefined} aria-labelledby="bfs-heading">
   <div class="bfs-gridbg" aria-hidden="true"></div>
   <div class="bfs-head">
-    <h2 id="bfs-heading"><span>ระบบจองที่ร้านใช้ได้ครบ</span>ตั้งแต่ลูกค้าจองถึงหลังบ้าน</h2>
+    <h2 id="bfs-heading"><span>ระบบจองออนไลน์ที่ร้านใช้ได้ครบ</span>{!continued && 'ตั้งแต่ลูกค้าจองถึงหลังบ้าน'}</h2>
     <p><span class="ph">เลือกดูแต่ละส่วนของ Booking Whale</span></p>
   </div>
   <div class="bfs-wrap">
