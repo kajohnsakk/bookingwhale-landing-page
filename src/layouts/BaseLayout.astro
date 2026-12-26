@@ -39,7 +39,7 @@ const seo = buildSeo(Astro.site, locale, Astro.props);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {isLandingPage&&<link rel="preload" as="image" type="image/avif" href="/assets/home-story/massage-960.avif" imagesrcset="/assets/home-story/massage-640.avif 640w, /assets/home-story/massage-960.avif 960w" imagesizes="(max-width: 999px) 100vw, 56vw" fetchpriority="high" />}
+    {isLandingPage&&<link rel="preload" as="image" type="image/avif" href="/assets/home-story/massage-960.avif" imagesrcset="/assets/home-story/massage-640.avif 640w, /assets/home-story/massage-960.avif 960w" imagesizes="300px" fetchpriority="high" />}
     {locale==='th'&&<><link rel="preload" as="font" type="font/woff2" href={thaiBodyFont} crossorigin="anonymous" /><link rel="preload" as="font" type="font/woff2" href={thaiHeadingFont} crossorigin="anonymous" /></>}
     {locale!=='zh'&&<><link rel="preload" as="font" type="font/woff2" href={latinBodyFont} crossorigin="anonymous" /><link rel="preload" as="font" type="font/woff2" href={latinHeadingFont} crossorigin="anonymous" /></>}
     <style is:inline>

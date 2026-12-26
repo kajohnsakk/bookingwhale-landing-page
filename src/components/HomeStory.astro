@@ -12,19 +12,19 @@ const days = Array.from({ length: 35 }, (_, index) => ({ date: index < 4 ? 28 + 
 const wide = '(max-width: 999px) 100vw, 480px';
 ---
 <section id="top" class="hs-hero" data-scene="900,1900,3100,4000" aria-labelledby="hs-title">
-  <div class="hs-backdrop"><HomePhoto name="home-story/massage" sizes={[640, 960]} width={960} height={640} at="12% 50%" view="(max-width: 999px) 100vw, 56vw" eager /></div>
+  <div class="hs-backdrop" aria-hidden="true"></div>
   <div class="hs-hero-in">
     <div class="hs-copy">
       <SeasonGreeting />
-      <h1 id="hs-title"><span>ระบบจองคิว</span><span>ผ่าน LINE OA</span></h1>
+      <h1 id="hs-title"><span>ระบบจองคิว</span><span class="hs-brand">ผ่าน LINE OA</span></h1>
       <p><span>ลูกค้าเลือกวันและเวลาเองใน LINE</span><span>ร้านเห็นทุกการจองในที่เดียว</span></p>
       <p class="hs-for">สำหรับร้านอาหาร สปา ฟิตเนส คลาสเรียน และธุรกิจให้เช่า</p>
       <div class="hs-actions"><a class="hs-button bw-start-button" href={contact}>เริ่มใช้งาน</a><a class="hs-link" href="#features">ดูขั้นตอนการจอง</a></div>
     </div>
     <div class="hs-stage">
-      <HomePhone label="หน้าจอลูกค้า เลือกเวลา 18:30 แล้วจองสำเร็จ" dark>
+      <HomePhone label="หน้าจอลูกค้า เลือกเวลา 18:30 แล้วจองสำเร็จ" class="hs-front" dark>
         <div class="hs-view hs-pick-view">
-          <picture><source type="image/avif" srcset="/assets/home-story/cover-640.avif 640w" sizes="304px" /><img class="hs-cover" src="/assets/home-story/cover-640.webp" width="640" height="328" alt="" decoding="async" /></picture>
+          <HomePhoto name="home-story/massage" sizes={[640, 960]} width={960} height={640} at="30% 50%" view="300px" eager />
           <span class="hs-back"><Icon name="arrow-left" /></span>
           <div class="hs-sheet">
             <strong class="hs-title">นวดอโรม่า</strong><small>Whale Spa · 60 นาที</small>
@@ -36,6 +36,8 @@ const wide = '(max-width: 999px) 100vw, 480px';
           </div>
           <div class="hs-bar"><div class="hs-cta"><span>ยืนยันการจอง</span><i class="hs-tap"></i></div></div>
         </div>
+      </HomePhone>
+      <HomePhone label="บัตรจองของคุณแพรว เสาร์ 16 ม.ค. เวลา 18:30 ยืนยันแล้ว" class="hs-second">
         <div class="hs-view hs-done">
           <div class="hs-pass">
             <div class="hs-pass-top"><span class="hs-seal"><b>Whale</b><b>Spa</b></span><strong>Whale Spa</strong><small>เสาร์ 16 ม.ค. 2570</small><div><b>18:30</b><i></i><small>1 ชม.</small><i></i><b>19:30</b></div></div>
@@ -90,9 +92,9 @@ const wide = '(max-width: 999px) 100vw, 480px';
   </article>
 
   <article class="hs-chapter hs-dark hs-flip" data-scene="800,1700,2900,3900">
-    <div class="hs-bleed"><HomePhoto name="home-story/host" sizes={[960, 1600, 2200]} width={2200} height={1467} at="50% 30%" view="100vw" /></div>
     <div class="hs-in">
       <div class="hs-media">
+        <HomePhoto name="home-story/host" sizes={[960, 1600]} width={1600} height={1067} at="62% 30%" view={wide} />
         <HomePhone label="ลูกค้าแนบสลิปมัดจำ 500 บาท ระบบตรวจแล้วยืนยันการจอง">
           <div class="hs-view hs-pay">
             <div class="hs-nav"><Icon name="arrow-left" /><b>ชำระเงิน</b></div>

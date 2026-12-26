@@ -7,7 +7,7 @@ test('home photos have accurate width descriptors and the hero preload matches',
   for(const locale of ['en','th','zh']){
     const page=readFileSync(new URL(`../dist/${locale==='th'?'':locale+'/'}index.html`,import.meta.url),'utf8');
     const sources=[...page.matchAll(/<(?:source|img)\b[^>]*srcset="(\/assets\/(?:home-story|contact)\/[^"]+)"[^>]*>/g)];
-    assert.equal(sources.length,21);
+    assert.equal(sources.length,18);
     for(const [,srcset] of sources)for(const candidate of srcset.split(',')){
       const [asset,descriptor]=candidate.trim().split(/\s+/);
       const metadata=await sharp(new URL('../dist'+asset,import.meta.url).pathname).metadata();
@@ -49,7 +49,7 @@ test('home story shows its finished state without JavaScript and loads only the 
   for (const locale of ['en','th','zh']) {
     const page=readFileSync(new URL(`../dist/${locale==='th'?'':locale+'/'}index.html`,import.meta.url),'utf8');
     const photos=[...page.matchAll(/<img\b[^>]*class="hs-photo"[^>]*>/g)].map(([tag])=>tag);
-    assert.equal(photos.length,10);
+    assert.equal(photos.length,9);
     assert.equal(photos.filter(tag=>/loading="eager"/.test(tag)).length,1);
     for(const tag of photos)assert.match(tag,/width="\d+" height="\d+"/);
     assert.equal((page.match(/data-scene="/g)||[]).length,4);
