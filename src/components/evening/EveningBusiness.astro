@@ -3,7 +3,7 @@ import '../../styles/specialist-base.css';
 import '../../styles/specialist-evening.css';
 import Icon from '../Icon.astro';
 import SpecialistText from '../specialist/SpecialistText.astro';
-import EveningPhoto from './EveningPhoto.astro';
+import SpecialistPhoto from '../specialist/SpecialistPhoto.astro';
 import EveningText from './EveningText.astro';
 import { otherBusinessPages, type BusinessSlug } from '../../data/business-pages';
 import { clients } from '../../data/clients';
@@ -23,7 +23,7 @@ const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) cal
 ---
 <div class="sx-page ev-page">
   <section class="ev-hero">
-    <div class="ev-hero-photo" aria-hidden="true"><EveningPhoto photo={photos.hero} sizes="(max-width: 600px) 1230px, 100vw" eager /></div>
+    <div class="ev-hero-photo" aria-hidden="true"><SpecialistPhoto photo={photos.hero} sizes="(max-width: 600px) 1230px, 100vw" eager /></div>
     <div class="ev-hero-inner">
       <div class="ev-hero-copy">
         <h1><SpecialistText line={copy.hero.title} /> <span class="ev-hero-accent"><SpecialistText line={copy.hero.accent} /></span></h1>
@@ -54,7 +54,7 @@ const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) cal
 
     <div class="ev-row">
       <div class="ev-visual">
-        <EveningPhoto photo={photos.rounds} sizes={rowSizes} alt={copy.rounds.photoAlt} />
+        <SpecialistPhoto photo={photos.rounds} sizes={rowSizes} alt={copy.rounds.photoAlt} />
         <span class="ev-photo-label">{ui.photoLabel}</span>
         <p class="sx-sr">{copy.rounds.srText}</p>
         <div class="ev-card ev-float ev-rounds" aria-hidden="true" data-sx-reveal>
@@ -69,7 +69,7 @@ const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) cal
 
     <div class="ev-row ev-row-reverse">
       <div class="ev-visual">
-        <EveningPhoto photo={photos.deposit} sizes={rowSizes} alt={copy.deposit.photoAlt} />
+        <SpecialistPhoto photo={photos.deposit} sizes={rowSizes} alt={copy.deposit.photoAlt} />
         <span class="ev-photo-label">{ui.photoLabel}</span>
         <p class="sx-sr">{copy.deposit.srText}</p>
         <div class="ev-card ev-float ev-deposit" aria-hidden="true" data-sx-reveal>
@@ -93,7 +93,7 @@ const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) cal
 
     <div class="ev-row ev-row-reverse">
       <div class="ev-visual">
-        <EveningPhoto photo={photos.prepare} sizes={rowSizes} alt={copy.prepare.photoAlt} />
+        <SpecialistPhoto photo={photos.prepare} sizes={rowSizes} alt={copy.prepare.photoAlt} />
         <span class="ev-photo-label">{ui.photoLabel}</span>
         <p class="sx-sr">{copy.prepare.srText}</p>
         <div class="ev-card ev-float ev-guest" aria-hidden="true" data-sx-reveal>
@@ -128,7 +128,7 @@ const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) cal
     <h2><SpecialistText line={copy.special.title} /></h2>
     <div class="ev-special-grid">
       <div>
-        <div class="ev-frame"><EveningPhoto photo={photos.menu} sizes="(max-width: 767px) calc(100vw - 40px), 544px" alt={copy.special.menu.photoAlt} /><span class="ev-photo-label">{ui.photoLabel}</span></div>
+        <div class="ev-frame"><SpecialistPhoto photo={photos.menu} sizes="(max-width: 767px) calc(100vw - 40px), 544px" alt={copy.special.menu.photoAlt} /><span class="ev-photo-label">{ui.photoLabel}</span></div>
         <h3>{copy.special.menu.title}</h3>
         <p class="ev-body">{copy.special.menu.body}</p>
       </div>
@@ -159,7 +159,7 @@ const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) cal
       <a class="editorial-button sx-button" href={contactHref}>{copy.hero.cta}<Icon name="arrow-right" /></a>
       <p class="ev-contact">{copy.closing.phone} <a href="tel:0970166045">097-016-6045</a> · <a href="tel:0805956458">080-595-6458</a><br /><a href="mailto:info@bookingwhale.co">info@bookingwhale.co</a></p>
     </div>
-    <div class="ev-closing-photo"><EveningPhoto photo={photos.closing} sizes="(max-width: 1023px) calc(100vw - 40px), 500px" alt={copy.closing.photoAlt} /><span class="ev-photo-label">{ui.photoLabel}</span></div>
+    <div class="ev-closing-photo"><SpecialistPhoto photo={photos.closing} sizes="(max-width: 1023px) calc(100vw - 40px), 500px" alt={copy.closing.photoAlt} /><span class="ev-photo-label">{ui.photoLabel}</span></div>
   </aside>
 
   <aside class="sx-links ev-links">

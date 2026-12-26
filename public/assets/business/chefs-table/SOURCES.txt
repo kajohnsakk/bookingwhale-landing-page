@@ -35,13 +35,13 @@ License: https://www.pexels.com/license/
 Added: 2026-12-26
 Crop: 2400x1255 at 0,300 of the 2400x1600 download
 
-calendar-prep-640 / calendar-prep-1120 (.avif, .webp)
+calendar-prep-640 / calendar-prep-1120 / calendar-prep-1516 (.avif, .webp)
 Photographer: Deane Bayas
 Title: Cozy Modern Restaurant Interior with a Bar
 Source: https://www.pexels.com/photo/cozy-modern-restaurant-interior-with-a-bar-30083614/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 1213x1040 at 900,560 of the 2400x1600 download
+Crop: 1213x1040 at 900,560 of the 2400x1600 download, the 1516 size from the same area of the 3000x2000 download
 
 closing-640 / closing-960 (.avif, .webp)
 Photographer: Gaurav Ranjitkar
