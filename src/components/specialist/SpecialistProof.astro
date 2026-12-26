@@ -1,8 +1,8 @@
 ---
 import SpecialistText from './SpecialistText.astro';
 import type { SpecialistCopy, SpecialistPhoto } from '../../data/specialist/types';
-interface Props { copy: SpecialistCopy['proof']; photo: SpecialistPhoto; avatar: string; photoLabel: string; sampleLabel: string }
-const { copy, photo, avatar, photoLabel, sampleLabel } = Astro.props;
+interface Props { copy: SpecialistCopy['proof']; photo: SpecialistPhoto; photoLabel: string; sampleLabel: string }
+const { copy, photo, photoLabel, sampleLabel } = Astro.props;
 const { card } = copy;
 const srcset = (format: 'avif' | 'webp') => photo.widths.map(width => `${photo.base}-${width}.${format} ${width}w`).join(', ');
 const sizes = '(max-width: 600px) calc(100vw - 42px), 346px';
@@ -27,7 +27,6 @@ const sizes = '(max-width: 600px) calc(100vw - 42px), 346px';
         <div class="sx-proof-card" data-sx-reveal>
           <div class="sx-proof-card-head">{card.heading}</div>
           <div class="sx-proof-card-body">
-            <div class="sx-proof-guest"><img src={avatar} width="56" height="56" alt="" loading="lazy" decoding="async" /><span>{card.name}</span></div>
             <dl class="sx-proof-rows">{card.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
             <div class="sx-proof-extra">
               <p class="sx-proof-extra-heading">{card.extraHeading}</p>

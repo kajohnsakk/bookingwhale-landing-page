@@ -51,28 +51,4 @@ License: https://www.pexels.com/license/
 Added: 2026-12-25
 Crop: 1600x1008 at 0,800 of the 1600x2400 download
 
-guest-prae-128.webp
-Photographer: Ketut Subiyanto
-Title: Young positive Asian woman using smartphone in cafe
-Source: https://www.pexels.com/photo/4350307/
-License: https://www.pexels.com/license/
-Added: 2026-12-26
-Crop: 578x578 at 168,185 of the 867x1300 download, shown with a fictional name
-
-guest-ken-128.webp
-Photographer: Sóc Năng Động
-Title: Thoughtful Man in Casual Denim Shirt Indoors
-Source: https://www.pexels.com/photo/36061625/
-License: https://www.pexels.com/license/
-Added: 2026-12-26
-Crop: 508x508 at 179,335 of the 867x1300 download, shown with a fictional name
-
-guest-mai-128.webp
-Photographer: Thegiansepillo
-Title: Happy Asian woman on balcony
-Source: https://www.pexels.com/photo/5271209/
-License: https://www.pexels.com/license/
-Added: 2026-12-26
-Crop: 647x647 at 104,335 of the 863x1300 download, shown with a fictional name
-
 Resized derivatives without metadata: AVIF at quality 62, WebP at quality 80.

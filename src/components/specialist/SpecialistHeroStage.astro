@@ -59,7 +59,7 @@ const qr = 'M0 0.5h7M9 0.5h1M12 0.5h3M18 0.5h7M0 1.5h1M6 1.5h1M12 1.5h4M18 1.5h1
                 <div class="hx-seating">
                   <div class="hx-heading">{shop.round}</div>
                   <div class="hx-total"><span class="hx-count"><span class="hx-roll"><span><b>{shop.before}</b><b>{shop.after}</b></span></span>/{shop.capacity}</span><span class="hx-unit">{shop.unit}</span><span class="hx-tag hx-free">{free.before}<span class="hx-roll"><span>{free.motion.values.map(value => <b>{value}</b>)}</span></span>{free.after}</span></div>
-                  {shop.guests.map((guest, index) => <div class:list={['hx-guest', { 'hx-new': index === newGuest }]}><span class="hx-avatar">{guest.initial}</span><span class="hx-name"><b>{guest.name}</b><span class="hx-muted">{guest.phone}</span></span><span class="hx-party">{guest.count}</span></div>)}
+                  {shop.guests.map((guest, index) => <div class:list={['hx-guest', { 'hx-new': index === newGuest }]}><span class="hx-name"><b>{guest.name}</b><span class="hx-muted">{guest.phone}</span></span><span class="hx-party">{guest.count}</span></div>)}
                   <div class="hx-lines"><i></i><i></i></div>
                 </div>
               </div>
