@@ -3032,8 +3032,8 @@
     "zh": "19:00 场次"
   },
   "จาก 10 ที่": {
-    "en": "of 10 seats",
-    "zh": "/ 10 席"
+    "en": "of 10",
+    "zh": "/ 10 位"
   },
   "8 จาก 10 ที่": {
     "en": "8 of 10 seats",
@@ -3267,29 +3267,13 @@
     "en": "Booking system",
     "zh": "预订系统"
   },
-  "1.5 ชม.": {
-    "en": "1.5 hr",
-    "zh": "1.5 小时"
-  },
   "การจองของคุณแพรวเข้าร้านทันที": {
     "en": "Praew’s booking reaches the shop right away",
     "zh": "Praew 的预订即时到达店铺"
   },
-  "การ์ดลูกค้า คุณแพรว 2 คน แพ้กุ้ง ฉลองวันครบรอบ": {
-    "en": "Guest card: Praew, 2 guests, shrimp allergy, anniversary",
-    "zh": "顾客卡片：Praew，2 位，对虾过敏，庆祝纪念日"
-  },
   "กำลังตรวจสอบ...": {
     "en": "Checking...",
     "zh": "正在核对..."
-  },
-  "กุ้ง": {
-    "en": "Shrimp",
-    "zh": "虾"
-  },
-  "ครัวต้นมะขาม · 90 นาที": {
-    "en": "Tamarind Kitchen · 90 min",
-    "zh": "Tamarind Kitchen · 90 分钟"
   },
   "ชำระภายใน": {
     "en": "Pay within",
@@ -3311,14 +3295,6 @@
     "en": "View my booking",
     "zh": "查看我的预订"
   },
-  "ต้น": {
-    "en": "Tama",
-    "zh": "Tama"
-  },
-  "มะขาม": {
-    "en": "rind",
-    "zh": "rind"
-  },
   "ม.ค. 2570": {
     "en": "Jan 2027",
     "zh": "2027年1月"
@@ -3338,10 +3314,6 @@
   "ลูกค้าแนบสลิปมัดจำ 500 บาท ระบบตรวจแล้วยืนยันการจอง": {
     "en": "A customer attaches a 500 baht deposit slip, the system checks it and confirms the booking",
     "zh": "顾客上传 500 泰铢订金转账单，系统核对后确认预订"
-  },
-  "วันนี้ 18:30 · 2 คน": {
-    "en": "Today 18:30 · 2 guests",
-    "zh": "今天 18:30 · 2 位"
   },
   "ว่าง 6": {
     "en": "6 left",
@@ -3375,10 +3347,6 @@
     "en": "Booking notice",
     "zh": "预订通知"
   },
-  "แพ้อาหาร": {
-    "en": "Allergy",
-    "zh": "过敏"
-  },
   "แล้วพบกันตามวันและเวลาที่จองไว้": {
     "en": "See you at your booked time",
     "zh": "期待您如约光临"
@@ -3398,5 +3366,73 @@
   "พร": {
     "en": "P",
     "zh": "P"
+  },
+  "สำหรับร้านอาหาร สปา ฟิตเนส คลาสเรียน และธุรกิจให้เช่า": {
+    "en": "For restaurants, spas, gyms, classes and rentals",
+    "zh": "适合餐厅、水疗、健身、课程和租赁商家"
+  },
+  "Whale Spa · 60 นาที": {
+    "en": "Whale Spa · 60 min",
+    "zh": "Whale Spa · 60 分钟"
+  },
+  "นวดไทย": {
+    "en": "Thai massage",
+    "zh": "泰式按摩"
+  },
+  "ประคบสมุนไพร": {
+    "en": "Herbal compress",
+    "zh": "草药热敷"
+  },
+  "ขอห้องคู่": {
+    "en": "Couple room",
+    "zh": "需要双人间"
+  },
+  "จองคลาสได้ที่เมนูด้านล่าง": {
+    "en": "Book a class from the menu below",
+    "zh": "点击下方菜单预订课程"
+  },
+  "จองคลาส": {
+    "en": "Book a class",
+    "zh": "预订课程"
+  },
+  "ตารางคลาส": {
+    "en": "Timetable",
+    "zh": "课程表"
+  },
+  "แผนที่สตูดิโอ": {
+    "en": "Map",
+    "zh": "地图"
+  },
+  "คลาส": {
+    "en": "Class",
+    "zh": "课程"
+  },
+  "พิลาทิส": {
+    "en": "Pilates",
+    "zh": "普拉提"
+  },
+  "ทุกคิวที่เก็บไว้": {
+    "en": "Every slot you hold",
+    "zh": "为顾客保留的时段"
+  },
+  "การ์ดลูกค้า คุณแพรว จองสนาม 1 เวลา 18:30 ขอยืมเสื้อทีม 2 ชุด": {
+    "en": "Customer card: Praew, court 1 at 18:30, 2 team shirts to borrow",
+    "zh": "顾客卡片：Praew，18:30 使用 1 号场，借用 2 件队服"
+  },
+  "วันนี้ 18:30 · สนาม 1": {
+    "en": "Today 18:30 · Court 1",
+    "zh": "今天 18:30 · 1号场"
+  },
+  "ใช้บริการ": {
+    "en": "Visits",
+    "zh": "到访"
+  },
+  "มาแล้ว 4 ครั้ง": {
+    "en": "4 times",
+    "zh": "4 次"
+  },
+  "ขอยืมเสื้อทีม 2 ชุด": {
+    "en": "2 team shirts",
+    "zh": "借 2 件队服"
   }
 }

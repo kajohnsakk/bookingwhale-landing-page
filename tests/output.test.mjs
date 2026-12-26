@@ -14,7 +14,7 @@ test('home photos have accurate width descriptors and the hero preload matches',
       assert.equal(metadata.width,Number(descriptor.slice(0,-1)),asset);
     }
     const preload=page.match(/<link\b[^>]*as="image"[^>]*>/)[0];
-    const hero=sources.find(([tag])=>tag.startsWith('<source')&&tag.includes('/home-story/kitchen'))[0];
+    const hero=sources.find(([tag])=>tag.startsWith('<source')&&tag.includes('/home-story/spa'))[0];
     assert.equal(preload.match(/imagesrcset="([^"]+)"/)[1],hero.match(/srcset="([^"]+)"/)[1]);
     assert.equal(preload.match(/imagesizes="([^"]+)"/)[1],hero.match(/sizes="([^"]+)"/)[1]);
   }
