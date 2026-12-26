@@ -27,7 +27,7 @@ const contactHref = `${prefix}/contact/?business=${slug}`;
     <SpecialistHeroCopy copy={copy.hero} {contactHref} />
     <SpecialistHeroStage copy={copy.heroStage} photo={data.photos.hero} labels={ui} />
   </div>
-  <SpecialistProof copy={copy.proof} photo={data.photos.proof} avatar={data.avatar} photoLabel={ui.photoLabel} sampleLabel={ui.sampleLabel} />
+  <SpecialistProof copy={copy.proof} photo={data.photos.proof} photoLabel={ui.photoLabel} sampleLabel={ui.sampleLabel} />
   <SpecialistTimeline copy={copy.timeline} readMore={ui.readMore} />
   <SpecialistExamples copy={copy.examples} photos={data.photos.examples} sampleLabel={ui.sampleLabel} seeSetup={ui.seeSetup} labels={ui} />
   <SpecialistCost copy={copy.cost} cost={data.cost} {locale} cta={copy.hero.cta} {contactHref} />
