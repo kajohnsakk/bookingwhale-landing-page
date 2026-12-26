@@ -37,7 +37,7 @@
 .sx-page .sx-timeline-list{margin:0;padding:0;list-style:none}
 .sx-timeline-stop{position:relative;padding-top:14px;border-top:1px solid var(--sx-line)}
 .sx-timeline-active{border-top-color:var(--sx-ink);box-shadow:inset 0 1px 0 var(--sx-ink)}
-.sx-timeline-when{display:block;font-family:Anuphan,"Plus Jakarta Sans",sans-serif;font-size:32px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--sx-muted)}
+.sx-timeline-when{display:block;font-family:IBM Plex Sans Thai,"IBM Plex Sans Thai",sans-serif;font-size:32px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--sx-muted)}
 .sx-timeline-active .sx-timeline-when{color:var(--sx-ink)}
 .bw-editorial-page .sx-timeline h3{margin-top:4px;text-wrap:pretty}
 .sx-page .sx-timeline-line{margin-top:4px;color:var(--sx-muted);text-wrap:pretty}
@@ -49,7 +49,7 @@
 .sx-timeline-stop details[open] .sx-timeline-toggle::after{display:none}
 .sx-timeline-more{padding-bottom:20px}
 .sx-page .sx-timeline-more p{margin-top:8px;line-height:1.65;color:var(--sx-muted);text-wrap:pretty}
-.bw-editorial-page .sx-timeline h4{margin:14px 0 0;font-family:Anuphan,"Plus Jakarta Sans",sans-serif;letter-spacing:-.025em;font-size:16px;font-weight:600;line-height:1.6}
+.bw-editorial-page .sx-timeline h4{margin:14px 0 0;font-family:IBM Plex Sans Thai,"IBM Plex Sans Thai",sans-serif;letter-spacing:-.025em;font-size:16px;font-weight:600;line-height:1.6}
 .sx-page .sx-timeline-plan{margin-top:48px;line-height:1.6}
 .sx-page .sx-timeline-mock{margin-top:6px;line-height:1.6}
 .sx-page :is(.is-wait,.is-run,.is-paused) .sx-proof-guest{animation:sx-proof-rise .45s var(--sx-ease) .3s both}

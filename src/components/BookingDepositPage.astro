@@ -152,24 +152,17 @@ const qr = cells.map((on, i) => on ? `M${i % size} ${Math.floor(i / size)}h1v1h-
     <section class="dep-section" aria-labelledby="dep-examples">
       <h2 id="dep-examples">{text.examplesTitle}</h2>
       <div class="dep-examples">
-        <a href={`${prefix}/businesses/food-beverage/`}>
-          <div class="dep-scene dep-omakase" aria-hidden="true"><div class="dep-counter">{[0, 1, 2, 3, 4, 5, 6, 7].map(seat => <i class:list={[seat > 1 && seat < 6 && 'dep-plate']}></i>)}</div><div class="dep-seats">{[0, 1, 2, 3, 4, 5, 6, 7].map(seat => <i class:list={[seat > 1 && seat < 6 && 'dep-on']}></i>)}</div><p><span>{ui.perHead}</span><b>{money(500)}</b></p></div>
-          <h3>{text.examples.omakase}<Icon name="arrow-right" /></h3>
-        </a>
-        <a href={`${prefix}/businesses/fitness-sports/`}>
-          <div class="dep-scene dep-class" aria-hidden="true"><div class="dep-mats">{Array.from({ length: 10 }, (_, mat) => <i class:list={[mat < 7 && 'dep-on']}>{mat < 7 && <Icon name="check" />}</i>)}</div><p><span>{ui.paidFull}</span><b>{money(450)}</b></p></div>
-          <h3>{text.examples.group}<Icon name="arrow-right" /></h3>
-        </a>
-        <a href={`${prefix}/businesses/fitness-sports/`}>
-          <div class="dep-scene dep-court" aria-hidden="true"><svg viewBox="0 0 268 122" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1h266v120H1zM1 10h266M1 112h266M15 1v120M253 1v120M94 1v120M174 1v120M15 61h79M174 61h79" /><path d="M134-6v134" stroke-width="3" /></svg><p><span>{ui.perCourt}</span><b>{money(300)}</b></p></div>
-          <h3>{text.examples.court}<Icon name="arrow-right" /></h3>
-        </a>
+        {[
+          { href: 'omakase', name: text.examples.omakase, unit: ui.perHead, value: 500 },
+          { href: 'fitness-sports', name: text.examples.group, unit: ui.paidFull, value: 450 },
+          { href: 'fitness-sports', name: text.examples.court, unit: ui.perCourt, value: 300 },
+        ].map(item => <a href={`${prefix}/businesses/${item.href}/`}><span>{item.unit}</span><strong>{money(item.value)}</strong><h3>{item.name}<Icon name="arrow-right" /></h3></a>)}
       </div>
     </section>
 
     <section class="dep-section dep-faq" aria-labelledby="dep-faq">
       <h2 id="dep-faq">{text.faqTitle}</h2>
-      <div class="restaurant-faq dep-faq-list"><div>{text.faqs.map(([question, answer], i) => <details open={i === 0}><summary>{question}</summary><p>{answer}</p></details>)}</div></div>
+      <div class="restaurant-faq dep-faq-list"><div>{text.faqs.map(([question, answer], i) => <details open={i === 0}><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div></div>
       <a class="editorial-button" href={`${prefix}/contact/`}>{text.cta}<Icon name="arrow-right" /></a>
     </section>
     {articles.length > 0 && <nav class="dep-reading" aria-label={text.reading}>{articles.map(post => <a href={`/blog/${post.id}/`}>{post.data.title}<Icon name="arrow-right" /></a>)}</nav>}

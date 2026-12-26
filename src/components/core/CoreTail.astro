@@ -1,0 +1,39 @@
+---
+import Icon from '../Icon.astro';
+import BookingDepositLink from '../BookingDepositLink.astro';
+import SpecialistText from '../specialist/SpecialistText.astro';
+import SpecialistCost from '../specialist/SpecialistCost.astro';
+import { businessSales } from '../../data/business-sales';
+import { businessPages, otherBusinessPages, type CoreSlug } from '../../data/business-pages';
+import { coreShared, phrases, type CoreLocale } from '../../data/core-pages';
+interface Props { slug: CoreSlug; locale: CoreLocale; cta: string; cost: { title: string; body: string; unit: string }; faqTitle: string; closing: { title: string; body: string; alt: string }; photo: { src: string; srcset?: string; width: number; height: number }; article?: string }
+const { slug, locale, cta, cost, faqTitle, closing, photo, article } = Astro.props;
+const base = locale === 'zh' ? 'th' : locale;
+const prefix = locale === 'th' ? '' : `/${locale}`;
+const contact = `${prefix}/contact/?business=${slug}`;
+const shared = coreShared[locale];
+const sales = businessSales[slug][base];
+const defaults = {
+  'food-beverage': { bookings: 120, minutes: 6, hourlyCost: 100, missed: 4, value: 1200 },
+  'fitness-sports': { bookings: 160, minutes: 4, hourlyCost: 100, missed: 6, value: 350 },
+  services: { bookings: 100, minutes: 6, hourlyCost: 150, missed: 4, value: 800 },
+}[slug];
+---
+<SpecialistCost copy={{ ...cost, title: phrases(cost.title, locale) }} cost={defaults} {locale} {cta} contactHref={contact} />
+<section class="cb-launch" id="business-launch">
+  <h2><SpecialistText line={locale === 'th' ? phrases(sales.launchTitle, locale) : sales.launchTitle} /></h2>
+  <ol>{sales.launch.map(([title, body], index) => <li><span aria-hidden="true">{index + 1}</span><h3>{title}</h3><p>{body}</p></li>)}</ol>
+</section>
+<section class="cb-faq" id="business-questions">
+  <h2><SpecialistText line={phrases(faqTitle, locale)} /></h2>
+  <div>{sales.faqs.map(([question, answer, feature], index) => <details open={index === 0}><summary>{question}<Icon name="plus" /></summary><p>{answer}</p>{feature === 'booking-deposit' && <BookingDepositLink />}</details>)}</div>
+</section>
+<aside class="cb-closing">
+  <div class="cb-closing-copy"><h2><SpecialistText line={phrases(closing.title, locale)} /></h2><p>{closing.body}</p><a class="editorial-button cb-button" href={contact}>{cta}<Icon name="arrow-right" /></a><p class="cb-contact">{shared.call} <a href="tel:0970166045">097-016-6045</a> · <a href="tel:0805956458">080-595-6458</a></p></div>
+  <img src={photo.src} srcset={photo.srcset} sizes="(max-width:767px) 100vw, 50vw" width={photo.width} height={photo.height} alt={closing.alt} loading="lazy" decoding="async" />
+</aside>
+<nav class="cb-links" aria-label={shared.other}>
+  <div><h2>{shared.other}</h2><ul>{otherBusinessPages(slug).map(page => <li><a href={`${prefix}/businesses/${page.slug}/`}>{page[base].name}</a></li>)}</ul></div>
+  <div><h2>{shared.reading}</h2><ul><li><a href="/blog/line-oa-booking-guide/" lang="th" hreflang="th">{shared.guide}</a></li>{article && <li><a href={`/blog/${businessPages[slug].article}/`} lang="th" hreflang="th">{article}</a></li>}</ul></div>
+</nav>
+<p class="sx-note cb-note">{shared.note}</p>

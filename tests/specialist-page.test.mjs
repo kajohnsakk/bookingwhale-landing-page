@@ -152,11 +152,11 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
 
 for (const { slug } of businessSlugs.filter(item => item.tier === 'main')) {
   for (const [locale, prefix] of locales) {
-    test(`${locale} ${slug} has no specialist classes or styles`, () => {
+    test(`${locale} ${slug} does not reuse the specialist hero or examples layout`, () => {
       const document = parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8'));
       const classes = findAll(document, node => attribute(node, 'class')).flatMap(node => attribute(node, 'class').split(/\s+/));
-      assert.deepEqual(classes.filter(name => /^(?:sx|hx|sf)-/.test(name)), []);
-      assert.doesNotMatch(byTag(document, 'style').map(textOf).join('\n'), /\.(?:sx|hx|sf)-/);
+      assert.deepEqual(classes.filter(name => /^(?:hx|sf)-/.test(name)), []);
+      assert.doesNotMatch(byTag(document, 'style').map(textOf).join('\n'), /\.(?:hx|sf)-/);
     });
   }
 }

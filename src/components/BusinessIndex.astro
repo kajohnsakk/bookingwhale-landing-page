@@ -1,11 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import ContentLayout from '../layouts/ContentLayout.astro';
-import BusinessMotion from './BusinessMotion.astro';
-import '../styles/restaurant-business.css';
-import '../styles/business-detail.css';
-import '../styles/business-layouts.css';
-import {businessPageList,type BusinessCategory} from '../data/business-pages';
+import SpecialistPhoto from './specialist/SpecialistPhoto.astro';
+import '../styles/business-index.css';
+import {businessPageList,type SpecialistSlug} from '../data/business-pages';
 interface Props { locale?: 'th' | 'en' | 'zh' }
 const {locale='th'}=Astro.props;
 const th=locale!=='en';
@@ -13,23 +11,31 @@ const prefix=locale==='th'?'':`/${locale}`;
 const title=th?'ระบบจองออนไลน์ผ่าน LINE OA แยกตามประเภทธุรกิจ':'Online booking systems by business type with LINE OA';
 const description=th?'เลือกรูปแบบการจองสำหรับร้านอาหาร ฟิตเนส กีฬา และบริการนัดหมาย ดูตัวอย่าง วิธีเตรียมธุรกิจ และคำถามก่อนเริ่มใช้ Booking Whale':'Explore restaurant, fitness, sports and service appointment bookings through LINE OA. See examples, preparation steps and FAQs for your business.';
 const cards=businessPageList.filter(page=>page.tier==='main').map(page=>({slug:page.slug,...page.card!,...page.card![locale==='zh'?'th':locale]}));
-const categories:[BusinessCategory,string][]=[['dining',th?'ร้านอาหาร':'Restaurants'],['nightlife',th?'บาร์และกลางคืน':'Bars & nightlife'],['cafe',th?'คาเฟ่และของว่าง':'Cafés & snacks']];
-const specialists=categories.map(([category,label])=>({label,pages:businessPageList.filter(page=>page.tier==='specialist'&&page.category===category)})).filter(group=>group.pages.length);
+const specialists=businessPageList.filter(page=>page.tier==='specialist');
+const photo=(base:string,widths:number[],width:number,height:number,position='50% 50%')=>({base:`/assets/business/${base}`,widths,width,height,position});
+const photos:Record<SpecialistSlug,ReturnType<typeof photo>>={
+  omakase:photo('omakase/chef',[640,960],960,1200,'50% 34%'),
+  'chefs-table':photo('chefs-table/chef-pass',[960,1920],1920,1080),
+  'fine-dining':photo('fine-dining/dining-room',[640,1120],1120,747),
+  'hotel-restaurant':photo('hotel-restaurant/breakfast',[640,1200],1200,800),
+  'nightclub-pub':photo('nightclub-pub/live-band',[640,960],960,502),
+};
 ---
 <ContentLayout title={`${title} | Booking Whale`} {description} {locale} breadcrumb={[{name:th?'สำหรับธุรกิจ':'For businesses',path:prefix+'/businesses/'}]}>
-  <div class="restaurant-page business-index-page">
-    <header class="business-index-intro">
-      <div><span class="editorial-kicker">Booking Whale · LINE OA</span><h1>{th?'ระบบจองออนไลน์':'Online booking system.'}<span>{th?'ตามประเภทธุรกิจ':'Prepare for the day ahead.'}</span></h1></div>
-      <div class="business-index-lead"><p>{th?'ร้านอาหาร ฟิตเนส หรืองานบริการ ลูกค้าเลือกเวลาจากรอบที่คุณเปิดรับ คุณเห็นรายการล่วงหน้าและเตรียมทีมได้ง่ายขึ้น':'Tables, classes and appointments. Customers choose from the times you offer, while you see bookings ahead and prepare your team.'}</p><a class="editorial-button" href="#business-options">{th?'เลือกรูปแบบของคุณ':'Find your booking setup'}<Icon name="arrow-down" /></a></div>
+  <div class="bi-page">
+    <header class="bi-hero">
+      <h1>{th?'ระบบจองออนไลน์':'Online booking system.'}<span>{th?'ตามประเภทธุรกิจ':'Prepare for the day ahead.'}</span></h1>
+      <p>{th?'ร้านอาหาร ฟิตเนส หรืองานบริการ ลูกค้าเลือกเวลาจากรอบที่คุณเปิดรับ คุณเห็นรายการล่วงหน้าและเตรียมทีมได้ง่ายขึ้น':'Tables, classes and appointments. Customers choose from the times you offer, while you see bookings ahead and prepare your team.'}</p>
     </header>
-    <div class="business-index-grid" id="business-options">{cards.map((card,i)=><article class="business-index-card">
-      <a class="business-index-image" href={`${prefix}/businesses/${card.slug}/`} aria-label={card.title} tabindex="-1"><img src={card.responsive?card.photo+'-640.webp':card.photo+'.webp'} srcset={card.responsive?`${card.photo}-640.webp 640w, ${card.photo}-1200.webp 1200w`:undefined} sizes="(max-width:767px) calc(100vw - 40px), (max-width:1023px) 50vw, 33vw" width={card.width} height={card.height} alt={card.alt} loading={i===0?'eager':'lazy'} decoding="async" /></a>
-      <div class="business-index-card-copy"><span class="business-index-unit">{card.unit}</span><h2>{card.title}</h2><p>{card.body}</p><span class="business-index-examples">{card.examples}</span><a class="business-index-link" href={`${prefix}/businesses/${card.slug}/`}>{th?'ดูรูปแบบการจอง':'Explore booking options'}<Icon name="arrow-right" /></a></div>
-    </article>)}</div>{specialists.length>0&&<section class="business-specialists" aria-labelledby="business-specialists-title">
-      <h2 id="business-specialists-title">{th?'เจาะลึกตามรูปแบบร้าน':'Explore by restaurant style'}</h2>
-      {specialists.map(group=><div class="business-specialists-group"><span class="business-index-unit">{group.label}</span><ul>{group.pages.map(page=><li><a href={`${prefix}/businesses/${page.slug}/`}>{page[locale==='zh'?'th':locale].name}<Icon name="arrow-right" /></a></li>)}</ul></div>)}
-    </section>}
-    <aside class="restaurant-contact"><div><h2>{th?'ยังไม่เจอรูปแบบของคุณ?':'Have a different workflow?'}</h2><p>{th?'เล่าว่าธุรกิจรับจองอย่างไร เราช่วยดูรูปแบบและยืนยันส่วนที่รองรับก่อนเริ่มใช้':'Tell us how your business takes bookings. We’ll review the workflow and confirm what is supported before you start.'}</p></div><a class="editorial-button" href={prefix+'/contact/'}>{th?'ขอดูระบบสำหรับธุรกิจคุณ':'Request a business demo'}<Icon name="arrow-right" /></a></aside>
+    <div class="bi-main" id="business-options">{cards.map((card,i)=><article class="business-index-card">
+      <img src={card.responsive?card.photo+'-1200.webp':card.photo+'.webp'} srcset={card.responsive?`${card.photo}-640.webp 640w, ${card.photo}-1200.webp 1200w`:undefined} sizes="(max-width:767px) calc(100vw - 48px), 50vw" width={card.width} height={card.height} alt={card.alt} loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':undefined} decoding="async" />
+      <h2><a href={`${prefix}/businesses/${card.slug}/`}>{card.title}<Icon name="arrow-right" /></a></h2><p>{card.body}</p>
+    </article>)}</div>
+    <section class="business-specialists" aria-labelledby="business-specialists-title" data-hb>
+      <div class="bi-head"><h2 id="business-specialists-title">{th?'เจาะลึกตามรูปแบบร้าน':'Explore by restaurant style'}</h2><div class="bi-nav"><button type="button" data-step="-1" aria-label={th?'ก่อนหน้า':'Previous'} aria-controls="business-styles" disabled><Icon name="arrow-right" /></button><button type="button" data-step="1" aria-label={th?'ถัดไป':'Next'} aria-controls="business-styles"><Icon name="arrow-right" /></button></div></div>
+      <div id="business-styles" class="hb-rail bi-rail" tabindex="0" role="region" aria-labelledby="business-specialists-title">{specialists.map(page=><article><SpecialistPhoto photo={photos[page.slug as SpecialistSlug]} sizes="(max-width:599px) 78vw, 400px" /><h3><a href={`${prefix}/businesses/${page.slug}/`}>{page[locale==='zh'?'th':locale].name}</a></h3></article>)}</div>
+    </section>
+    <aside class="bi-contact"><h2>{th?'ยังไม่เจอรูปแบบของคุณ?':'Have a different workflow?'}</h2><div><p>{th?'เล่าว่าธุรกิจรับจองอย่างไร เราช่วยดูรูปแบบและยืนยันส่วนที่รองรับก่อนเริ่มใช้':'Tell us how your business takes bookings. We’ll review the workflow and confirm what is supported before you start.'}</p><a class="editorial-button" href={prefix+'/contact/'}>{th?'ขอดูระบบสำหรับธุรกิจคุณ':'Request a business demo'}<Icon name="arrow-right" /></a></div></aside>
   </div>
-  <BusinessMotion />
+  <script>import '../scripts/photo-rail';</script>
 </ContentLayout>

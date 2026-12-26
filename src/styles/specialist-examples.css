@@ -1,4 +1,4 @@
-.sf-examples{--sf-blue:#0747ff;--sf-ink:#1d1d1f;--sf-muted:#6e6e73;--sf-line:#e6e7ec;--sf-soft:#eceef2;--sf-bleed:40px;position:relative}
+.sf-examples{--sf-blue:#0747ff;--sf-ink:#1d1d1f;--sf-muted:#6e6e73;--sf-line:#e6e7ec;--sf-soft:#eceef2;--sf-bleed:var(--edge);position:relative}
 .sf-grid{position:absolute;inset:0 calc(var(--sf-bleed)*-1);overflow:hidden;pointer-events:none}
 .sf-grid::before{content:"";position:absolute;left:50%;top:330px;width:1524px;height:807px;margin-left:-762px;background-image:linear-gradient(#eceef4 1px,transparent 1px),linear-gradient(90deg,#eceef4 1px,transparent 1px);background-size:204px 79px;background-position:-26px 38px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 35%,transparent 100%)}
 .sf-head{position:relative;max-width:760px;margin-inline:auto;text-align:center}
@@ -48,7 +48,6 @@
 }
 @media(prefers-reduced-motion:reduce){.sx-page :is(.sf-control,.sf-bar){display:none}}
 @media(scripting:none){.sx-page :is(.sf-control,.sf-about){display:none}}
-@media(min-width:1280px){.sf-examples{--sf-bleed:80px}}
 @media(max-width:1199px){
   .sf-grid::before{top:200px;background-size:120px 60px}
   .sf-stage{--sf-u:calc((100cqw - 26px)/844);--sf-frame-height:460px;--sf-frame-space:12px;left:auto;width:auto;max-width:720px;margin:24px auto 0;container-type:inline-size}
@@ -64,10 +63,8 @@
   .sf-control{display:grid;justify-items:start;width:max-content;margin:10px auto 0}
   .sf-control::before{content:attr(data-pause) "\a" attr(data-resume) "\a" attr(data-replay);height:0;padding-inline:43px 17px;overflow:hidden;visibility:hidden;font-size:14px;line-height:1.6;font-weight:500;white-space:pre}
 }
-@media(max-width:900px){.sf-examples{--sf-bleed:28px}}
 @media(max-width:767px){.sx-page .sf-about:not(:lang(th)){min-height:3.1em}}
 @media(max-width:600px){
-  .sf-examples{--sf-bleed:20px}
   .sx-page .sf-head p{margin-top:12px}
   .sf-stage{--sf-u:min(1.12px,(100cqw - 34px)/268);--sf-frame-height:calc(458*var(--sf-u) + 48px);--sf-frame-space:8px}
   .sf-screen{justify-content:center;padding:calc(21px + 10*var(--sf-u)) 0 0}

@@ -83,5 +83,5 @@ html:lang(zh) #bookingwhale .bw-page p,html:lang(zh) #bookingwhale .bw-ui-window
 #bookingwhale .bw-hero-result-note{display:flex;position:relative;inset:auto;order:4;justify-content:center;padding-top:10px}
 }
 html.bw-js #bookingwhale .bw-flow-chapter:first-child{visibility:visible;opacity:1}
-html:lang(en) #bookingwhale .bw-ui-window{font-family:'Plus Jakarta Sans',sans-serif!important}
+html:lang(en) #bookingwhale .bw-ui-window{font-family:'IBM Plex Sans Thai',sans-serif!important}
 html:lang(zh) #bookingwhale .bw-ui-booking-date small{white-space:normal;line-height:1.35;max-width:5em;margin-inline:auto;text-wrap:balance}

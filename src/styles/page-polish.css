@@ -192,7 +192,7 @@
 #bookingwhale .bw-nav.bw-nav-scrolled{border-color:#e3e9f2;box-shadow:0 8px 28px #2034510b}
 #bookingwhale .bw-nav .bw-brand{display:flex;gap:10px;width:auto;min-width:0}
 #bookingwhale .bw-nav .bw-nav-favicon{width:32px;height:32px}
-#bookingwhale .bw-nav .bw-nav-wordmark{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.6px;color:#202c40;white-space:nowrap}
+#bookingwhale .bw-nav .bw-nav-wordmark{font-family:'IBM Plex Sans Thai',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.6px;color:#202c40;white-space:nowrap}
 #bookingwhale .bw-nav .bw-main-menu{gap:3px;font-size:13px}
 #bookingwhale .bw-nav .bw-main-menu>a{min-height:40px;padding:8px 12px;border-radius:999px;color:#647084;font-weight:500;transform:none}
 #bookingwhale .bw-nav .bw-main-menu>a:hover,#bookingwhale .bw-nav .bw-main-menu>a[aria-current=location]{color:#1a1a1a;background:#eeeeee;box-shadow:none;transform:none}

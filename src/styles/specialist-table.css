@@ -1,4 +1,4 @@
-.ct-page{--ct-gutter:40px;--ct-gap:120px;--ct-body:#555;--ct-radius:28px;-webkit-font-smoothing:antialiased}
+.ct-page{--ct-gutter:var(--edge);--ct-gap:120px;--ct-body:#555;--ct-radius:28px;-webkit-font-smoothing:antialiased}
 .ct-page ul{margin:0;padding:0;list-style:none}
 .ct-page strong{font-weight:600}
 .ct-page picture{display:contents}
@@ -137,7 +137,7 @@
   .bw-editorial-page .ct-page .ct-menus h2{font-size:36px}
 }
 @media(max-width:1023px){
-  .ct-page{--ct-gutter:28px;--ct-gap:96px}
+  .ct-page{--ct-gutter:var(--edge);--ct-gap:96px}
   .bw-editorial-page .ct-page h1{font-size:56px}
   .ct-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding:0 24px 56px}
   .ct-phone-booking{grid-column:1/-1}
@@ -160,7 +160,7 @@
   .ct-closing-copy{padding:80px var(--ct-gutter) 88px}
 }
 @media(max-width:600px){
-  .ct-page{--ct-gutter:20px;--ct-gap:76px;--ct-radius:22px}
+  .ct-page{--ct-gutter:var(--edge);--ct-gap:76px;--ct-radius:22px}
   .ct-hero{padding-top:14px}
   .bw-editorial-page .ct-page h1{font-size:42px}
   .bw-editorial-page .ct-page h2,.bw-editorial-page .ct-page .ct-menus h2{font-size:32px}

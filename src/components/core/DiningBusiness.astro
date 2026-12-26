@@ -1,0 +1,61 @@
+---
+import '../../styles/specialist-base.css';
+import '../../styles/core-business.css';
+import '../../styles/core-dining.css';
+import Icon from '../Icon.astro';
+import SpecialistText from '../specialist/SpecialistText.astro';
+import CoreTail from './CoreTail.astro';
+import { coreShared, phrases, diningCopy, type CoreLocale } from '../../data/core-pages';
+interface Props { locale: CoreLocale }
+const { locale } = Astro.props;
+const copy = diningCopy[locale];
+const { card, walkin, tonight, styles } = copy;
+const prefix = locale === 'th' ? '' : `/${locale}`;
+---
+<div class="sx-page cb-page dn-page">
+  <header class="dn-hero">
+    <h1>{copy.title}<span>{copy.accent}</span></h1>
+    <div class="dn-hero-copy"><p class="cb-lead">{copy.lead}</p><div class="cb-actions"><a class="editorial-button cb-button" href={`${prefix}/contact/?business=food-beverage`}>{copy.cta}<Icon name="arrow-right" /></a><a class="cb-call" href="tel:0970166045">{coreShared[locale].call} 097-016-6045</a></div></div>
+    <div class="dn-stage">
+      <img src="/assets/business/food-beverage/dining-1200.webp" srcset="/assets/business/food-beverage/dining-640.webp 640w, /assets/business/food-beverage/dining-1200.webp 1200w" sizes="(max-width:767px) 100vw, 1240px" width="1200" height="799" alt={copy.heroAlt} fetchpriority="high" decoding="async" />
+      <p class="sx-sr">{card.sr}</p>
+      <div class="cb-card dn-booking" aria-hidden="true" data-sx-reveal>
+        <div class="cb-between"><strong>{card.shop}</strong><span>{card.date}</span></div>
+        <ul>{card.times.map(([time, free], index) => <li class:list={[index === 0 && 'is-full', index === 1 && 'is-picked']}><strong>{time}</strong><span>{free}</span></li>)}</ul>
+        <div class="cb-between"><span>{card.guests}</span><strong>{card.count}</strong></div>
+        <span class="cb-confirm">{card.confirm}</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="dn-walkin" id="business-value">
+    <img src="/assets/business/food-beverage/cafe-1200.webp" srcset="/assets/business/food-beverage/cafe-640.webp 640w, /assets/business/food-beverage/cafe-1200.webp 1200w" sizes="(max-width:767px) 100vw, 480px" width="1200" height="1603" alt={walkin.alt} loading="lazy" decoding="async" />
+    <div>
+      <h2><SpecialistText line={phrases(walkin.title, locale)} /></h2><p class="cb-lead">{walkin.body}</p>
+      <p class="sx-sr">{walkin.sr}</p>
+      <div class="dn-share" aria-hidden="true" data-sx-reveal>
+        <div class="cb-between"><strong>{walkin.card}</strong></div>
+        {walkin.rows.map(([time, share, seats]) => <div class="dn-share-row"><strong>{time}</strong><span class="dn-bar"><i style={`width:${share}%`}></i></span><span>{seats}</span></div>)}
+        <div class="dn-legend"><span>{walkin.legend[0]}</span><span>{walkin.legend[1]}</span></div>
+      </div>
+      <dl class="cb-points">{walkin.points.map(([title, body]) => <div><dt>{title}</dt><dd>{body}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="cb-band dn-tonight">
+    <div class="cb-head"><h2><SpecialistText line={phrases(tonight.title, locale)} /></h2><p class="cb-lead">{tonight.body}</p></div>
+    <p class="sx-sr">{tonight.sr}</p>
+    <div class="dn-board" aria-hidden="true">
+      <p>{tonight.date}</p>
+      <div>{tonight.sittings.map(sitting => <div class="dn-sitting"><div class="dn-sitting-head"><span>{sitting.time}</span><strong>{sitting.count}<small>{sitting.unit}</small></strong></div>{sitting.parties.map(([name, size]) => <div class="cb-between"><span>{name}</span><span>{size}</span></div>)}{sitting.more && <span class="dn-more">{sitting.more}</span>}</div>)}</div>
+    </div>
+  </section>
+
+  <section class="dn-styles" id="business-scenarios">
+    <h2><SpecialistText line={phrases(styles.title, locale)} /></h2>
+    <div>{styles.items.map((item, index) => <article><h3>{item.name}</h3><p>{item.body}</p><div><strong>{item.example}</strong>{index === 2 && <a class="cb-link" href={`${prefix}/businesses/omakase/`}>{styles.link}<Icon name="arrow-right" /></a>}</div></article>)}</div>
+  </section>
+
+  <CoreTail slug="food-beverage" {locale} cta={copy.cta} cost={copy.cost} faqTitle={copy.faq} closing={copy.closing} photo={{ src: '/assets/business/restaurant.webp', width: 960, height: 1440 }} article={copy.article} />
+</div>
+<script>import '../../scripts/specialist-reveal';</script>

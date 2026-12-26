@@ -1,10 +1,12 @@
 ---
 import '../styles/fonts.css';
-import thaiBodyFont from '../assets/fonts/noto-sans-thai-thai-range.woff2?url';
-import thaiHeadingFont from '../assets/fonts/anuphan-thai-range.woff2?url';
-import latinBodyFont from '../assets/fonts/noto-sans-thai-latin-range.woff2?url';
-import latinHeadingFont from '../assets/fonts/anuphan-latin-core.woff2?url';
+import thaiBodyFont from '../assets/fonts/ibm-plex-sans-thai-thai-400.woff2?url';
+import thaiHeadingFont from '../assets/fonts/ibm-plex-sans-thai-thai-600.woff2?url';
+import latinBodyFont from '../assets/fonts/ibm-plex-sans-thai-latin-core-400.woff2?url';
+import latinHeadingFont from '../assets/fonts/ibm-plex-sans-thai-latin-core-600.woff2?url';
 import '../styles/editorial.css';
+import '../styles/site-system.css';
+import '../styles/article-pages.css';
 import { localePath, translate, type Locale } from '../i18n';
 import { buildSeo } from '../seo/metadata';
 import { canonicalPath, languageAlternates } from '../seo/routes.mjs';
@@ -19,7 +21,7 @@ interface Props {
   breadcrumb?: { name: string; path: string }[];
   article?: { title: string; published: Date; modified?: Date; image?: string };
   noindex?: boolean;
-  faq?: [string, string][];
+  faq?: [string, string, string?][];
 }
 const { title: rawTitle, description: rawDescription, locale = 'th', breadcrumb = [], article, noindex = false, faq = [] } = Astro.props;
 const title = translate(rawTitle, locale);
