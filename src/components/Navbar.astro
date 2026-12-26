@@ -2,15 +2,12 @@
 import Icon from "./Icon.astro";
 import "../styles/business-navigation.css";
 import { localeFromPath, localePath, locales, contactPath } from "../i18n";
+import { businessPageList } from "../data/business-pages";
 interface Props { sectionBase?: string; contentPage?: boolean }
 const { sectionBase = '', contentPage = false } = Astro.props;
 const locale=localeFromPath(Astro.url.pathname);
 const businessBase=locale==='th'?'':`/${locale}`;
-const businessLinks=[
-  {slug:'food-beverage',icon:'utensils' as const,label:'ร้านอาหารและเครื่องดื่ม'},
-  {slug:'fitness-sports',icon:'dumbbell' as const,label:'ฟิตเนส & กีฬา'},
-  {slug:'services',icon:'calendar-check' as const,label:'บริการและนัดหมาย'},
-];
+const businessLinks=businessPageList.filter(page=>page.listed).map(page=>({slug:page.slug,icon:page.nav.icon,label:page.nav.label}));
 ---
 <header class="bw-nav">
       <a class="bw-brand" href={`${sectionBase}#top`} aria-label="BookingWhale หน้าแรก"><span class="bw-nav-mark"><img class="bw-nav-favicon" src="/assets/bookingwhale-logo-blue-160.webp" width="40" height="40" alt="" /></span><span class="bw-nav-wordmark">Booking Whale</span></a>

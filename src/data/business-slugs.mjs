@@ -1,0 +1,5 @@
+export const businessSlugs = /** @type {const} */ ([
+  { slug: 'food-beverage', layout: 'restaurant', tier: 'main', listed: true },
+  { slug: 'fitness-sports', layout: 'studio', tier: 'main', listed: true },
+  { slug: 'services', layout: 'appointment', tier: 'main', listed: true },
+]);
