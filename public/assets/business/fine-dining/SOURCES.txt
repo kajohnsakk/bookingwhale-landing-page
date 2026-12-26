@@ -33,7 +33,7 @@ Title: People Eating Salad at Round Table
 Source: https://www.pexels.com/photo/people-eating-salad-at-round-table-25809280/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 1520x795 at 480,645 of the 2400x1600 download
+Crop: 1955x1022 at 1970,1953 of the 6720x4480 download
 
 special-night-640 / special-night-960 (.avif, .webp)
 Photographer: Ron Lach
