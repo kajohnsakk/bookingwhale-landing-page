@@ -148,3 +148,8 @@ html #bookingwhale #main-content#main-content .hl-belt ul[aria-hidden]{display:n
 @media(max-width:379px){
 html:lang(en) #bookingwhale #main-content#main-content .hl-copy h1{font-size:clamp(30px,10vw,36px)}
 }
+html #bookingwhale #main-content#main-content #business .bw-business-intro,html #bookingwhale #main-content#main-content #business .bw-heading,html #bookingwhale #main-content#main-content #business .bw-business-context{margin-bottom:0}
+html #bookingwhale #main-content#main-content #business .hb-copy h3{font-size:28px;line-height:1.35}
+@media(max-width:599px){
+html #bookingwhale #main-content#main-content #business .hb-copy h3{font-size:23px}
+}
