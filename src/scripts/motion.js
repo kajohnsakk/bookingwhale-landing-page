@@ -624,7 +624,7 @@ import { preserveGettingStartedPosition } from './preserve-how-position';
         if(direction===undefined)return;
         event.preventDefault();moveGallery(direction);
       });
-      if(!reduced&&context.conditions.gallery&&business&&rail&&viewport){
+      if(!reduced&&context.conditions.gallery&&business&&rail&&viewport&&!q('.hl-hero')){
         const distance=galleryDistance;
         const track=business.closest('.bw-business-scroll-track');
         if(track){

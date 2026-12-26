@@ -1,0 +1,25 @@
+---
+import { contactPath, localeFromPath } from '../i18n';
+import { clients } from '../data/clients';
+import Icon from './Icon.astro';
+import HeroScreen from './HeroScreen.astro';
+import SeasonGreeting from './SeasonGreeting.astro';
+const locale = localeFromPath(Astro.url.pathname);
+---
+<section id="top" class="hl-hero" data-season-quiet>
+  <div class="hl-copy">
+    <SeasonGreeting />
+    <h1><span>ระบบจองคิว</span> <em>ผ่าน LINE OA</em></h1>
+    <p class="hl-lead"><span>ให้ลูกค้าเลือกวันเวลาผ่าน LINE OA ลดแชทถามเวลาว่าง</span> <span>ดูรายการจองและประวัติลูกค้าในที่เดียว</span></p>
+    <div class="hl-actions"><a class="bw-button bw-primary bw-start-button" href={contactPath(locale)}>เริ่มใช้งาน <span class="bw-start-arrow" aria-hidden="true"><Icon name="arrow-right" class="bw-action-icon" /></span></a><a class="hl-link" href="#features">ดูขั้นตอนการจอง</a></div>
+  </div>
+  <div class="hl-stage bw-hero-live-stage" data-static="true" role="group" aria-label="หน้าจองและบัตรยืนยันการจอง">
+    <div class="hl-tablet"><div class="hl-screen"><HeroScreen screen="merchant" title="หน้าการจอง SPM จากคอมโพเนนต์ระบบจริง" /></div></div>
+    <div class="hl-phone"><span class="hl-status" aria-hidden="true"><b>9:41</b><i></i></span><div class="hl-screen"><HeroScreen screen="booking" title="ตัวอย่างหน้าจอง Whale Guide จากระบบลูกค้า" /></div></div>
+    <div class="hl-toast"><img src="/assets/line-mark-72.png" width="40" height="40" alt="" /><p><b>Whale Guide</b><span>จองเรียบร้อยแล้ว</span></p></div>
+  </div>
+</section>
+<div class="hl-clients">
+  <p>ร้านที่รับจองผ่านเรา</p>
+  <ul>{clients.map(client => <li><img src={client.avatar} width="48" height="48" alt="" decoding="async" /><span>{client.name}</span></li>)}</ul>
+</div>

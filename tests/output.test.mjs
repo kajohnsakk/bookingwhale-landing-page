@@ -54,7 +54,7 @@ test('hero screens have eager images and embedded fallbacks without waiting for 
     const page=readFileSync(new URL(`../dist/${locale==='th'?'':locale+'/'}index.html`,import.meta.url),'utf8');
     const images=[...page.matchAll(/<img\b[^>]*src="(\/assets\/hero-screens-v2\/[^\"]+)"[^>]*>/g)];
     const eager=images.filter(([tag])=>/loading="eager"/.test(tag));
-    assert.equal(eager.length,3);
+    assert.equal(eager.length,2);
     for(const [tag] of images.filter(([tag])=>!/loading="eager"/.test(tag)))assert.match(tag,/loading="lazy"/);
     for(const [tag,src] of images){
       assert.ok(src.startsWith(`/assets/hero-screens-v2/${locale}/`));
@@ -62,7 +62,7 @@ test('hero screens have eager images and embedded fallbacks without waiting for 
       assert.ok(existsSync(new URL('../dist'+src,import.meta.url)));
     }
     const fallbacks=[...page.matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g)];
-    assert.equal(fallbacks.length,3);
+    assert.equal(fallbacks.length,2);
     assert.ok(fallbacks.reduce((size,[,data])=>size+data.length,0)<15000);
     for(const [,data] of fallbacks){
       const bytes=Buffer.from(data,'base64');
