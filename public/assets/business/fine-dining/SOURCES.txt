@@ -1,0 +1,54 @@
+Fine dining page photography, added 2026-12-26.
+Illustrative stock photographs, not Booking Whale customer endorsements.
+License for every photo: https://www.pexels.com/license/
+Each source page links to the Pexels License.
+
+dining-room-640 / dining-room-1120 (.avif, .webp)
+Photographer: Andrea Piacquadio
+Title: Women Having A Drink Together
+Source: https://www.pexels.com/photo/women-having-a-drink-together-3923433/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1354x1160 at 640,440 of the 2400x1600 download
+
+plating-640 / plating-960 (.avif, .webp)
+Photographer: Airam Dato-on
+Title: Interior of a Banquet Hall
+Source: https://www.pexels.com/photo/interior-of-a-banquet-hall-15189511/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1280x1600 at 700,0 of the 2400x1600 download
+
+arrival-640 / arrival-1120 (.avif, .webp)
+Photographer: Keegan Checks
+Title: Elegant Dining Setup in Cape Town Restaurant
+Source: https://www.pexels.com/photo/elegant-dining-setup-in-cape-town-restaurant-39965654/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1377x1180 at 40,420 of the 2400x1600 download
+
+seasonal-menu-640 / seasonal-menu-960 (.avif, .webp)
+Photographer: Matheus Bertelli
+Title: People Eating Salad at Round Table
+Source: https://www.pexels.com/photo/people-eating-salad-at-round-table-25809280/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 1955x1022 at 1970,1953 of the 6720x4480 download
+
+hero-960 / hero-1920 (.avif, .webp)
+Photographer: Ron Lach
+Title: A Man in Black Suit Serving Foods while Holding a Stainless Tray
+Source: https://www.pexels.com/photo/a-man-in-black-suit-serving-foods-while-holding-a-stainless-tray-8921574/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: none, the full 2400x1600 download
+
+closing-640 / closing-960 (.avif, .webp)
+Photographer: Faheem Ahamad
+Title: Elegant Restaurant Dining Atmosphere with Open Kitchen
+Source: https://www.pexels.com/photo/elegant-restaurant-dining-atmosphere-with-open-kitchen-40495056/
+License: https://www.pexels.com/license/
+Added: 2026-12-26
+Crop: 2400x1512 at 0,88 of the 2400x1600 download
+
+Resized derivatives without metadata: AVIF at quality 50 to 62, WebP at quality 70 to 80.

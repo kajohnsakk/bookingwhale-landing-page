@@ -1,0 +1,7 @@
+---
+import EveningPage from '../../components/evening/EveningPage.astro';
+import { businessPageList, type BusinessSlug } from '../../data/business-pages';
+export function getStaticPaths() { return businessPageList.filter(item => item.layout === 'evening').map(item => ({ params: { evening: item.slug } })); }
+const slug = Astro.params.evening as BusinessSlug;
+---
+<EveningPage slug={slug} />
