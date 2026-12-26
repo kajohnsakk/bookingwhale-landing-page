@@ -43,12 +43,12 @@ License: https://www.pexels.com/license/
 Added: 2026-12-26
 Crop: 2500x1800 at 0,200 of the 3000x2001 download
 
-closing-640 / closing-1120 (.avif, .webp)
+hotel-guest-640 / hotel-guest-1200 (.avif, .webp)
 Photographer: Andrea Musto
 Title: Elegant Breakfast Setting with Woman in Hotel Room
 Source: https://www.pexels.com/photo/elegant-breakfast-setting-with-woman-in-hotel-room-32166845/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 1150x820 at 0,640 of the 3200x2136 download
+Crop: 1290x1385 at 1060,60 of the 3200x2136 download
 
 Resized derivatives without metadata: AVIF at quality 62, WebP at quality 80.

@@ -11,7 +11,7 @@ import type { MealsPageData } from '../../data/meals/types';
 interface Props { slug: BusinessSlug; locale: 'th' | 'en' | 'zh'; data: MealsPageData }
 const { slug, locale, data } = Astro.props;
 const copy = data.copy[locale];
-const { room, avatar, photos } = data;
+const { room, photos } = data;
 const { booking, meals, guests, brunch } = copy;
 const ui = specialistUi[locale];
 const prefix = locale === 'th' ? '' : `/${locale}`;
@@ -58,17 +58,15 @@ const faqColumns = [copy.faq.items.slice(0, half), copy.faq.items.slice(half)];
     <div class="hm-guests-copy">
       <h2><SpecialistText line={guests.title} /></h2>
       <p class="hm-body"><SpecialistText line={guests.body} /></p>
-      <p class="hm-check"><SpecialistText line={guests.check} /></p>
+      <ul>{guests.points.map(([who, what]) => <li><span class="hm-tick"><Icon name="check" /></span><p><strong>{who}</strong> <SpecialistText line={what} /></p></li>)}</ul>
     </div>
-    <p class="sx-sr">{guests.srText}</p>
-    <div class="hm-guest-cards" aria-hidden="true">
-      <div class="hm-card hm-guest" data-sx-reveal>
-        <div class="hm-person"><img src={avatar} width="52" height="52" alt="" loading="lazy" decoding="async" /><div><strong>{guests.staying.name}</strong><span class="hm-small">{guests.staying.detail}</span></div></div>
-        <span class="hm-small">{guests.label}</span><strong class="hm-room">{room}</strong>
-      </div>
-      <div class="hm-card hm-guest hm-guest-visitor" data-sx-reveal>
-        <div class="hm-person"><span class="hm-initial">{guests.visitor.initial}</span><div><strong>{guests.visitor.name}</strong><span class="hm-small">{guests.visitor.detail}</span></div></div>
-        <span class="hm-small">{guests.label}</span><strong class="hm-room hm-room-empty">{guests.visitor.empty}</strong>
+    <div class="hm-guest" data-sx-reveal>
+      <div class="hm-guest-photo"><SpecialistPhoto photo={photos.guest} sizes="(max-width: 767px) calc(100vw - 40px), 540px" alt={guests.photoAlt} /><span class="hm-photo-label">{ui.photoLabel}</span></div>
+      <p class="sx-sr">{guests.srText}</p>
+      <div class="hm-card hm-guest-card" aria-hidden="true">
+        <strong class="hm-guest-name">{guests.card.name}</strong>
+        <span class="hm-guest-detail"><SpecialistText line={guests.card.detail} /></span>
+        <span class="hm-guest-room">{guests.card.room}</span>
       </div>
     </div>
   </section>
@@ -97,10 +95,11 @@ const faqColumns = [copy.faq.items.slice(0, half), copy.faq.items.slice(half)];
   </section>
 
   <aside class="sx-closing hm-closing">
-    <div class="hm-closing-photo"><SpecialistPhoto photo={photos.closing} sizes="(max-width: 767px) calc(100vw - 40px), 480px" alt={copy.closing.photoAlt} /><span class="hm-photo-label">{ui.photoLabel}</span></div>
     <div class="hm-closing-copy">
       <h2><SpecialistText line={copy.closing.title} /></h2>
       <p class="hm-body"><SpecialistText line={copy.closing.body} /></p>
+    </div>
+    <div class="hm-closing-actions">
       <a class="editorial-button hm-button" href={contactHref}>{copy.hero.cta}<Icon name="arrow-right" /></a>
       <p class="hm-contact">{copy.hero.call} <a href="tel:0970166045">097-016-6045</a> · <a href="tel:0805956458">080-595-6458</a><br /><a href="mailto:info@bookingwhale.co">info@bookingwhale.co</a></p>
     </div>

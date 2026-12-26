@@ -6,15 +6,14 @@ export type MealsCopy = {
   booking: { shop: string; date: string; meals: [string, string, string][]; guests: [string, string]; room: string; confirm: string };
   clients: { title: string; places: Record<string, string> };
   meals: Titled & { items: { name: string; time: string; booked: string; photoAlt: string }[]; channels: string; channelsBody: string; link: string };
-  guests: Titled & { check: Line; srText: string; label: string; staying: { name: string; detail: string }; visitor: { name: string; initial: string; detail: string; empty: string } };
+  guests: Titled & { points: [string, Line][]; photoAlt: string; srText: string; card: { name: string; detail: Line; room: string } };
   brunch: { title: Line; points: [string, Line][]; photoAlt: string; srText: string; card: { title: string; date: string; rounds: [string, string][] }; link: string };
   note: string;
   faq: { title: Line; items: [string, string][] };
-  closing: Titled & { photoAlt: string };
+  closing: Titled;
 };
 export type MealsPageData = {
-  photos: { hero: SpecialistPhoto; meals: SpecialistPhoto[]; brunch: SpecialistPhoto; closing: SpecialistPhoto };
+  photos: { hero: SpecialistPhoto; meals: SpecialistPhoto[]; guest: SpecialistPhoto; brunch: SpecialistPhoto };
   room: string;
-  avatar: string;
   copy: { th: MealsCopy; en: MealsCopy; zh: MealsCopy };
 };
