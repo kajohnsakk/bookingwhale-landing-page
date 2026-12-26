@@ -6,6 +6,7 @@ import '../styles/business-scenario.css';
 interface Props {slug: keyof typeof businessUseCases; locale: 'th'|'en'|'zh'}
 const {slug,locale}=Astro.props;
 const th=locale!=='en';
+const prefix=locale==='th'?'':`/${locale}`;
 const text=businessUseCases[slug][locale === 'zh' ? 'th' : locale];
 const dining=slug==='food-beverage';
 const studio=slug==='fitness-sports';
@@ -34,7 +35,7 @@ const serviceRows=[
   <div class="scenario-panels">{text.cases.map((item,i)=>{
     const photo=businessPhotos[slug][i];
     return <article class="scenario-panel" id={`scenario-${slug}-${i}`} data-scenario-panel={i} hidden={i!==0} aria-labelledby={`scenario-title-${slug}-${i}`}>
-      <div class="scenario-story"><img class="scenario-photo" src={photo.src} width={photo.width} height={photo.height} style={`object-position:${photo.position}`} alt={photo[locale === 'zh' ? 'th' : locale]} loading="lazy" decoding="async" /><div class="scenario-story-copy"><h3 id={`scenario-title-${slug}-${i}`}>{item.title}</h3><p>{item.context}</p><p class="scenario-setup">{item.setup}</p></div></div>
+      <div class="scenario-story"><img class="scenario-photo" src={photo.src} width={photo.width} height={photo.height} style={`object-position:${photo.position}`} alt={photo[locale === 'zh' ? 'th' : locale]} loading="lazy" decoding="async" /><div class="scenario-story-copy"><h3 id={`scenario-title-${slug}-${i}`}>{item.title}</h3><p>{item.context}</p><p class="scenario-setup">{item.setup}</p>{item.link&&<a class="scenario-link" href={`${prefix}/businesses/${item.link.slug}/`}>{item.link.label}<Icon name="arrow-right" /></a>}</div></div>
       <div class="scenario-stage">
         <div class:list={['scenario-board',dining?'scenario-arrivals':studio?'scenario-classes':'scenario-agenda']}>
           <div class="scenario-board-heading"><div>{!studio&&<span>{th?'มุมมองของเจ้าของธุรกิจ':'From the owner’s perspective'}</span>}<h4>{dining?(th?'เตรียมรับลูกค้าจากรายการจอง':'Plan service from your reservations'):studio?classNames[i]:(th?'วางวันทำงานจากเวลานัด':'Plan your day around appointments')}</h4></div><Icon name={dining?'calendar-days':studio?'users':'clock'} /></div>

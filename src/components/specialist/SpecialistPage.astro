@@ -1,0 +1,16 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import SpecialistBusiness from './SpecialistBusiness.astro';
+import { businessPages, type BusinessSlug } from '../../data/business-pages';
+import { specialistPages } from '../../data/specialist';
+interface Props { slug: BusinessSlug; locale?: 'th' | 'en' | 'zh' }
+const { slug, locale = 'th' } = Astro.props;
+const data = specialistPages[slug];
+if (!data) throw new Error(`Missing specialist page data: ${slug}`);
+const page = businessPages[slug][locale === 'zh' ? 'th' : locale];
+const prefix = locale === 'th' ? '' : `/${locale}`;
+const breadcrumb = [{ name: locale === 'en' ? 'For businesses' : 'สำหรับธุรกิจ', path: `${prefix}/businesses/` }, { name: page.name, path: `${prefix}/businesses/${slug}/` }];
+---
+<ContentLayout title={`${page.title} | Booking Whale`} description={page.description} {locale} {breadcrumb} faq={data.copy[locale].faq.items}>
+  <SpecialistBusiness {slug} {locale} {data} />
+</ContentLayout>

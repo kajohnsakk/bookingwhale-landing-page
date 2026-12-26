@@ -48,6 +48,11 @@
   document.addEventListener('bw:cookie-consent', sync);
   sync();
 
+  const requestedSegment = location.pathname.match(/^\/(?:en\/|zh\/)?businesses\/([a-z0-9-]+)\/?$/)?.[1]
+    ?? (/^\/(?:en\/|zh\/)?contact\/?$/.test(location.pathname) ? new URLSearchParams(location.search).get('business') : null);
+  const segment = Array.isArray(window.bwBusinessSegments) && window.bwBusinessSegments.includes(requestedSegment) ? requestedSegment : null;
+  const segmentDetails = segment ? { business_segment: segment } : {};
+
   const placement = element => {
     if (element.closest('.bw-main-menu')) return 'mobile_menu';
     if (element.closest('header')) return 'navigation';
@@ -69,13 +74,13 @@
     if (!link || event.defaultPrevented) return;
     const url = new URL(link.href);
     if (url.origin === location.origin && /^\/(?:en\/|zh\/)?contact\/?$/.test(url.pathname)) {
-      track('contact_cta_click', link);
+      track('contact_cta_click', link, segmentDetails);
     } else if (url.hostname === 'line.me' && url.pathname === '/R/ti/p/%40337esngk') {
-      track('contact_line_click', link);
+      track('contact_line_click', link, segmentDetails);
     } else if (url.protocol === 'tel:' && ['0970166045', '0805956458'].includes(url.pathname)) {
-      track('contact_phone_click', link, { contact_target: url.pathname === '0970166045' ? 'primary' : 'secondary' });
+      track('contact_phone_click', link, { contact_target: url.pathname === '0970166045' ? 'primary' : 'secondary', ...segmentDetails });
     } else if (url.protocol === 'mailto:' && url.pathname === 'info@bookingwhale.co') {
-      track('contact_email_click', link);
+      track('contact_email_click', link, segmentDetails);
     }
   });
 

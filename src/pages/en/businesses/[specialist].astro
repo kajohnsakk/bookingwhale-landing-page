@@ -1,0 +1,7 @@
+---
+import SpecialistPage from '../../../components/specialist/SpecialistPage.astro';
+import { businessPageList, type BusinessSlug } from '../../../data/business-pages';
+export function getStaticPaths() { return businessPageList.filter(item => item.layout === 'specialist').map(item => ({ params: { specialist: item.slug } })); }
+const slug = Astro.params.specialist as BusinessSlug;
+---
+<SpecialistPage slug={slug} locale="en" />

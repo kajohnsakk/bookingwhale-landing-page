@@ -1,0 +1,69 @@
+---
+import '../../styles/specialist-examples.css';
+import SpecialistText from './SpecialistText.astro';
+import type { SpecialistCopy, SpecialistPageData, SpecialistPhoto } from '../../data/specialist/types';
+interface Props {
+  copy: SpecialistCopy['examples'];
+  photos: SpecialistPageData['photos']['examples'];
+  sampleLabel: string;
+  labels: { pause: string; resume: string; replay: string };
+}
+const { copy, photos, sampleLabel, labels } = Astro.props;
+const srcset = ({ base, widths }: SpecialistPhoto, format: 'avif' | 'webp') => widths.map(width => `${base}-${width}.${format} ${width}w`).join(', ');
+const scenes = copy.items.map((item, index) => ({ ...item, photo: photos[index], first: index === 0 }));
+---
+<section class="sx-section sf-examples" id="business-scenarios">
+  <div class="sf-grid" aria-hidden="true"></div>
+  <div class="sf-head">
+    <h2>{copy.title}</h2>
+    <p><SpecialistText line={copy.body} /></p>
+  </div>
+  <div class="sf-stage">
+    <div class="sf-panel">
+      <div class="sf-tiles" role="group" aria-label={copy.title}>
+        {scenes.map(({ tile, tileJoin, first }) => (
+          <button type="button" class="sf-tile" aria-pressed={first ? 'true' : 'false'} aria-controls="sf-canvas" disabled>
+            <span class="sf-tile-label"><span class="sf-tile-line">{tile[0]}</span><span class="sf-tile-join">{tileJoin}</span><span class="sf-tile-line">{tile[1]}</span></span>
+            <span class="sf-bar"></span>
+          </button>
+        ))}
+      </div>
+      <p class="sf-about" aria-live="off">{scenes.map(({ first }) => <span class:list={['sf-about-item', first && 'is-current']} aria-hidden={first ? 'false' : 'true'}></span>)}</p>
+      <div class="sf-control" data-pause={labels.pause} data-resume={labels.resume} data-replay={labels.replay}>
+        <button type="button" class="sf-play" hidden>
+          <span>{labels.pause}</span>
+          <svg class="sf-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1" /><rect x="13.9" y="5" width="3.6" height="14" rx="1" /></svg>
+          <svg class="sf-icon-resume" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+          <svg class="sf-icon-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" /><path d="M4.5 4.5v3.8h3.8" /></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sf-canvas" id="sf-canvas">
+      <div class="sf-frame"></div>
+      {scenes.map(({ srText, scene, photo, first }) => (
+        <div class:list={['sf-scene', first && 'is-current']} role="img" aria-label={srText} aria-hidden={first ? 'false' : 'true'}>
+          <div class="sf-screen">
+            <div class="sf-customer">
+              <div class="sf-photo">
+                <picture>
+                  <source type="image/avif" srcset={srcset(photo, 'avif')} sizes="300px" />
+                  <img src={`${photo.base}-${photo.widths[0]}.webp`} srcset={srcset(photo, 'webp')} sizes="300px" width={photo.width} height={photo.height} alt="" style={`object-position:${photo.position}`} loading="lazy" decoding="async" />
+                </picture>
+                <span class="sf-status">9:41</span>
+              </div>
+              <div class="sf-customer-body">
+                <span class="sf-line sf-line-shop"></span>
+                <span class="sf-screen-title">{scene.screenTitle}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="sx-note sf-sample">{sampleLabel}</p>
+</section>
+<script>
+  import { registerExamples } from '../../scripts/specialist-examples.ts';
+  document.querySelectorAll<HTMLElement>('.sf-examples').forEach(root => registerExamples(root));
+</script>
