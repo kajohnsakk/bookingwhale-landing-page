@@ -16,6 +16,8 @@ const { photos } = data;
 const ui = specialistUi[locale];
 const prefix = locale === 'th' ? '' : `/${locale}`;
 const contactHref = `${prefix}/contact/?business=${slug}`;
+const rounds = copy.rounds.card;
+const returning = copy.returning.card;
 const shown = clients.filter(client => client.avatar && copy.clients.places[client.slug]);
 const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 56px), 560px';
 ---
@@ -56,8 +58,10 @@ const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) cal
         <span class="ev-photo-label">{ui.photoLabel}</span>
         <p class="sx-sr">{copy.rounds.srText}</p>
         <div class="ev-card ev-float ev-rounds" aria-hidden="true" data-sx-reveal>
-          <div class="ev-card-head"><strong>{copy.rounds.card.title}</strong><span>{copy.rounds.card.day}</span></div>
-          {copy.rounds.card.rounds.map(([time, booked]) => <div class="ev-round"><strong>{time}</strong><span class="ev-bar"><span style={`width:${booked / copy.rounds.card.capacity * 100}%`}></span></span><span>{booked}/{copy.rounds.card.capacity}</span></div>)}
+          <div class="ev-card-head"><strong>{rounds.title}</strong><span>{rounds.day}</span></div>
+          {'nights' in rounds
+            ? rounds.nights.map(night => <div class="ev-history"><div><strong>{night.day}</strong><span>{night.detail}</span></div><span class:list={[night.current && 'ev-upcoming']}>{night.status}</span></div>)
+            : rounds.rounds.map(([time, booked]) => <div class="ev-round"><strong>{time}</strong><span class="ev-bar"><span style={`width:${booked / rounds.capacity * 100}%`}></span></span><span>{booked}/{rounds.capacity}</span></div>)}
         </div>
       </div>
       <EveningText moment={copy.rounds} {locale} />
@@ -104,9 +108,18 @@ const rowSizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 1023px) cal
       <EveningText moment={copy.returning} {locale} />
       <p class="sx-sr">{copy.returning.srText}</p>
       <div class="ev-card ev-profile" aria-hidden="true" data-sx-reveal>
-        <div class="ev-person ev-person-large"><img src={data.avatar} width="64" height="64" alt="" loading="lazy" decoding="async" /><div><strong>{copy.returning.card.name}</strong><span>{copy.returning.card.note}</span></div></div>
-        <strong class="ev-profile-heading">{copy.returning.card.heading}</strong>
-        {copy.returning.card.bookings.map(booking => <div class="ev-history"><div><strong>{booking.when}</strong><span>{booking.detail}</span></div><span class:list={[booking.upcoming && 'ev-upcoming']}>{booking.status}</span></div>)}
+        {'month' in returning ? <>
+          <div class="ev-card-head"><strong>{returning.month}</strong><span>{returning.note}</span></div>
+          <div class="ev-month">
+            {returning.weekdays.map(day => <span class="ev-weekday">{day}</span>)}
+            {Array.from({ length: returning.days }, (_, index) => <span class:list={['ev-day', returning.open.includes(index + 1) && 'ev-day-open']}>{index + 1}</span>)}
+          </div>
+          <span class="ev-legend">{returning.legend}</span>
+        </> : <>
+          <div class="ev-person ev-person-large"><img src={data.avatar} width="64" height="64" alt="" loading="lazy" decoding="async" /><div><strong>{returning.name}</strong><span>{returning.note}</span></div></div>
+          <strong class="ev-profile-heading">{returning.heading}</strong>
+          {returning.bookings.map(booking => <div class="ev-history"><div><strong>{booking.when}</strong><span>{booking.detail}</span></div><span class:list={[booking.upcoming && 'ev-upcoming']}>{booking.status}</span></div>)}
+        </>}
       </div>
     </div>
   </section>
