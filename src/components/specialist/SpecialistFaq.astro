@@ -1,0 +1,10 @@
+---
+import SpecialistText from './SpecialistText.astro';
+import type { SpecialistCopy } from '../../data/specialist/types';
+interface Props { copy: SpecialistCopy['faq'] }
+const { copy } = Astro.props;
+---
+<section class="sx-section sx-faq" id="business-questions">
+  <h2><SpecialistText line={copy.title} /></h2>
+  <div class="sx-faq-list">{copy.items.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div>
+</section>

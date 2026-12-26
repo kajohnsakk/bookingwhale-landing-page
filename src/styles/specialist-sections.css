@@ -1,0 +1,96 @@
+.sx-page{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.sx-hero-copy{max-width:920px;margin-inline:auto;padding-top:40px;text-align:center;font-size:16px}
+.sx-page .sx-hero-kicker{font-size:14px;font-weight:500;letter-spacing:.01em;color:var(--sx-muted)}
+.bw-editorial-page .sx-page h1{margin:14px 0 0;font-size:50px;line-height:1.3;font-weight:600;letter-spacing:-.005em}
+.sx-hero-accent{display:block;margin-top:6px;font-size:38px;line-height:1.36}
+.sx-page .sx-hero-sub{margin-top:20px;font-size:19px;color:var(--sx-muted);text-wrap:pretty}
+.sx-hero-setup{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-top:18px;font-size:14px;color:var(--sx-muted)}
+.sx-hero-setup ul{display:flex;flex-wrap:wrap;justify-content:center;margin:0;padding:0;list-style:none}
+.sx-hero-setup:lang(en) ul{row-gap:4px}
+.sx-hero-setup li{display:flex;font-weight:500;color:var(--sx-ink)}
+.sx-hero-setup li:not(:last-child)::after{content:"·";margin-inline:10px;color:var(--sx-muted)}
+.sx-hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;margin-top:28px}
+.sx-page .sx-button{font-size:16px}
+.sx-page .sx-hero-secondary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--sx-ink);text-decoration:none}
+.bw-editorial-page .sx-page :is(.sx-button,.sx-hero-secondary,.sx-link) svg{width:18px;height:18px}
+.bw-editorial-page :is(.sx-prep,.sx-faq) h2{max-width:640px;line-height:1.32}
+.sx-page :is(h1,.sx-faq h2) .sx-nowrap{white-space:nowrap}
+.sx-page .sx-prep-list{margin:48px 0 0;padding:0;border-top:1px solid var(--sx-line);list-style:none}
+.sx-prep-list li{display:grid;grid-template-columns:24px 392px minmax(0,1fr);align-items:baseline;gap:8px 24px;padding-block:24px;border-bottom:1px solid var(--sx-line)}
+.sx-prep-check{align-self:start;margin:3px 0 8.6px}
+.sx-prep-list p,.sx-faq-list p{color:var(--sx-muted);text-wrap:pretty}
+.sx-faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;margin-top:48px}
+.sx-faq-list details{border-top:1px solid var(--sx-line)}
+.sx-faq-list summary{position:relative;display:flex;align-items:center;min-height:64px;padding-right:32px;font-weight:500;list-style:none;cursor:pointer}
+.sx-faq-list summary::-webkit-details-marker{display:none}
+.sx-faq-list summary::before,.sx-faq-list summary::after{content:"";position:absolute;top:calc(50% - 1px);right:2px;width:12px;height:1.6px;border-radius:1px;background:currentColor}
+.sx-faq-list summary::after{transform:rotate(90deg)}
+.sx-faq-list details[open]>summary::after{display:none}
+.sx-page .sx-faq-list p{padding-bottom:20px}
+.sx-closing{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto;column-gap:64px;margin-top:109px;border:1px solid var(--sx-line);border-radius:12px;background:#fff;overflow:hidden}
+.sx-closing-copy{align-self:end;padding:56px 0 0 64px}
+.sx-page .sx-closing-body{max-width:640px;margin-top:16px;font-size:18px;color:var(--sx-muted);text-wrap:pretty}
+.sx-page .sx-closing-note{max-width:640px;margin-top:10px;text-wrap:pretty}
+.sx-closing-button{place-self:start;margin:28px 0 56px 64px}
+.sx-closing-photo{position:relative;grid-area:1/2/3;min-height:340px;overflow:hidden}
+.sx-closing-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.sx-page .sx-closing-label{position:absolute;left:12px;bottom:12px;padding:2px 8px;border-radius:4px;background:rgb(0 0 0/.5);font-size:11px;line-height:1.6;color:#fff}
+.sx-page .sx-links-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin:0;padding:0;list-style:none}
+.sx-page ul.sx-links-list{margin-top:48px}
+.sx-page .sx-link{display:inline-flex;align-items:center;justify-self:start;gap:6px;min-height:44px;font-size:15px;font-weight:600;line-height:1.6;color:var(--sx-blue);text-decoration:none}
+@media(max-width:1199px){
+  .sx-closing{grid-template-columns:minmax(0,1fr) 380px;column-gap:48px}
+  .sx-closing-copy{padding-left:48px}
+  .sx-closing-button{margin-left:48px}
+}
+@media(max-width:1023px){
+  .sx-prep-list li{grid-template-columns:24px minmax(0,1fr);row-gap:6px}
+  .sx-prep-list p{grid-column:2;max-width:640px}
+  .sx-closing{grid-template-columns:minmax(0,1fr)}
+  .sx-closing-photo{grid-area:1/1;min-height:320px}
+  .sx-closing-copy{grid-row:2;padding:40px 40px 0}
+  .sx-closing-button{grid-row:3;margin:28px 40px 48px}
+}
+@media(max-width:640px){
+  .sx-hero-setup:lang(en){display:flex;flex-direction:column;gap:6px}
+  .sx-hero-setup:lang(en) ul{flex-direction:column;align-items:center}
+  .sx-hero-setup:lang(en) li:not(:last-child)::after{display:none}
+}
+@media(max-width:600px){
+  .sx-hero-copy{padding-top:16px}
+  .sx-page .sx-hero-kicker{font-size:13px}
+  .bw-editorial-page .sx-page h1{font-size:31px;line-height:1.34}
+  .sx-hero-accent{font-size:22px;line-height:1.45}
+  .sx-page .sx-hero-sub{margin-top:14px;font-size:16px}
+  .sx-hero-separator{display:none}
+  .sx-hero-point{display:block}
+  .sx-hero-setup{gap:8px;font-size:13px}
+  .sx-hero-actions{flex-direction:column;gap:8px}
+  .sx-hero-actions .sx-button{width:100%}
+  .sx-page .sx-button:lang(en){gap:8px;padding-inline:20px;white-space:nowrap}
+  .bw-editorial-page :is(.sx-prep,.sx-faq) h2{line-height:1.38}
+  .sx-page .sx-prep-list{margin-top:32px}
+  .sx-faq-list{grid-template-columns:minmax(0,1fr);margin-top:32px}
+  .sx-closing{margin-top:68px}
+  .sx-closing-photo{min-height:220px}
+  .sx-closing-copy{padding:32px 24px 0}
+  .sx-page .sx-closing-body{margin-top:12px}
+  .sx-closing-button{margin:24px 24px 40px}
+  .sx-page .sx-links-list{grid-template-columns:minmax(0,1fr)}
+  .sx-page ul.sx-links-list{margin-top:32px}
+}
+@media(max-width:380px){
+  .sx-hero-setup,.sx-hero-setup ul{flex-direction:column}
+  .sx-hero-setup ul{align-items:center;row-gap:4px}
+  .sx-hero-setup li:not(:last-child)::after{display:none}
+}
+@media(max-width:360px){
+  .sx-page .sx-button:lang(en){padding-inline:16px;font-size:15px}
+}
+@media(max-width:340px){
+  .sx-page .sx-button:lang(en){white-space:normal}
+}
+@media(min-width:601px) and (max-width:1023px){
+  .sx-page .sx-links-list{row-gap:8px}
+  .sx-page nav.sx-links-list{margin-top:8px}
+}

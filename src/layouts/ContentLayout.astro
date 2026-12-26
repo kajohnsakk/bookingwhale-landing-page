@@ -19,8 +19,9 @@ interface Props {
   breadcrumb?: { name: string; path: string }[];
   article?: { title: string; published: Date; modified?: Date; image?: string };
   noindex?: boolean;
+  faq?: [string, string][];
 }
-const { title: rawTitle, description: rawDescription, locale = 'th', breadcrumb = [], article, noindex = false } = Astro.props;
+const { title: rawTitle, description: rawDescription, locale = 'th', breadcrumb = [], article, noindex = false, faq = [] } = Astro.props;
 const title = translate(rawTitle, locale);
 const description = translate(rawDescription, locale);
 if (!Astro.site) throw new Error('A public site URL is required.');
@@ -40,6 +41,10 @@ if (crumbs.length > 1) {
   webpage.breadcrumb = { '@id': `${canonical}#breadcrumb` };
   schema['@graph'].push({ '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: crumbs.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: new URL(item.path, Astro.site).href })) });
 }
+if (faq.length) schema['@graph'].push({
+  '@type': 'FAQPage', '@id': `${canonical}#faq`,
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: translate(q, locale), acceptedAnswer: { '@type': 'Answer', text: translate(a, locale) } })),
+});
 if (article) schema['@graph'].push({
   '@type': 'BlogPosting', '@id': `${canonical}#article`, headline: article.title, description,
   url: canonical, inLanguage: seo.language, mainEntityOfPage: { '@id': webpage['@id'] },
@@ -77,7 +82,7 @@ if (article) schema['@graph'].push({
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={article?.title || seo.imageAlt} />
-    <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   </head>
   <body class="bw-editorial-page" id="top">
     <a class="editorial-skip" href="#main-content">{isThai ? 'ข้ามไปเนื้อหา' : 'Skip to content'}</a>
