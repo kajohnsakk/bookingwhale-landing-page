@@ -150,7 +150,7 @@ for (const { slug } of businessSlugs.filter(item => item.layout === 'specialist'
   }
 }
 
-for (const { slug } of businessSlugs.filter(item => item.layout !== 'specialist')) {
+for (const { slug } of businessSlugs.filter(item => item.tier === 'main')) {
   for (const [locale, prefix] of locales) {
     test(`${locale} ${slug} has no specialist classes or styles`, () => {
       const document = parse(readFileSync(dist(`${prefix}businesses/${slug}/index.html`), 'utf8'));
