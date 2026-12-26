@@ -203,3 +203,4 @@
   .ct-notice{margin-left:8px}
   .ct-paid{margin-right:8px}
 }
+@media(max-width:389px){.ct-page h2 .sx-nowrap{display:inline-block;white-space:normal}}
