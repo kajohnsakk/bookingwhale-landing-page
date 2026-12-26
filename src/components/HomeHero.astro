@@ -21,5 +21,5 @@ const locale = localeFromPath(Astro.url.pathname);
 </section>
 <div class="hl-clients">
   <p>ร้านที่รับจองผ่านเรา</p>
-  <ul>{clients.map(client => <li><img src={client.avatar} width="48" height="48" alt="" decoding="async" /><span>{client.name}</span></li>)}</ul>
+  <div class="hl-belt"><div class="hl-belt-track">{[0,1,2,3].map(copy => <ul aria-hidden={copy>0?'true':undefined}>{clients.map(client => <li><img src={client.avatar} width="48" height="48" alt="" decoding="async" /><span>{client.name}</span></li>)}</ul>)}</div></div>
 </div>

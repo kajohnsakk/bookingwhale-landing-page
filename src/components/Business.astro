@@ -3,27 +3,31 @@ import Icon from "./Icon.astro";
 import { localeFromPath } from '../i18n';
 const businessPrefix = localeFromPath(Astro.url.pathname) === 'en' ? '/en' : '';
 const businessLinks: Record<number,string> = {0:'food-beverage',1:'services',2:'fitness-sports',7:'services'};
-const photos = ['restaurant','wellness','fitness','education','events','travel','rentals','services'];
-const shops = ['Whale Bistro','Whale Spa','Whale Pilates','Whale Academy','Whale Workshop','Whale Tours','Whale Studio','Whale Consult'];
+const photos = ['restaurant','wellness','scenarios/boxing-coaching','education','events','travel','rentals','services'];
+const shops = ['Whale Bistro','Whale Spa','Whale Boxing','Whale Academy','Whale Workshop','Whale Tours','Whale Studio','Whale Consult'];
 const industries = [
   { kind:0, title:'ร้านอาหาร & เครื่องดื่ม', description:'ให้ลูกค้าเลือกมื้อ เวลา และจำนวนคนก่อนมาถึง', label:'ลูกค้าเลือกเวลาเอง', cap:'จองโต๊ะมื้อเย็น · 2 คน' },
   { kind:1, title:'ความงาม & เวลเนส', description:'เปิดเวลาจองนวด ดูแลผิว และทรีตเมนต์', label:'ลูกค้าเลือกระยะเวลาบริการ', cap:'นวดอโรม่า' },
-  { kind:2, title:'ฟิตเนส & กีฬา', description:'เปิดคลาสให้จอง พร้อมกำหนดจำนวนที่รับ', label:'ลูกค้าเห็นที่ว่างในคลาส', cap:'พิลาทิส 18:00 · ว่างอีก 3 ที่' },
+  { kind:2, title:'ฟิตเนส & กีฬา', description:'เปิดคลาสให้จอง พร้อมกำหนดจำนวนที่รับ', label:'ลูกค้าเห็นที่ว่างในคลาส', cap:'คลาสมวย 18:00 · ว่างอีก 3 ที่' },
   { kind:6, title:'ธุรกิจให้เช่า', description:'รับจองห้อง สตูดิโอ และอุปกรณ์ตามช่วงเวลา', label:'ลูกค้าจองช่วงเวลาที่ต้องการ', cap:'สตูดิโอ A · 24 ต.ค.' },
   { kind:5, title:'การท่องเที่ยว & ที่พัก', description:'จองรอบทัวร์ เลือกวันและจำนวนผู้ร่วมทริป', label:'ลูกค้าเลือกรอบทัวร์', cap:'เดินเที่ยวเมืองเก่า · 2 คน' },
   { kind:4, title:'อีเวนต์ & บัตรเข้างาน', description:'ให้ลูกค้าเลือกรอบกิจกรรมและจำนวนที่นั่ง', label:'ลูกค้าเลือกจำนวนที่นั่ง', cap:'เวิร์กช็อปออกแบบ' },
   { kind:3, title:'การศึกษา & การสอน', description:'ให้ผู้เรียนเลือกวันและเวลาเรียนที่สะดวก', label:'ลูกค้าเลือกวันและเวลาเรียน', cap:'English กับครูแดเนียล' },
   { kind:7, title:'บริการทั่วไป', description:'เปิดเวลาปรึกษาและบริการให้ลูกค้าจองล่วงหน้า', label:'ลูกค้าเลือกวันนัดหมาย', cap:'จองเวลาปรึกษา · 60 นาที' },
 ] as const;
+const focus: Record<number,string> = {0:'50% 60%',6:'50% 62%',7:'50% 40%'};
 ---
-<div class="bw-business-scroll-track">
 <section class="bw-container bw-section bw-business" id="business">
   <div class="bw-business-intro"><div class="bw-heading"><span class="bw-eyebrow">ประเภทธุรกิจ</span><h2>ธุรกิจแบบไหน<br><em>ก็รับจองได้</em></h2><p class="bw-business-context">ร้านอาหาร ร้านตัดผม ร้านเสริมสวย ร้านนวด ร้านทำเล็บ หรือคลาส คุณกำหนดเวลาและจำนวนที่รับ ลูกค้าเลือกรอบที่สะดวก</p></div></div>
-  <div id="business-gallery" class="bw-industry-viewport" tabindex="0" role="region" aria-label="รูปแบบการจองสำหรับธุรกิจ"><div class="bw-business-directory">
-    {industries.map((item) => <article class="bw-industry-graphic">
-      <div class="bwx-snap bwx-scene-snap" data-industry-index={item.kind} aria-hidden="true">
-        <picture><source type="image/avif" srcset={`/assets/business/card/${photos[item.kind]}.avif`} /><img class="bwx-photo" src={`/assets/business/card/${photos[item.kind]}.webp`} width="720" height="640" loading="lazy" decoding="async" alt="" /></picture>
-        <div class="bwx-mphone"><div class="bwx-mp-bar"><b>9:41</b><i></i></div><div class="bwx-mp-shop"><img src="/assets/showcase/logo.webp" width="40" height="40" alt="" /><b>{shops[item.kind]}</b></div>
+  <div class="hb-board" data-hb-board>
+    <div class="hb-tabs" role="tablist" aria-label="เลือกประเภทธุรกิจ">
+      {industries.map((item,index) => <button type="button" role="tab" id={`hb-tab-${index}`} aria-controls={`hb-panel-${index}`} aria-selected={index===0?'true':'false'} tabindex={index===0?0:-1}>{item.title}</button>)}
+    </div>
+    <div class="hb-panels">
+      {industries.map((item,index) => <article class:list={['hb-panel',{'is-on':index===0}]} role="tabpanel" id={`hb-panel-${index}`} aria-labelledby={`hb-tab-${index}`}>
+        <div class:list={['hb-scene',{'hb-right':item.kind===1,'hb-near':item.kind===4}]} data-industry-index={item.kind} aria-hidden="true">
+          <img class="hb-photo" src={`/assets/business/${photos[item.kind]}.webp`} width="960" height="640" loading="lazy" decoding="async" alt="" style={`object-position:${focus[item.kind]??'50% 50%'}`} />
+          <div class="hb-card"><div class="hb-shop"><b>{shops[item.kind]}</b></div>
         <div class="bwx-hl">
           <span class="bwx-hl-label">{item.label}</span>
           {item.kind===0&&<div class="bwx-chips"><span>18:00</span><span class="is-on">19:00</span><span>20:30</span></div>}
@@ -35,54 +39,75 @@ const industries = [
           {item.kind===6&&<div class="bwx-hours"><div class="bwx-hours-axis"><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span></div><div class="bwx-hours-track"><span class="bwx-hours-block">10:00–12:00</span></div></div>}
           {item.kind===7&&<div class="bwx-days"><span><small>พฤ.</small><b>22</b></span><span><small>ศ.</small><b>23</b></span><span class="is-on"><small>ส.</small><b>24</b></span><span><small>อา.</small><b>25</b></span></div>}
           <span class="bwx-hl-cap">{item.cap}</span>
-        </div></div>
-      </div>
-      <h3>{businessLinks[item.kind] ? <a class="bw-business-detail-link" href={`${businessPrefix}/businesses/${businessLinks[item.kind]}/`}>{item.title}</a> : item.title}</h3><p>{item.description}</p>
-    </article>)}
-  </div></div>
+          </div></div>
+        </div>
+        <h3 class="hb-title">{item.title}</h3>
+        <div class="hb-copy"><p>{item.description}</p>{businessLinks[item.kind] && <a class="hb-link" href={`${businessPrefix}/businesses/${businessLinks[item.kind]}/`}>ดูรูปแบบการจอง <Icon name="arrow-up-right" class="bw-action-icon" /></a>}</div>
+      </article>)}
+    </div>
+  </div>
   <p class="bw-directory-note">มีรูปแบบการจองในใจแล้ว? <a href="#contact">คุยกับทีมงาน <Icon name="arrow-up-right" class="bw-action-icon" /></a></p>
 </section>
-</div>
 <style>
-.bw-business-directory{display:flex;width:max-content;gap:24px}
-.bw-industry-graphic{width:360px;flex:0 0 360px;min-width:0}
-:global(#bookingwhale) #business .bw-industry-graphic h3{margin:20px 0 6px}
-:global(#bookingwhale) #business .bw-industry-graphic>p{margin:0}
-:global(#bookingwhale) .bw-directory-note{margin:30px 0 0}.bw-directory-note a{margin-left:8px}
-:global(#bookingwhale) #business .bw-industry-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:12px;container-type:inline-size}
-:global(#bookingwhale) #business .bw-business-directory{gap:24px}
-:global(#bookingwhale) #business .bw-industry-graphic{width:calc((100cqw - 48px)/2.8);flex:0 0 calc((100cqw - 48px)/2.8)}
-@media(min-width:1200px){:global(#bookingwhale) #business .bw-industry-graphic{width:calc((100cqw - 72px)/3.8);flex-basis:calc((100cqw - 72px)/3.8)}}
-@media(max-width:767px){
-:global(#bookingwhale) #business .bw-business-directory{gap:20px}
-:global(#bookingwhale) #business .bw-industry-graphic{width:calc((100cqw - 20px)/1.15);flex-basis:calc((100cqw - 20px)/1.15)}
+.bw-directory-note a{margin-left:8px}
+.hb-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px;align-items:start;font-family:var(--bwx-font)}
+.hb-tabs{display:flex;flex-direction:column}
+.hb-tabs button{min-height:65px;padding:0;border:0;border-bottom:1px solid #dfe1e6;background:none;color:#5f6168;font:inherit;font-size:20px;font-weight:500;line-height:1.4;text-align:left;cursor:pointer;transition:color .2s ease}
+.hb-tabs button:first-child{border-top:1px solid #dfe1e6}
+.hb-tabs button:hover{color:#1d1d1f}
+.hb-tabs button[aria-selected=true]{color:#0747ff;font-weight:600}
+.hb-tabs button:focus-visible,.hb-link:focus-visible{outline:2px solid #0747ff;outline-offset:3px}
+.hb-panels{display:grid;min-width:0}
+.hb-panel{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.hb-panel.is-on{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+.hb-scene{position:relative;height:520px;border-radius:20px;overflow:hidden;color:#1d1d1f}
+.hb-photo{display:block;width:100%;height:100%;object-fit:cover}
+.hb-near .hb-photo{transform:scale(1.35);transform-origin:100% 100%}
+.hb-card{position:absolute;left:32px;bottom:32px;width:320px;max-width:calc(100% - 32px);box-sizing:border-box;padding:20px 24px 22px;border-radius:16px;background:#fff;box-shadow:0 18px 40px -18px rgba(20,26,44,.45);transform:translateY(12px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hb-panel.is-on .hb-card{transform:none}
+.hb-right .hb-card{right:32px;left:auto}
+.hb-shop{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e9eaee;font-size:15px;line-height:1.4}
+.hb-shop b{font-weight:600}
+.hb-title{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hb-copy{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-top:20px}
+.hb-copy p{margin:0;font-size:18px;line-height:1.6;color:#1d1d1f}
+.hb-link{display:inline-flex;align-items:center;gap:6px;flex:none;color:#1d1d1f;font-size:17px;font-weight:600;line-height:1.6;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:999px){
+.hb-board{display:block}
+.hb-tabs{flex-direction:row;gap:24px;margin-inline:-24px;padding-inline:24px;overflow-x:auto;scrollbar-width:none}
+.hb-tabs::-webkit-scrollbar{display:none}
+.hb-tabs button,.hb-tabs button:first-child{flex:none;min-height:48px;border:0;border-bottom:2px solid transparent;font-size:17px;white-space:nowrap}
+.hb-tabs button[aria-selected=true]{border-bottom-color:#0747ff}
+.hb-tabs button:focus-visible{outline-offset:-3px}
+.hb-panels{margin-top:24px}
+.hb-scene{height:clamp(420px,62vw,520px)}
 }
-@media(min-width:520px) and (max-width:767px){
-:global(#bookingwhale) #business .bw-industry-graphic{width:calc((100cqw - 20px)/1.7);flex-basis:calc((100cqw - 20px)/1.7)}
+@media(max-width:599px){
+.hb-card,.hb-right .hb-card{left:16px;right:16px;bottom:16px;width:auto;max-width:none;padding:18px 16px 20px}
+.hb-copy{display:block}
+.hb-copy p{font-size:17px}
+.hb-link{min-height:44px;margin-top:4px}
 }
-:global(#bookingwhale) #business .bw-industry-viewport::-webkit-scrollbar{display:none;width:0;height:0}
-:global(#bookingwhale .is-business-track) #business .bw-industry-viewport{overflow:hidden;scroll-snap-type:none;padding-bottom:0}
-@media(max-width:750px){.bw-directory-note a{display:block;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.hb-panel,.hb-panel.is-on,.hb-card{transition:none}}
 
-.bwx-snap{position:relative;display:flex;align-items:center;justify-content:center;height:300px;padding:0 20px;border-radius:28px;background:var(--bwx-grey,#f5f5f7);overflow:hidden;color:var(--bwx-ink,#1d1d1f);font-family:var(--bwx-font)}
 .bwx-hl{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:100%}
 .bwx-hl-cap{font-size:13px;line-height:1.4;color:var(--bwx-muted,#6e6e73);white-space:nowrap}
 .bwx-hl-label{font-size:16px;line-height:1.4;font-weight:600;letter-spacing:-.01em;color:var(--bwx-ink,#1d1d1f);text-align:center;text-wrap:balance}
 .bwx-chips{display:flex;gap:8px}
-.bwx-chips>span{display:grid;place-items:center;min-width:72px;height:46px;padding:0 10px;border-radius:14px;background:#fff;font-size:16px;color:var(--bwx-muted,#6e6e73);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bwx-chips>span{display:grid;place-items:center;min-width:72px;height:46px;padding:0 10px;border-radius:14px;background:#f2f3f5;font-size:16px;color:var(--bwx-muted,#6e6e73);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bwx-chips>.is-on{background:var(--bwx-ink,#1d1d1f);color:#fff;font-weight:600}
 .bwx-chips-wide>span{min-width:0;font-size:14px}
 .bwx-seats{display:grid;grid-template-columns:repeat(4,30px);gap:10px}
-.bwx-seats i{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--bwx-hairline,#e5e5ea);box-sizing:border-box}
+.bwx-seats i{width:30px;height:30px;border-radius:50%;background:#f2f3f5;border:1px solid var(--bwx-hairline,#e5e5ea);box-sizing:border-box}
 .bwx-seats i.is-on{background:var(--bwx-ink,#1d1d1f);border-color:var(--bwx-ink,#1d1d1f)}
 .bwx-date{display:flex;align-items:center;gap:16px}
-.bwx-date-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;width:68px;height:72px;border-radius:16px;background:#fff}
+.bwx-date-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;width:68px;height:72px;border-radius:16px;background:#f2f3f5}
 .bwx-date-tile small,.bwx-date-copy small{font-size:12px;color:var(--bwx-muted,#6e6e73)}
 .bwx-date-tile b{font-size:28px;line-height:1.1;font-weight:600}
 .bwx-date-copy{display:flex;flex-direction:column;gap:2px}
 .bwx-date-copy b{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bwx-stepper{display:flex;align-items:center;gap:22px}
-.bwx-stepper>i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;font-style:normal;font-size:20px;color:var(--bwx-muted,#6e6e73)}
+.bwx-stepper>i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f2f3f5;font-style:normal;font-size:20px;color:var(--bwx-muted,#6e6e73)}
 .bwx-stepper>i.is-on{background:var(--bwx-ink,#1d1d1f);color:#fff}
 .bwx-stepper>i :global(svg){width:18px;height:18px}
 .bwx-stepper>span{display:flex;flex-direction:column;align-items:center}
@@ -98,20 +123,58 @@ const industries = [
 .bwx-route-line>span{position:absolute;inset:0;background:var(--bwx-ink,#1d1d1f);transform-origin:left center}
 .bwx-hours{width:min(240px,100%)}
 .bwx-hours-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--bwx-muted,#6e6e73);font-variant-numeric:tabular-nums}
-.bwx-hours-track{position:relative;height:44px;margin-top:8px;border-radius:12px;background:#fff}
+.bwx-hours-track{position:relative;height:44px;margin-top:8px;border-radius:12px;background:#f2f3f5}
 .bwx-hours-block{position:absolute;top:4px;bottom:4px;left:25%;right:25%;display:flex;align-items:center;justify-content:center;border-radius:9px;background:var(--bwx-ink,#1d1d1f);color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:left center}
 .bwx-days{display:flex;gap:8px}
-.bwx-days>span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:64px;border-radius:14px;background:#fff;color:var(--bwx-muted,#6e6e73)}
+.bwx-days>span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:64px;border-radius:14px;background:#f2f3f5;color:var(--bwx-muted,#6e6e73)}
 .bwx-days small{font-size:12px}
 .bwx-days b{font-size:20px;font-weight:600;color:var(--bwx-ink,#1d1d1f)}
 .bwx-days>.is-on{background:var(--bwx-ink,#1d1d1f);color:#c7c7cc}
 .bwx-days>.is-on b{color:#fff}
 @media(max-width:380px){.bwx-chips>span{min-width:60px}.bwx-days>span{width:46px}}
-@media(max-width:767px){.bwx-snap{height:250px}}
 </style>
 
-<style>
-  .bw-business-detail-link{color:inherit;text-decoration:none}
-  .bw-business-detail-link:hover{text-decoration:underline;text-underline-offset:5px}
-  .bw-business-detail-link:focus-visible{outline:2px solid #0747ff;outline-offset:4px}
-</style>
+<script>
+  const board = document.querySelector<HTMLElement>('[data-hb-board]');
+  if (board) {
+    const list = board.querySelector<HTMLElement>('.hb-tabs')!;
+    const tabs = [...board.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const panels = [...board.querySelectorAll<HTMLElement>('.hb-panel')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let picked = still;
+    let visible = false;
+    let resting = false;
+    const show = (index: number) => {
+      current = index;
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+      panels.forEach((panel, i) => panel.classList.toggle('is-on', i === index));
+      if (list.scrollWidth > list.clientWidth + 1) {
+        const tab = tabs[index];
+        list.scrollTo({ left: tab.offsetLeft - list.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+      }
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => { picked = true; show(index); });
+      tab.addEventListener('keydown', event => {
+        const last = tabs.length - 1;
+        const next = { ArrowDown: index + 1, ArrowRight: index + 1, ArrowUp: index - 1, ArrowLeft: index - 1, Home: 0, End: last }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        picked = true;
+        const target = (next + tabs.length) % tabs.length;
+        show(target);
+        tabs[target].focus();
+      });
+    });
+    board.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') resting = true; });
+    board.addEventListener('pointerleave', () => { resting = false; });
+    new IntersectionObserver(entries => { visible = entries.some(entry => entry.isIntersecting); }, { threshold: .35 }).observe(board);
+    if (!still) setInterval(() => {
+      if (!picked && visible && !resting && !document.hidden && !board.contains(document.activeElement)) show((current + 1) % tabs.length);
+    }, 4500);
+  }
+</script>

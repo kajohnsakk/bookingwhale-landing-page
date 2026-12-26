@@ -32,11 +32,14 @@ html #bookingwhale #main-content#main-content .hl-toast b,html #bookingwhale #ma
 html #bookingwhale #main-content#main-content .hl-toast b{font-weight:600;color:var(--ink)}
 html #bookingwhale #main-content#main-content .hl-clients{font-family:"IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:30px var(--edge);border-bottom:1px solid var(--line);background:#fff;color:var(--ink)}
 html #bookingwhale #main-content#main-content .hl-clients p{font-size:17px;line-height:1.5;color:var(--muted)}
-html #bookingwhale #main-content#main-content .hl-clients ul{display:flex;flex-wrap:wrap;gap:16px clamp(32px,5vw,72px);list-style:none}
+html #bookingwhale #main-content#main-content .hl-belt{flex:1;min-width:0;max-width:760px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+html #bookingwhale #main-content#main-content .hl-belt-track{display:flex;width:max-content;animation:hl-belt 26s linear infinite}
+html #bookingwhale #main-content#main-content .hl-belt:hover .hl-belt-track{animation-play-state:paused}
+html #bookingwhale #main-content#main-content .hl-clients ul{display:flex;flex:none;gap:56px;padding-right:56px;list-style:none}
 html #bookingwhale #main-content#main-content .hl-clients li{display:flex;align-items:center;gap:12px;border:0;font-size:17px;font-weight:600;line-height:1.4;white-space:nowrap}
 html #bookingwhale #main-content#main-content .hl-clients img{width:48px;height:48px;border-radius:50%;border:1px solid var(--line)}
 html #bookingwhale #main-content#main-content #business .bw-eyebrow,html #bookingwhale #main-content#main-content #how .bw-eyebrow,html #bookingwhale #main-content#main-content #faq .bw-eyebrow,html #bookingwhale #main-content#main-content #contact .bw-eyebrow,html #bookingwhale #main-content#main-content #clients .bwx-eyebrow{display:none}
-html #bookingwhale #main-content#main-content #business .bwx-snap::after,html #bookingwhale #main-content#main-content #how .bwx-step-label>span::before,html #bookingwhale #main-content#main-content #clients .bwx-pin-logo::after,html #bookingwhale #main-content#main-content #bfs-showcase .bfs-gridbg{display:none}
+html #bookingwhale #main-content#main-content #how .bwx-step-label>span::before,html #bookingwhale #main-content#main-content #clients .bwx-pin-logo::after,html #bookingwhale #main-content#main-content #bfs-showcase .bfs-gridbg{display:none}
 html #bookingwhale #main-content#main-content :is(#business,#how,#faq,#clients,#bfs-showcase) h2{font-size:clamp(32px,3.3vw,46px);line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-align:left}
 html #bookingwhale #main-content#main-content :is(#business,#how,#faq) h2 em,html #bookingwhale #main-content#main-content #bfs-showcase h2 span{color:inherit}
 html #bookingwhale #main-content#main-content #business.bw-container,html #bookingwhale #main-content#main-content #how.bw-container,html #bookingwhale #main-content#main-content #faq.bw-container{width:calc(100% - 2*var(--edge));max-width:none;margin-inline:auto;padding-inline:0}
@@ -84,11 +87,6 @@ html #bookingwhale #main-content#main-content #contact .bw-ctax-note{left:0;righ
 html #bookingwhale #main-content#main-content #contact .bw-ctax-note strong{color:var(--ink)}
 html #bookingwhale #main-content#main-content #contact .bw-ctax-note small{font-size:13px;color:var(--muted)}
 html #bookingwhale #main-content#main-content .hl-clients li span{font-size:17px;font-weight:600;color:var(--ink)}
-@media(min-width:1240px){
-html #bookingwhale #main-content#main-content #business .bw-industry-viewport{overflow:visible;width:100%;max-width:none;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
-html #bookingwhale #main-content#main-content #business .bw-business-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px;width:100%;transform:none}
-html #bookingwhale #main-content#main-content #business .bw-industry-graphic{width:auto;min-width:0;max-width:none}
-}
 @media(prefers-reduced-motion:no-preference){
 html #bookingwhale #main-content#main-content .hl-tablet{animation:hl-rise .9s cubic-bezier(.2,.8,.2,1) .1s backwards}
 html #bookingwhale #main-content#main-content .hl-phone{animation:hl-rise .9s cubic-bezier(.2,.8,.2,1) .55s backwards}
@@ -103,7 +101,8 @@ html #bookingwhale #main-content#main-content .hl-stage{max-width:680px;margin:4
 html #bookingwhale #main-content#main-content .hl-tablet{padding:8px;border-radius:18px}
 html #bookingwhale #main-content#main-content .hl-tablet .hl-screen{border-radius:11px}
 html #bookingwhale #main-content#main-content .hl-clients{display:block;padding:32px 24px}
-html #bookingwhale #main-content#main-content .hl-clients ul{margin-top:16px;gap:16px 32px}
+html #bookingwhale #main-content#main-content .hl-belt{max-width:none;margin:16px -24px 0}
+html #bookingwhale #main-content#main-content .hl-clients ul{gap:40px;padding-right:40px}
 html #bookingwhale #main-content#main-content #faq.bw-faq{display:block;padding-block:72px}
 html #bookingwhale #main-content#main-content #faq .bw-faq-list{margin-top:32px}
 html #bookingwhale #main-content#main-content #contact.bw-contact-banner{display:block;padding:0 24px}
@@ -138,7 +137,14 @@ html #bookingwhale #main-content#main-content .hl-toast p{font-size:13px}
 html #bookingwhale #main-content#main-content .hl-toast img{width:28px;height:28px;border-radius:8px}
 html #bookingwhale #main-content#main-content #how .bwx-sv-link>span:not(.bwx-sv-copy){font-size:13px;white-space:normal;line-height:1.4}
 }
-@media(max-width:1239px){
-html #bookingwhale #main-content#main-content #business .bw-industry-graphic{flex:0 0 auto;width:min(290px,calc(100vw - 56px));min-width:0;max-width:none}
-}
 html #bookingwhale #main-content#main-content .hl-lead>span{display:block}
+@keyframes hl-belt{to{transform:translateX(-25%)}}
+@media(prefers-reduced-motion:reduce){
+html #bookingwhale #main-content#main-content .hl-belt{max-width:none;flex:none;margin-inline:0;-webkit-mask-image:none;mask-image:none}
+html #bookingwhale #main-content#main-content .hl-belt-track{width:auto;animation:none}
+html #bookingwhale #main-content#main-content .hl-belt ul{flex-wrap:wrap;padding-right:0}
+html #bookingwhale #main-content#main-content .hl-belt ul[aria-hidden]{display:none}
+}
+@media(max-width:379px){
+html:lang(en) #bookingwhale #main-content#main-content .hl-copy h1{font-size:clamp(30px,10vw,36px)}
+}

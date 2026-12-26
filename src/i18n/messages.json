@@ -136,8 +136,8 @@
     "zh": "服务、课程和时段，都能轻松预订。"
   },
   "ดูรูปแบบการจอง": {
-    "en": "Explore booking options",
-    "zh": "探索预订场景"
+    "en": "See how booking works",
+    "zh": "查看预订方式"
   },
   "ความงาม & เวลเนส": {
     "en": "Beauty & wellness",
@@ -3022,5 +3022,13 @@
   "ดูรายการจองและประวัติลูกค้าในที่เดียว": {
     "en": "See bookings and customer history in one place.",
     "zh": "在同一处查看预订和顾客记录。"
+  },
+  "เลือกประเภทธุรกิจ": {
+    "en": "Choose a business type",
+    "zh": "选择业务类型"
+  },
+  "คลาสมวย 18:00 · ว่างอีก 3 ที่": {
+    "en": "Boxing 18:00 · 3 places left",
+    "zh": "拳击课 18:00 · 剩余 3 个名额"
   }
 }
