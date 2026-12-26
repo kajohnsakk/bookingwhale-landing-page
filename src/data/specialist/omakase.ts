@@ -12,7 +12,7 @@ const th: SpecialistCopy = {
     secondary: 'ดูตัวอย่างการใช้งาน',
   },
   heroStage: {
-    srText: 'ตัวอย่าง ข้อมูลสมมติ: ลูกค้าเลือกรอบ 18:00 - 20:00 วันที่ 26 ต.ค. 2569 จำนวน 2 คน ใน LINE ของร้าน Hinoki Counter ชำระมัดจำ ฿3,000 ผ่านพร้อมเพย์ ระบบตรวจสลิป แล้วการจองของ Emma Wilson 2 คน ไม่ทานกุ้ง ขึ้นในรอบของร้าน รอบนี้จองแล้ว 6 จาก 10 ที่ ว่าง 4 ที่',
+    srText: 'ตัวอย่าง ข้อมูลสมมติ: ลูกค้าเลือกรอบ 18:00 - 20:00 วันที่ 26 ต.ค. 2569 จำนวน 2 คน ใน LINE ของร้าน Hinoki Counter ชำระมัดจำ ฿3,000 ผ่านพร้อมเพย์ ระบบตรวจสลิป แล้วการจอง 2 คน ไม่ทานกุ้ง ขึ้นในรอบของร้าน รอบนี้จองแล้ว 6 จาก 10 ที่ ว่าง 4 ที่',
     steps: ['เลือกรอบ 18:00', 'มัดจำ ฿3,000', 'ร้านเห็นยอด 6/10 คน'],
     customer: {
       shop: 'Hinoki Counter',
@@ -40,9 +40,9 @@ const th: SpecialistCopy = {
       unit: 'คน',
       free: { before: 'ว่าง ', after: ' คน' },
       guests: [
-        { initial: 'มิ', name: 'คุณมินะ', phone: '081-xxx-4512', count: '2 คน' },
-        { initial: 'โท', name: 'คุณโทโมะ', phone: '089-xxx-2087', count: '2 คน' },
-        { initial: 'E', name: 'Emma Wilson', phone: '092-xxx-3381', count: '2 คน' },
+        { name: 'จองผ่าน LINE', phone: '081-xxx-4512', count: '2 คน' },
+        { name: 'โทรจอง', phone: '089-xxx-2087', count: '2 คน' },
+        { name: 'จองผ่าน LINE', phone: '092-xxx-3381', count: '2 คน' },
       ],
     },
     slip: { title: 'ตรวจสลิปแล้ว', detail: 'มัดจำ ฿3,000' },
@@ -51,10 +51,9 @@ const th: SpecialistCopy = {
   proof: {
     title: ['เห็นยอดแต่ละรอบ ', { nowrap: 'พร้อมข้อมูลแพ้อาหาร' }],
     body: 'ลูกค้าเลือกรอบ จำนวนคน และตอบคำถามแพ้อาหารในฟอร์มจอง คำตอบไปอยู่ในรายละเอียดการจองให้ทีมดูก่อนเตรียมคอร์ส',
-    srText: 'ตัวอย่าง ข้อมูลสมมติ: ภาพเชฟกำลังเตรียมคอร์ส ข้างหน้าจอรายละเอียดการจองของ Emma Wilson วันจันทร์ที่ 26 ต.ค. 2569 เวลา 18:00 - 20:00 จำนวน 2 คน ในข้อมูลเพิ่มเติมระบุว่าแพ้อาหาร ไม่ทานกุ้ง',
+    srText: 'ตัวอย่าง ข้อมูลสมมติ: ภาพเชฟกำลังเตรียมคอร์ส ข้างหน้าจอรายละเอียดการจองวันจันทร์ที่ 26 ต.ค. 2569 เวลา 18:00 - 20:00 จำนวน 2 คน ในข้อมูลเพิ่มเติมระบุว่าแพ้อาหาร ไม่ทานกุ้ง',
     card: {
       heading: 'รายละเอียดการจอง',
-      name: 'Emma Wilson',
       rows: [['วันเวลา', 'จ. 26 ต.ค. 2569 · 18:00 - 20:00'], ['จำนวนคน', '2 คน']],
       extraHeading: 'ข้อมูลเพิ่มเติม',
       extraLabel: 'แพ้อาหาร',
@@ -126,7 +125,7 @@ const th: SpecialistCopy = {
       {
         tile: ['10 ที่', 'สองรอบเย็น'],
         tileJoin: ' · ',
-        srText: 'ตัวอย่างหน้าจอ เชฟใช้แปรงทาซอสบนซูชิที่วางบนแผ่นหิน บนเคาน์เตอร์ไม้ มีลูกค้านั่งอยู่ด้านหลัง ลูกค้าเห็นรอบ 18:00 - 20:00 และ 20:30 - 22:30 ร้านเห็นรอบละ 6 จาก 10 คน รอบ 20:30 มีคุณแพร 2 คน และ Daniel C. 4 คน',
+        srText: 'ตัวอย่างหน้าจอ เชฟใช้แปรงทาซอสบนซูชิที่วางบนแผ่นหิน บนเคาน์เตอร์ไม้ มีลูกค้านั่งอยู่ด้านหลัง ลูกค้าเห็นรอบ 18:00 - 20:00 และ 20:30 - 22:30 ร้านเห็นรอบละ 6 จาก 10 คน รอบ 20:30 มีการจองผ่าน LINE 2 คน และ 4 คน',
         title: 'เคาน์เตอร์ 10 ที่ สองรอบเย็น',
         context: ['เชฟเสิร์ฟพร้อมกันทั้งเคาน์เตอร์ ', { nowrap: 'ที่ว่างหนึ่งที่' }, 'คือวัตถุดิบ', { nowrap: 'ที่เตรียมไว้แล้ว' }],
         summary: '10 ที่/รอบ · 18:00 และ 20:30 · มัดจำ 1,500 บาท/คน',
@@ -146,8 +145,8 @@ const th: SpecialistCopy = {
             aside: 'จ. 26 ต.ค.',
             total: '6/10 คน',
             rows: [
-              { avatar: '/assets/business/omakase/guest-prae-128.webp', name: 'คุณแพร', detail: '2 คน', status: 'ยืนยันแล้ว' },
-              { avatar: '/assets/showcase/daniel-carter-128.webp', name: 'Daniel C.', detail: '4 คน', status: 'ยืนยันแล้ว' },
+              { name: '2 คน', detail: 'LINE', status: 'ยืนยันแล้ว' },
+              { name: '4 คน', detail: 'LINE', status: 'ยืนยันแล้ว' },
             ],
           },
         },
@@ -184,7 +183,7 @@ const th: SpecialistCopy = {
       {
         tile: ['สูงสุดครั้งละ', '4 ที่'],
         tileJoin: ' ',
-        srText: 'ตัวอย่างหน้าจอ ลูกค้าที่เคาน์เตอร์ไม้ถ่ายรูปอาหารด้วยโทรศัพท์ ข้างแก้วน้ำ มีเชฟทำอาหารอยู่ด้านหลัง ลูกค้าเพิ่มจำนวนคนได้ถึง 4 แล้วขึ้นข้อความ จองได้สูงสุดครั้งละ 4 ที่ ร้านตั้งค่าเวลาให้บริการ สูงสุด 4 คน และข้อความแจ้งลูกค้า จองได้สูงสุดครั้งละ 4 ที่ วันอังคารที่ 27 ต.ค. รอบ 18:00 มีคุณมายด์ 4 คน และ Ken T. 2 คน',
+        srText: 'ตัวอย่างหน้าจอ ลูกค้าที่เคาน์เตอร์ไม้ถ่ายรูปอาหารด้วยโทรศัพท์ ข้างแก้วน้ำ มีเชฟทำอาหารอยู่ด้านหลัง ลูกค้าเพิ่มจำนวนคนได้ถึง 4 แล้วขึ้นข้อความ จองได้สูงสุดครั้งละ 4 ที่ ร้านตั้งค่าเวลาให้บริการ สูงสุด 4 คน และข้อความแจ้งลูกค้า จองได้สูงสุดครั้งละ 4 ที่ วันอังคารที่ 27 ต.ค. รอบ 18:00 มีการจองผ่าน LINE 4 คน และ 2 คน',
         title: 'จำกัดจองได้สูงสุดครั้งละ 4 ที่',
         context: ['เคาน์เตอร์มีไม่กี่ที่ ', { nowrap: 'ถ้ากลุ่มใหญ่กลุ่มเดียวจองหมด' }, ' ', { nowrap: 'ลูกค้าคนอื่นก็ไม่ได้ที่' }],
         summary: '10 ที่/รอบ · จองได้สูงสุดครั้งละ 4 ที่',
@@ -211,8 +210,8 @@ const th: SpecialistCopy = {
             title: 'รอบ 18:00',
             aside: 'อ. 27 ต.ค.',
             rows: [
-              { avatar: '/assets/business/omakase/guest-mai-128.webp', name: 'คุณมายด์', detail: '4 คน', status: 'ยืนยันแล้ว' },
-              { avatar: '/assets/business/omakase/guest-ken-128.webp', name: 'Ken T.', detail: '2 คน', status: 'ยืนยันแล้ว' },
+              { name: '4 คน', detail: 'LINE', status: 'ยืนยันแล้ว' },
+              { name: '2 คน', detail: 'LINE', status: 'ยืนยันแล้ว' },
             ],
           },
         },
@@ -267,7 +266,7 @@ const en: SpecialistCopy = {
     secondary: 'See how it works',
   },
   heroStage: {
-    srText: 'Sample data: in Hinoki Counter’s LINE, a guest picks the 18:00 - 20:00 seating on Mon 26 Oct 2026 for 2 guests and pays a ฿3,000 deposit by PromptPay. The slip is checked, and Emma Wilson’s booking for 2 guests, no shrimp, appears in the restaurant’s seating. This seating now has 6 of 10 seats booked, 4 left.',
+    srText: 'Sample data: in Hinoki Counter’s LINE, a guest picks the 18:00 - 20:00 seating on Mon 26 Oct 2026 for 2 guests and pays a ฿3,000 deposit by PromptPay. The slip is checked, and the booking for 2 guests, no shrimp, appears in the restaurant’s seating. This seating now has 6 of 10 seats booked, 4 left.',
     steps: ['Pick 18:00', 'Pay ฿3,000 deposit', 'You see 6/10 booked'],
     customer: {
       shop: 'Hinoki Counter',
@@ -295,9 +294,9 @@ const en: SpecialistCopy = {
       unit: 'guests',
       free: { before: '', after: ' left' },
       guests: [
-        { initial: 'M', name: 'Mina', phone: '081-xxx-4512', count: '2 guests' },
-        { initial: 'T', name: 'Tomo', phone: '089-xxx-2087', count: '2 guests' },
-        { initial: 'E', name: 'Emma Wilson', phone: '092-xxx-3381', count: '2 guests' },
+        { name: 'Booked on LINE', phone: '081-xxx-4512', count: '2 guests' },
+        { name: 'Booked by phone', phone: '089-xxx-2087', count: '2 guests' },
+        { name: 'Booked on LINE', phone: '092-xxx-3381', count: '2 guests' },
       ],
     },
     slip: { title: 'Slip checked', detail: 'Deposit ฿3,000' },
@@ -306,10 +305,9 @@ const en: SpecialistCopy = {
   proof: {
     title: ['See every seating, ', { nowrap: 'allergies included' }],
     body: 'Guests choose a seating and party size and answer your allergy question on the booking form. The answers appear in the booking details for your team before preparing the course.',
-    srText: 'Sample data: a chef preparing the course, next to the booking details for Emma Wilson on Monday 26 Oct 2026, 18:00 - 20:00, 2 guests. The additional information shows a food allergy: no shrimp.',
+    srText: 'Sample data: a chef preparing the course, next to the details of a booking on Monday 26 Oct 2026, 18:00 - 20:00, 2 guests. The additional information shows a food allergy: no shrimp.',
     card: {
       heading: 'Booking Details',
-      name: 'Emma Wilson',
       rows: [['Date & time', 'Mon 26 Oct 2026 · 18:00 - 20:00'], ['Guests', '2 guests']],
       extraHeading: 'Additional Info',
       extraLabel: 'Food allergies',
@@ -381,7 +379,7 @@ const en: SpecialistCopy = {
       {
         tile: ['10 seats', '2 dinners'],
         tileJoin: ' · ',
-        srText: 'Sample screens. Photo: a chef brushing sauce onto sushi on a stone plate at a wooden counter, with guests seated behind. Guests see the 18:00 - 20:00 and 20:30 - 22:30 seatings. The restaurant sees 6 of 10 guests booked in each. The 20:30 seating has Prae, 2 guests, and Daniel C., 4 guests.',
+        srText: 'Sample screens. Photo: a chef brushing sauce onto sushi on a stone plate at a wooden counter, with guests seated behind. Guests see the 18:00 - 20:00 and 20:30 - 22:30 seatings. The restaurant sees 6 of 10 guests booked in each. The 20:30 seating has LINE bookings for 2 and 4 guests.',
         title: 'A 10-seat counter, two dinner seatings',
         context: ['The chef serves the whole counter at once, so one empty seat means ingredients ', { nowrap: 'already prepared.' }],
         summary: '10 seats per seating · 18:00 and 20:30 · 1,500 THB deposit per guest',
@@ -401,8 +399,8 @@ const en: SpecialistCopy = {
             aside: 'Mon 26 Oct',
             total: '6/10 guests',
             rows: [
-              { avatar: '/assets/business/omakase/guest-prae-128.webp', name: 'Prae', detail: '2 guests', status: 'Confirmed' },
-              { avatar: '/assets/showcase/daniel-carter-128.webp', name: 'Daniel C.', detail: '4 guests', status: 'Confirmed' },
+              { name: '2 guests', detail: 'LINE', status: 'Confirmed' },
+              { name: '4 guests', detail: 'LINE', status: 'Confirmed' },
             ],
           },
         },
@@ -439,7 +437,7 @@ const en: SpecialistCopy = {
       {
         tile: ['Max 4', 'per booking'],
         tileJoin: ' ',
-        srText: 'Sample screens. Photo: a guest at a wooden counter photographing the food with a phone, next to a glass, with a chef cooking behind. The guest can raise the party size to 4, then sees the message Up to 4 seats per booking. In package hours the restaurant sets Max 4 guests and the message to customer Up to 4 seats per booking. On Tuesday 27 Oct, the 18:00 seating has Mai, 4 guests, and Ken T., 2 guests.',
+        srText: 'Sample screens. Photo: a guest at a wooden counter photographing the food with a phone, next to a glass, with a chef cooking behind. The guest can raise the party size to 4, then sees the message Up to 4 seats per booking. In package hours the restaurant sets Max 4 guests and the message to customer Up to 4 seats per booking. On Tuesday 27 Oct, the 18:00 seating has LINE bookings for 4 and 2 guests.',
         title: 'Up to 4 seats per booking',
         context: ['A counter has only a few seats. One large group could take them all and leave none for ', { nowrap: 'other guests.' }],
         summary: '10 seats per seating · up to 4 per booking',
@@ -466,8 +464,8 @@ const en: SpecialistCopy = {
             title: 'Round 18:00',
             aside: 'Tue 27 Oct',
             rows: [
-              { avatar: '/assets/business/omakase/guest-mai-128.webp', name: 'Mai', detail: '4 guests', status: 'Confirmed' },
-              { avatar: '/assets/business/omakase/guest-ken-128.webp', name: 'Ken T.', detail: '2 guests', status: 'Confirmed' },
+              { name: '4 guests', detail: 'LINE', status: 'Confirmed' },
+              { name: '2 guests', detail: 'LINE', status: 'Confirmed' },
             ],
           },
         },
@@ -522,7 +520,7 @@ const zh: SpecialistCopy = {
     secondary: '查看使用示例',
   },
   heroStage: {
-    srText: '示例数据：客人在 Hinoki Counter 的 LINE 中选择 2026年10月26日（周一）18:00 - 20:00 的场次，共 2 位，并通过 PromptPay 支付订金 ฿3,000。转账凭证核对后，Emma Wilson 的预订（2 位，不吃虾）出现在餐厅的场次中。该场次 10 个座位已订 6 个，剩余 4 个。',
+    srText: '示例数据：客人在 Hinoki Counter 的 LINE 中选择 2026年10月26日（周一）18:00 - 20:00 的场次，共 2 位，并通过 PromptPay 支付订金 ฿3,000。转账凭证核对后，该预订（2 位，不吃虾）出现在餐厅的场次中。该场次 10 个座位已订 6 个，剩余 4 个。',
     steps: ['选择 18:00', '支付订金 ฿3,000', '餐厅看到已订 6/10'],
     customer: {
       shop: 'Hinoki Counter',
@@ -550,9 +548,9 @@ const zh: SpecialistCopy = {
       unit: '位',
       free: { before: '剩余 ', after: ' 位' },
       guests: [
-        { initial: 'M', name: 'Mina', phone: '081-xxx-4512', count: '2 位' },
-        { initial: 'T', name: 'Tomo', phone: '089-xxx-2087', count: '2 位' },
-        { initial: 'E', name: 'Emma Wilson', phone: '092-xxx-3381', count: '2 位' },
+        { name: 'LINE 预订', phone: '081-xxx-4512', count: '2 位' },
+        { name: '电话预订', phone: '089-xxx-2087', count: '2 位' },
+        { name: 'LINE 预订', phone: '092-xxx-3381', count: '2 位' },
       ],
     },
     slip: { title: '转账凭证已核对', detail: '订金 ฿3,000' },
@@ -561,10 +559,9 @@ const zh: SpecialistCopy = {
   proof: {
     title: [{ nowrap: '每个场次的人数' }, { nowrap: '与过敏信息，' }, { nowrap: '一目了然' }],
     body: '客人在预订表单中选择场次和人数，并填写食物过敏信息。这些信息会显示在预订详情中，方便团队在备餐前查看。',
-    srText: '示例数据：厨师正在备餐，旁边是 Emma Wilson 的预订详情，2026年10月26日（周一）18:00 - 20:00，2 位。附加信息中注明食物过敏：不吃虾。',
+    srText: '示例数据：厨师正在备餐，旁边是一笔预订的详情，2026年10月26日（周一）18:00 - 20:00，2 位。附加信息中注明食物过敏：不吃虾。',
     card: {
       heading: '预订详情',
-      name: 'Emma Wilson',
       rows: [['日期与时间', '2026年10月26日 周一 · 18:00 - 20:00'], ['人数', '2 位']],
       extraHeading: '附加信息',
       extraLabel: '食物过敏',
@@ -636,7 +633,7 @@ const zh: SpecialistCopy = {
       {
         tile: ['10 个座位', '晚市两场'],
         tileJoin: ' · ',
-        srText: '示例界面。照片：厨师在木质吧台上为石板上的寿司刷酱汁，客人坐在后方。客人看到 18:00 - 20:00 和 20:30 - 22:30 两个场次。餐厅看到两个场次各已订 6 位，上限 10 位。20:30 场次有 Prae，2 位；Daniel C.，4 位。',
+        srText: '示例界面。照片：厨师在木质吧台上为石板上的寿司刷酱汁，客人坐在后方。客人看到 18:00 - 20:00 和 20:30 - 22:30 两个场次。餐厅看到两个场次各已订 6 位，上限 10 位。20:30 场次有 2 位和 4 位的两笔 LINE 预订。',
         title: '10 个座位，晚市两个场次',
         context: ['厨师同时为整个吧台上菜，', { nowrap: '空一个座位，' }, '就多出一份备好的食材。'],
         summary: '每场次 10 个座位，18:00 和 20:30，每位订金 1,500 泰铢',
@@ -656,8 +653,8 @@ const zh: SpecialistCopy = {
             aside: '10月26日 周一',
             total: '6/10 位',
             rows: [
-              { avatar: '/assets/business/omakase/guest-prae-128.webp', name: 'Prae', detail: '2 位', status: '已确认' },
-              { avatar: '/assets/showcase/daniel-carter-128.webp', name: 'Daniel C.', detail: '4 位', status: '已确认' },
+              { name: '2 位', detail: 'LINE', status: '已确认' },
+              { name: '4 位', detail: 'LINE', status: '已确认' },
             ],
           },
         },
@@ -694,7 +691,7 @@ const zh: SpecialistCopy = {
       {
         tile: ['每次最多', '4 个座位'],
         tileJoin: ' ',
-        srText: '示例界面。照片：客人在木质吧台前用手机拍摄料理，旁边放着玻璃杯，厨师在后方烹调。客人最多可将人数增加到 4，随后看到提示“每次最多预订 4 个座位”。餐厅在服务时间中设置最多 4 位，并填写给客人的提示“每次最多预订 4 个座位”。10月27日（周二）18:00 场次有 Mai，4 位；Ken T.，2 位。',
+        srText: '示例界面。照片：客人在木质吧台前用手机拍摄料理，旁边放着玻璃杯，厨师在后方烹调。客人最多可将人数增加到 4，随后看到提示“每次最多预订 4 个座位”。餐厅在服务时间中设置最多 4 位，并填写给客人的提示“每次最多预订 4 个座位”。10月27日（周二）18:00 场次有 4 位和 2 位的两笔 LINE 预订。',
         title: '每次最多预订 4 个座位',
         context: ['吧台座位有限，如果一组客人', { nowrap: '全部订下，' }, '其他客人就没有座位了。'],
         summary: '每场次 10 个座位，每次最多预订 4 个',
@@ -721,8 +718,8 @@ const zh: SpecialistCopy = {
             title: '18:00 场次',
             aside: '10月27日 周二',
             rows: [
-              { avatar: '/assets/business/omakase/guest-mai-128.webp', name: 'Mai', detail: '4 位', status: '已确认' },
-              { avatar: '/assets/business/omakase/guest-ken-128.webp', name: 'Ken T.', detail: '2 位', status: '已确认' },
+              { name: '4 位', detail: 'LINE', status: '已确认' },
+              { name: '2 位', detail: 'LINE', status: '已确认' },
             ],
           },
         },
@@ -778,7 +775,6 @@ export const omakase: SpecialistPageData = {
       { base: `${photos}/guest-photo`, widths: [640, 960], width: 960, height: 502, position: '50% 50%' },
     ],
   },
-  avatar: '/assets/showcase/emma-wilson-128.webp',
   cost: { bookings: 240, minutes: 5, hourlyCost: 100, missed: 6, value: 4500 },
   copy: { th, en, zh },
 };

@@ -60,7 +60,6 @@
 .hx-roll>span{display:block;transform:translateY(-1.2em)}
 .hx-roll b{display:block;font-weight:inherit}
 .hx-guest{display:flex;align-items:center;gap:14px;min-height:66px;border-bottom:1px solid #f2f3f6}
-.hx-avatar{display:grid;flex:none;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--hx-fill);font-size:14px;font-weight:600;color:#45464b}
 .hx-name{display:flex;flex-direction:column;min-width:0}
 .hx-name b{font-size:17px;font-weight:600}
 .hx-party{margin-left:auto;font-size:15px;font-weight:600;white-space:nowrap}
