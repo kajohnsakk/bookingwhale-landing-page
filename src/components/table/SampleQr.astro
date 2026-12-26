@@ -1,0 +1,13 @@
+---
+const size = 21;
+const corners = [[0, 0], [14, 0], [0, 14]];
+const inCorner = (x: number, y: number) => (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+let seed = 7;
+const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const dots = Array.from({ length: size * size }, (_, index) => [index % size, Math.floor(index / size)])
+  .filter(([x, y]) => !inCorner(x, y) && next() < 0.48)
+  .map(([x, y]) => `M${x} ${y}h1v1h-1z`);
+const frames = corners.map(([x, y]) => `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`);
+const path = [...dots, ...frames].join('');
+---
+<svg viewBox="0 0 21 21" width="150" height="150" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d={path} /></svg>
