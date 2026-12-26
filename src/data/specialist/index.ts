@@ -1,10 +1,9 @@
 import type { BusinessSlug } from '../business-pages';
 import { omakase } from './omakase.ts';
 import { chefsTable } from './chefs-table.ts';
-import { fineDining } from './fine-dining.ts';
 import type { SpecialistPageData } from './types';
 
-export const specialistPages: Partial<Record<BusinessSlug, SpecialistPageData>> = { omakase, 'chefs-table': chefsTable, 'fine-dining': fineDining };
+export const specialistPages: Partial<Record<BusinessSlug, SpecialistPageData>> = { omakase, 'chefs-table': chefsTable };
 
 export const specialistUi: Record<'th' | 'en' | 'zh', { pause: string; resume: string; replay: string; photoLabel: string; sampleLabel: string; readMore: string; seeSetup: string; otherBusinesses: string; furtherReading: string }> = {
   th: {
