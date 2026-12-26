@@ -3,8 +3,8 @@ export const businessPages = [
     slug: 'food-beverage',
     article: 'restaurant-queue-management',
     th: {
-      title: 'ระบบจองโต๊ะร้านอาหารผ่าน LINE OA',
-      description: 'รู้ยอดจองก่อนเปิดมื้อ ให้ลูกค้าเลือกวัน เวลา และจำนวนคนจาก LINE OA ร้านกำหนดจำนวนที่รับและเตรียมบริการด้วย Booking Whale',
+      title: 'ระบบจองร้านอาหารและจองโต๊ะผ่าน LINE OA',
+      description: 'ระบบจองร้านอาหารออนไลน์ ให้ลูกค้าเลือกวัน เวลา และจำนวนคนจาก LINE OA ร้านกำหนดจำนวนที่รับและเตรียมบริการด้วย Booking Whale',
       intro: 'ช่วงเตรียมร้านก็มีคนถามโต๊ะว่าง ให้ลูกค้าเลือกวัน เวลา และจำนวนคนจากหน้าจอง แล้วใช้รายการเตรียมที่นั่งก่อนเปิดมื้อ',
       sections: [
         { title: 'กำหนดรอบให้ตรงกับการบริการของร้าน', body: 'เริ่มจากช่วงเวลาที่ร้านพร้อมรับจอง เช่น มื้อกลางวันและมื้อเย็น แล้วกำหนดจำนวนที่รับในแต่ละรอบให้สอดคล้องกับพื้นที่และกำลังของทีม หากยังรับลูกค้า walk-in ด้วย ควรแบ่งจำนวนสำหรับการจองล่วงหน้าให้ชัดเจนก่อนเปิดรอบ' },
@@ -17,7 +17,7 @@ export const businessPages = [
       related: 'อ่านแนวทางจัดการการจองสำหรับร้านอาหาร',
     },
     en: {
-      title: 'Restaurant table bookings through LINE OA',
+      title: 'Restaurant booking system with LINE OA',
       description: 'Know the guest count before service. Let guests book from LINE OA, set capacity and prepare from your reservation list with Booking Whale.',
       intro: 'Guests ask about tables while your team prepares for dinner. Let them choose a date, time and party size, then use the booking list to prepare seating.',
       sections: [
@@ -49,7 +49,7 @@ export const businessPages = [
       related: 'อ่านคู่มือเริ่มรับจองผ่าน LINE OA',
     },
     en: {
-      title: 'Fitness & sports bookings through LINE OA',
+      title: 'Class booking system for gyms & sports with LINE OA',
       description: 'Know who is coming before class. Take group fitness, sports coaching and personal training bookings from LINE OA and prepare from your booking list with Booking Whale.',
       intro: 'Before teaching, you need to know who is coming. Let customers choose a session, then use the list to prepare equipment and training space.',
       sections: [
@@ -67,8 +67,8 @@ export const businessPages = [
     slug: 'services',
     article: 'spa-thai-massage-booking-system',
     th: {
-      title: 'ระบบจองบริการและนัดหมายผ่าน LINE OA',
-      description: 'เห็นนัดหมายก่อนเริ่มวัน ให้ลูกค้าจองนวด ดูแลผิว หรือนัดปรึกษาจาก LINE OA พร้อมตรวจบริการ เวลา และประวัติการจองด้วย Booking Whale',
+      title: 'ระบบนัดหมายลูกค้าออนไลน์ผ่าน LINE OA',
+      description: 'ระบบนัดหมายออนไลน์สำหรับงานบริการ ให้ลูกค้าจองนวด ดูแลผิว หรือนัดปรึกษาจาก LINE OA พร้อมตรวจบริการ เวลา และประวัติการจองด้วย Booking Whale',
       intro: 'นัดต่อไปจองบริการอะไร และต้องเตรียมอะไรบ้าง ให้ลูกค้าเลือกบริการและเวลา แล้วดูรายการก่อนเตรียมห้อง อุปกรณ์ หรืองานปรึกษา',
       sections: [
         { title: 'เริ่มจากบริการและระยะเวลาที่ชัดเจน', body: 'แยกบริการที่ลูกค้าเลือกจองและเวลาที่ต้องใช้ เช่น นวดอโรมา 60 นาที หรือปรึกษา 1 ชั่วโมง หากต้องเตรียมห้องหรืออุปกรณ์ระหว่างรอบ ควรนำเวลานั้นมาคิดก่อนกำหนดตารางที่เปิดรับจอง' },
@@ -81,7 +81,7 @@ export const businessPages = [
       related: 'อ่านแนวทางจัดการการจองสำหรับสปาและนวด',
     },
     en: {
-      title: 'Service appointments through LINE OA',
+      title: 'Appointment booking system with LINE OA',
       description: 'See the day ahead. Let customers choose a service and time from LINE OA, then prepare from your appointments and booking history with Booking Whale.',
       intro: 'What is the next appointment for, and what needs preparing? Let customers choose a service and time, then review the list before setting up.',
       sections: [
