@@ -244,7 +244,7 @@ const th: SpecialistCopy = {
     title: 'เริ่มทุกมื้อด้วยรายชื่อที่ครบ',
     body: ['บอกมื้อที่เปิด จำนวนที่รับ และข้อมูลที่ต้องถามแขก ทีมงานช่วยจัดรอบ', { nowrap: 'ให้พร้อมก่อนเปิดรับจอง' }],
     note: ['ดูตัวอย่างห้องอาหารสามมื้อ ', { nowrap: 'และคุยเรื่องราคา' }],
-    photoAlt: 'พนักงานห้องอาหารต้อนรับแขกที่เดินเข้ามาจากล็อบบี้โรงแรม',
+    photoAlt: 'พนักงานสวมถุงมือขาวเปิดฝาครอบอาหารบนโต๊ะอาหารเช้า',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'คู่มือเริ่มรับจองผ่าน LINE OA' },
@@ -496,7 +496,7 @@ const en: SpecialistCopy = {
     title: 'Start every meal with a complete list',
     body: 'Tell us which meals you serve, how many guests you take and what you need to ask. We’ll help arrange the rounds before bookings open.',
     note: 'See a three-meal restaurant setup and talk about pricing.',
-    photoAlt: 'Restaurant staff welcoming guests who walk in from the hotel lobby',
+    photoAlt: 'A gloved server lifting a cloche from a breakfast table',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'LINE OA booking guide (Thai)' },
@@ -748,7 +748,7 @@ const zh: SpecialistCopy = {
     title: '每个餐段，都从完整的名单开始',
     body: '告诉我们供应哪些餐段、接待多少人，以及需要向客人询问什么，我们会在开放预订前协助安排场次。',
     note: '了解一日三餐的设置示例，并咨询价格。',
-    photoAlt: '餐厅员工迎接从酒店大堂走进来的客人',
+    photoAlt: '戴白手套的服务员在早餐桌上揭开餐盖',
   },
   reading: [
     { href: '/blog/line-oa-booking-guide/', label: 'LINE OA 预订指南（泰语）' },
