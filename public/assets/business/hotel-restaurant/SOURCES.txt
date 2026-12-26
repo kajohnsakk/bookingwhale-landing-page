@@ -11,21 +11,21 @@ License: https://www.pexels.com/license/
 Added: 2026-12-26
 Crop: 2700x2133 at 500,0 of the 3200x2133 download
 
-breakfast-640 / breakfast-1200 (.avif, .webp)
-Photographer: Novkov Visuals
-Title: Luxurious Breakfast Buffet with Fresh Croissants and Bread
-Source: https://www.pexels.com/photo/luxurious-breakfast-buffet-with-fresh-croissants-and-bread-34307858/
+breakfast-plate-640 / breakfast-plate-1200 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Delicious Breakfast Poached Eggs and Salmon with Caviar on White Ceramic Plate
+Source: https://www.pexels.com/photo/delicious-breakfast-poached-eggs-and-salmon-with-caviar-on-white-ceramic-plate-6466287/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 1330x1850 at 0,250 of the 3200x2136 download
+Crop: 2615x3560 at 0,180 of the 2615x3922 download
 
-lunch-640 / lunch-1200 (.avif, .webp)
+lunch-buffet-640 / lunch-buffet-1200 (.avif, .webp)
 Photographer: Western Skyline Hotel
 Title: A Buffet with Fruit Snacks
 Source: https://www.pexels.com/photo/a-buffet-with-fruit-snacks-4873365/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 1500x2087 at 1150,0 of the 3200x2136 download
+Crop: 1200x1056 at 320,1080 of the 3200x2136 download
 
 dinner-640 / dinner-1200 (.avif, .webp)
 Photographer: cottonbro studio
@@ -35,13 +35,13 @@ License: https://www.pexels.com/license/
 Added: 2026-12-26
 Crop: 1600x2133 at 850,0 of the 3200x2133 download
 
-sunday-brunch-800 / sunday-brunch-1600 (.avif, .webp)
-Photographer: Jakub Zerdzicki
-Title: Breakfast table.
-Source: https://www.pexels.com/photo/breakfast-table-27846221/
+brunch-table-800 / brunch-table-1600 (.avif, .webp)
+Photographer: cottonbro studio
+Title: Person Serving Order on Hotel Room Service
+Source: https://www.pexels.com/photo/person-serving-order-on-hotel-room-service-6466289/
 License: https://www.pexels.com/license/
 Added: 2026-12-26
-Crop: 2500x1800 at 0,200 of the 3000x2001 download
+Crop: 2700x2133 at 0,0 of the 3200x2133 download
 
 hotel-room-640 / hotel-room-1200 (.avif, .webp)
 Photographer: cottonbro studio
